@@ -76,3 +76,11 @@
 - 导出：洛伦兹蝴蝶（有配乐）和星系 → 爱心形变加 4 份对称（无配乐）各 8 秒 MP4，720 × 1280，H.264（有配乐的加 AAC），ffprobe 读取正常；抽帧可见形变和对称。
 - 计算量：一次生成在 Worker 里处理模型结果约 1–4.5 ms（Node 测得），远低于 Workers Free 的 10 ms CPU 上限。
 - 未做：真实的 Workers AI 调用和模型评测（需要 Cloudflare 登录和 API Token）、真实发信（需要 Email Service 接入域名）、生产 D1、Safari / Firefox、真机触屏和真机性能。
+
+## 上线验收（2026-12-08）
+
+- Cloudflare：Worker `mathanima`，生产 D1 `mathanima`（WNAM），4 个迁移已应用；secret `AUTH_SECRET`、`REVIEW_EMAIL`、`REVIEW_CODE` 已设置。GitHub 仓库 `coolbat/mathanima` 已连到 Workers Builds（分支 `main`，部署命令 `npx wrangler deploy`）。
+- 线上冒烟（`mathanima.lonelytony-chan.workers.dev`）：两个首页、两个隐私页、sitemap、robots、脚本、分享图、缩略图都是 200；`/api/capabilities` 返回 AI 已开启；三件官方作品可读。
+- 真实 Workers AI：评委账号登录后，用「a golden butterfly flapping its wings in chaos」生成一次，`@cf/meta/llama-3.3-70b-instruct-fp8-fast` 用时约 11 秒，返回 3 个通过校验的方案（模板、融合、AI 新写的粒子公式），扣 1 次、额度 100。
+- 普通邮箱的验证码还发不出去（`emailFailed`）：mathanima.com 要先在 Cloudflare 生效，再接入 Email Service。
+- 自定义域名：mathanima.com 已加到 Cloudflare（免费套餐），等注册商把 nameserver 改成 `gerardo.ns.cloudflare.com`、`ullis.ns.cloudflare.com`。
