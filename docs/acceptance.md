@@ -84,3 +84,11 @@
 - 真实 Workers AI：评委账号登录后，用「a golden butterfly flapping its wings in chaos」生成一次，`@cf/meta/llama-3.3-70b-instruct-fp8-fast` 用时约 11 秒，返回 3 个通过校验的方案（模板、融合、AI 新写的粒子公式），扣 1 次、额度 100。
 - 普通邮箱的验证码还发不出去（`emailFailed`）：mathanima.com 要先在 Cloudflare 生效，再接入 Email Service。
 - 自定义域名：mathanima.com 已加到 Cloudflare（免费套餐），等注册商把 nameserver 改成 `gerardo.ns.cloudflare.com`、`ullis.ns.cloudflare.com`。
+
+## 域名和登录邮件上线（2026-12-08）
+
+- Spaceship 上 mathanima.com 的 nameserver 已改为 `gerardo.ns.cloudflare.com`、`ullis.ns.cloudflare.com`；Cloudflare 区域 10:48 UTC 生效，DNSSEC 未开启（注册局没有 DS 记录）。
+- `wrangler.jsonc` 加上自定义域名后推送，Workers Builds 自动部署，https://mathanima.com 返回 200。`www.mathanima.com` 用一条重定向规则（加一条代理的占位 A 记录）301 到根域，保留路径和查询；开启了「始终使用 HTTPS」，`http://` 也 301 到 `https://`。
+- Email Service：mathanima.com 已接入发信，Cloudflare 自动添加了 SPF、DKIM、DMARC 和退信 MX，通过 DNS-over-HTTPS 查到都已生效。账户是 Workers Paid，可以发给任意地址。冒烟测试误向 `someone@example.com` 发了一封验证码，Email Service 接受了，投递失败（example.com 没有收信服务器，null MX）；之后冒烟脚本去掉了这一步。
+- 线上界面（无头 Chrome，1440 × 900）：未登录时显示「Sign in for AI ideas」；用评委账号登录，生成「a golden butterfly flapping its wings in chaos」得到 3 个方案（模板、融合、AI 新公式），画面上方显示 AI 的理由，控制台没有错误。
+- 还没验证：真实邮箱收到验证码邮件（需要一个能收信的地址来试）。

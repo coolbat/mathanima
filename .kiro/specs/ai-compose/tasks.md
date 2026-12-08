@@ -15,4 +15,4 @@
 - [x] 11. Abuse limits found in review: at most 8 codes per address per day (`code_sends`)
 - [x] 12. Reviewer account for hackathon judges (`REVIEW_EMAIL`, `REVIEW_CODE`, `REVIEW_DAILY`)
 - [ ] 13. Run `npm run eval:ai` against real Workers AI and pick the production model (needs the Cloudflare account)
-- [ ] 14. Onboard mathanima.com in Cloudflare Email Service so codes reach any address
+- [x] 14. Onboard mathanima.com in Cloudflare Email Service so codes reach any address (SPF, DKIM, DMARC added; Workers Paid)
