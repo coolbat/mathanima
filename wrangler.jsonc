@@ -12,15 +12,16 @@
   // The workers.dev address stays on as a fallback next to the custom domain.
   "workers_dev": true,
   // The site's own domain. The mathanima.com zone must be active on this Cloudflare account
-  // (nameservers at the registrar pointed to Cloudflare) before a deploy can attach it.
-  "routes": [
-    { "pattern": "mathanima.com", "custom_domain": true }
-  ],
+  // (nameservers at the registrar pointed to Cloudflare) before a deploy can attach it;
+  // until then the site runs on the workers.dev address.
+  // "routes": [
+  //   { "pattern": "mathanima.com", "custom_domain": true }
+  // ],
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "mathanima",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "d556a7ab-3a33-415f-875f-b48e107512c2",
       "migrations_dir": "migrations"
     }
   ],
