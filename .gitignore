@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+.wrangler/
+dist/
+.dev.vars*
+.env*
+.playwright-cli/
+output/

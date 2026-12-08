@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>复杂粒子图案 · 实际渲染校验</title>
+<style>body{font:15px system-ui;background:#171717;color:#eee;margin:20px}h1{font-size:20px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px}figure{margin:0}canvas{width:100%;height:auto;background:#000}figcaption{padding:8px 0}small{color:#aaa}button{padding:9px;margin:0 0 14px}</style>
+<h1>六种复杂图案 · 同一渲染器</h1>
+<button id="step">前进一秒</button> <small id="status">正在渲染…</small>
+<div class="grid" id="grid"></div>
+<script type="module">
+import {TEMPLATES} from '../public/lib/templates.js';
+import {defaultProject} from '../public/lib/project.js';
+import {createRenderer} from '../public/lib/renderer.js';
+const renderers=[];
+for(const template of TEMPLATES.filter(t=>t.complex)){
+  const figure=document.createElement('figure'),canvas=document.createElement('canvas'),caption=document.createElement('figcaption');
+  canvas.width=360;canvas.height=640;caption.textContent=template.name;
+  figure.append(canvas,caption);document.querySelector('#grid').append(figure);
+  renderers.push({renderer:createRenderer(canvas),project:{...defaultProject(template.id),paletteId:template.palette,showFormula:false,title:''}});
+}
+let time=2;
+function render(){
+  const start=performance.now();
+  for(const {renderer,project} of renderers){
+    renderer.reset();
+    for(let k=0;k<8;k++)renderer.draw(project,time-(7-k)/60);
+  }
+  document.querySelector('#status').textContent=renderers.length+' 个图案 · t='+time+' · 8 帧共 '+Math.round(performance.now()-start)+'ms';
+}
+document.querySelector('#step').onclick=()=>{time++;render();};
+render();
+</script>

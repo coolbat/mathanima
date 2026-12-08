@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>图案预览 · 浏览器渲染检查</title>
+<style>
+  body{margin:16px;background:#151515;color:#eee;font:13px/1.5 system-ui,sans-serif}
+  h2{font-size:14px;margin:14px 0 6px}.row{display:flex;gap:8px;flex-wrap:wrap}figure{margin:0}
+  canvas{width:var(--w,240px);height:calc(var(--w,240px)*16/9);display:block;background:#000}figcaption{font-size:11px;color:#aaa}
+</style>
+<p id="status">渲染中…</p>
+<div id="out"></div>
+<script type="module">
+// ?ids=a,b&t=1,4,8&mode=2d|3d&w=240&palette=…&formula=1 — local visual check only.
+import { createRenderer } from '../public/lib/renderer.js';
+import { defaultProject } from '../public/lib/project.js';
+const q = new URLSearchParams(location.search);
+const ids = (q.get('ids') || 'hopf,lorenz,galaxy-collision,black-hole,barnsley-fern').split(',');
+const times = (q.get('t') || '2').split(',').map(Number);
+if (q.get('w')) document.documentElement.style.setProperty('--w', q.get('w') + 'px');
+const out = document.querySelector('#out');
+try {
+  // ?pairs=id@t,id@t renders one row with a chosen moment per pattern.
+  const pairs = q.get('pairs')?.split(',').map(x => x.split('@'));
+  const groups = pairs ? [[null, pairs]] : ids.map(id => [id, times.map(t => [id, t])]);
+  for (const [heading, list] of groups) {
+    if (heading) out.append(Object.assign(document.createElement('h2'), { textContent: heading }));
+    const row = document.createElement('div'); row.className = 'row'; out.append(row);
+    for (const [id, tText] of list) {
+      const t = Number(tText);
+      const project = { ...defaultProject(id), title: q.get('title') ?? '', showFormula: q.get('formula') === '1', intro: false,
+        viewMode: q.get('mode') === '3d' ? '3d' : '2d', ...(q.get('palette') ? { paletteId: q.get('palette') } : {}) };
+      const canvas = Object.assign(document.createElement('canvas'), { width: 720, height: 1280 });
+      const renderer = createRenderer(canvas);
+      for (let k = 8; k >= 0; k--) renderer.draw(project, t - k / 60, { exporting: true, elapsed: t - k / 60 });
+      const figure = document.createElement('figure');
+      figure.append(canvas, Object.assign(document.createElement('figcaption'), { textContent: (pairs ? id + ' · ' : '') + 't = ' + t + 's' }));
+      row.append(figure);
+    }
+  }
+  document.querySelector('#status').textContent = '渲染完成';
+} catch (error) { document.querySelector('#status').textContent = '错误：' + error.message; console.error(error); }
+</script>
+</html>

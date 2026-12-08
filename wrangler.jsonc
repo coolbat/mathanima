@@ -1,0 +1,50 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Workers Builds deploys the Worker with this name; it must match the Worker in the dashboard.
+  "name": "mathanima",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-09",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api", "/api/*"]
+  },
+  // The workers.dev address stays on as a fallback next to the custom domain.
+  "workers_dev": true,
+  // The site's own domain. The mathanima.com zone must be active on this Cloudflare account
+  // (nameservers at the registrar pointed to Cloudflare) before a deploy can attach it.
+  "routes": [
+    { "pattern": "mathanima.com", "custom_domain": true }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mathanima",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "ratelimits": [
+    { "name": "WRITE_LIMITER", "namespace_id": "987501", "simple": { "limit": 12, "period": 60 } },
+    { "name": "AI_LIMITER", "namespace_id": "987502", "simple": { "limit": 4, "period": 60 } },
+    { "name": "AUTH_LIMITER", "namespace_id": "987504", "simple": { "limit": 10, "period": 60 } }
+  ],
+  // Workers AI (Cloudflare) runs the AI generation. Locally it needs `wrangler login`;
+  // run `npm run dev:mock` to try the studio with a built-in stand-in instead.
+  "ai": { "binding": "AI" },
+  // Sign-in codes go out through Cloudflare Email Service. Onboard the sending domain
+  // first (Email Service in the dashboard adds SPF, DKIM and DMARC). Workers Free can
+  // only send to verified addresses; Workers Paid sends to anyone.
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "EMAIL_FROM": "MathAnima <login@mathanima.com>",
+    "AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "AI_USER_DAILY": "20",
+    "AI_DAILY_BUDGET": "300"
+  },
+  // Secrets, not vars (`wrangler secret put …` or the dashboard): AUTH_SECRET (32+ random
+  // characters), and optionally REVIEW_EMAIL + REVIEW_CODE for the judges' account.
+  "observability": { "enabled": true },
+  // Daily cleanup of expired sign-in codes, sessions, usage counts and cached results.
+  "triggers": { "crons": ["17 3 * * *"] }
+}

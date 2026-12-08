@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>公式剧本与安全区 · 浏览器渲染检查</title>
+<style>
+  body{margin:16px;background:#151515;color:#eee;font:13px/1.5 system-ui,sans-serif}
+  h1{font-size:18px;margin:0 0 6px}h2{font-size:14px;margin:18px 0 6px}
+  .row{display:flex;gap:8px;flex-wrap:wrap}figure{margin:0}canvas{width:180px;height:320px;display:block;background:#000}
+  figcaption{font-size:11px;color:#aaa;margin-top:2px}#status[data-state=fail]{color:#ffada8}#status[data-state=pass]{color:#bce8a6}
+</style>
+<h1>公式剧本关键帧与平台安全区（虚线 = 900×1400 通用安全区）</h1>
+<p id="status" data-state="running">渲染中…</p>
+<div id="out"></div>
+<script type="module">
+import { createRenderer } from '../public/lib/renderer.js';
+import { defaultProject } from '../public/lib/project.js';
+import { SAFE_AREA } from '../public/lib/layout.js';
+const params = new URLSearchParams(location.search);
+const only = params.get('only');
+const lang = params.get('lang') || 'zh';
+const pick = params.get('t')?.split(',').map(Number);
+if (params.get('big')) document.head.append(Object.assign(document.createElement('style'), { textContent: 'canvas{width:360px;height:640px}' }));
+const out = document.querySelector('#out');
+const problems = [];
+function frame(project, elapsed, label, row) {
+  const canvas = Object.assign(document.createElement('canvas'), { width: 720, height: 1280 });
+  const renderer = createRenderer(canvas);
+  // Warm up a few frames so trails/fit settle like real playback.
+  for (let k = 3; k >= 0; k--) renderer.draw(project, (elapsed - k / 30) * project.speed, { exporting: true, elapsed: elapsed - k / 30 });
+  const ctx = canvas.getContext('2d');
+  ctx.setLineDash([10, 8]); ctx.strokeStyle = '#ff3355'; ctx.lineWidth = 2;
+  ctx.strokeRect(SAFE_AREA.left, SAFE_AREA.top, SAFE_AREA.right - SAFE_AREA.left, SAFE_AREA.bottom - SAFE_AREA.top);
+  const figure = document.createElement('figure');
+  figure.append(canvas, Object.assign(document.createElement('figcaption'), { textContent: label }));
+  row.append(figure);
+}
+function section(title) {
+  out.append(Object.assign(document.createElement('h2'), { textContent: title }));
+  const row = document.createElement('div'); row.className = 'row'; out.append(row); return row;
+}
+try {
+  const moments = pick ?? [.4, 1.6, 3.4, 5.3, 7.0, 8.4, 10.6];
+  for (const id of ['seedhead', 'times-circle', 'collatz', 'epicycles']) {
+    if (only && only !== id) continue;
+    const row = section('剧本 · ' + id + ' · ' + lang);
+    const project = { ...defaultProject(id), paletteId: 'spectrum', story: true, duration: 12, trails: false, captionLang: lang,
+      style: params.get('style') === 'classic' ? 'classic' : 'neon' };
+    for (const t of moments) frame(project, t, 't = ' + t + 's', row);
+  }
+  if (!only || only === 'safe') {
+    const row = section('安全区：公式 + 标题（左：原版式，右：安全区）');
+    for (const id of ['dragon', 'jellyfish', 'mandala', 'seedhead', 'times-circle', 'collatz', 'epicycles']) {
+      for (const safeArea of [false, true]) {
+        const project = { ...defaultProject(id), safeArea, trails: false, title: '数学生命' };
+        frame(project, 2, id + (safeArea ? ' · 安全区' : ' · 原版式'), row);
+      }
+    }
+    const row3d = section('3D 安全区');
+    for (const id of ['galaxy', 'collatz']) for (const safeArea of [false, true]) {
+      frame({ ...defaultProject(id), viewMode: '3d', safeArea, trails: false }, 2, id + ' 3D' + (safeArea ? ' · 安全区' : ''), row3d);
+    }
+  }
+  document.querySelector('#status').textContent = problems.length ? problems.join('；') : '渲染完成';
+  document.querySelector('#status').dataset.state = problems.length ? 'fail' : 'pass';
+} catch (error) {
+  document.querySelector('#status').textContent = '错误：' + error.message;
+  document.querySelector('#status').dataset.state = 'fail';
+  console.error(error);
+}
+document.documentElement.dataset.done = '1';
+</script>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/public/fonts/fonts.css">
+<style>
+  html, body { margin: 0; background: #0b0c12; }
+  .og { position: relative; width: 1200px; height: 630px; overflow: hidden; background: radial-gradient(120% 90% at 78% 40%, #161827 0%, #0b0c12 62%); color: #f1f1f6; }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 28px 28px; }
+  .text { position: absolute; left: 72px; top: 0; bottom: 0; width: 520px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+  .brand { display: flex; align-items: baseline; gap: 14px; color: #a9acbb; font: 400 26px/1 "FV Kai", serif; letter-spacing: .1em; }
+  .brand b { color: #f1f1f6; font: 700 30px/1 "FV Main", serif; letter-spacing: .01em; }
+  .brand span { font: italic 400 22px/1 "FV Main", serif; letter-spacing: .02em; }
+  :lang(zh) .brand b { font: 700 30px/1 "FV Kai", serif; letter-spacing: .1em; }
+  :lang(en) .brand span { font: 400 22px/1 "FV Kai", serif; font-style: normal; letter-spacing: .12em; }
+  h1 { margin: 0; font: 700 64px/1.08 "FV Main", serif; letter-spacing: -.01em; }
+  :lang(zh) h1 { font: 700 58px/1.2 "FV Kai", serif; letter-spacing: .04em; white-space: nowrap; }
+  p { margin: 0; color: #c9cbd6; font: 400 24px/1.45 "FV Sans", "PingFang SC", sans-serif; text-wrap: balance; }
+  .formula { color: #ffd166; font: 700 25px/1.3 "FV Main", serif; }
+  .formula i { font: italic 700 25px/1 "FV Math", serif; }
+  .frames { position: absolute; right: 40px; top: 50%; display: flex; align-items: center; gap: 12px; transform: translateY(-50%); }
+  canvas { width: 150px; height: 267px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 24px 60px -24px #000; background: #000; }
+  canvas:nth-child(2) { width: 200px; height: 356px; }
+</style>
+<div class="og" id="og">
+  <div class="grid"></div>
+  <div class="text">
+    <div class="brand" id="brand"></div>
+    <h1 id="headline"></h1>
+    <p id="lede"></p>
+    <div class="formula"><i>x</i> = 16 sin³<i>θ</i>,&ensp;d<i>x</i>/d<i>t</i> = <i>σ</i>(<i>y</i> − <i>x</i>)</div>
+  </div>
+  <div class="frames" id="frames"></div>
+</div>
+<script type="module">
+// The 1200 × 630 share image for each homepage (scripts/render-og.mjs takes the screenshot).
+import { createRenderer } from '/public/lib/renderer.js';
+import { defaultProject } from '/public/lib/project.js';
+import { TEMPLATE_BY_ID } from '/public/lib/templates.js';
+import { loadCanvasFonts } from '/public/lib/fonts.js';
+const lang = new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en';
+document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+const copy = lang === 'zh'
+  ? { brand: '<b>公式生命</b><span>MathAnima</span>', headline: '在线数学公式画图', lede: '用真实的数学公式生成会动的图案，导出竖屏视频。' }
+  : { brand: '<b>MathAnima</b><span>公式生命</span>', headline: 'Math Art Generator', lede: 'Real equations, drawn by thousands of particles and exported as looping 9:16 videos.' };
+document.getElementById('brand').innerHTML = copy.brand;
+document.getElementById('headline').textContent = copy.headline;
+document.getElementById('lede').textContent = copy.lede;
+await loadCanvasFonts('公式生命在线数学公式画图'); await document.fonts.ready;
+for (const [id, time] of [['lorenz', 3.1], ['heart', 0.5], ['black-hole', 3]]) {
+  const canvas = Object.assign(document.createElement('canvas'), { width: 720, height: 1280 });
+  document.getElementById('frames').append(canvas);
+  const renderer = createRenderer(canvas);
+  const project = { ...defaultProject(id), paletteId: TEMPLATE_BY_ID.get(id).palette, title: '', showFormula: false, intro: false, motion: 'none' };
+  for (let k = 12; k >= 0; k--) renderer.draw(project, time - k / 60);
+}
+document.title = 'ready';
+</script>

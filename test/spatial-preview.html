@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D 模板 · 浏览器渲染验收</title>
+<style>
+  *{box-sizing:border-box}body{margin:24px;background:#151515;color:#eee;font:14px/1.6 system-ui,sans-serif}
+  h1{font-size:24px;margin:0 0 8px}p{margin:5px 0;color:#bbb}code,output{font-family:ui-monospace,monospace}
+  #status{display:block;padding:14px 16px;margin:18px 0;border:1px solid #555;border-radius:6px;font-weight:700;font-size:18px}
+  #status[data-state=pass]{color:#bce8a6;border-color:#68815b}#status[data-state=fail]{color:#ffada8;border-color:#9c514c}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;max-width:1500px;margin-top:24px}
+  article{padding:12px;background:#202020;border:1px solid #444;border-radius:6px;min-width:0}
+  article[data-pass=false]{border-color:#bd5e54}h2{font-size:16px;margin:0 0 8px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  figure{margin:0;min-width:0}canvas{display:block;width:100%;height:auto;background:#000}figcaption{color:#aaa;font-size:11px;margin-top:3px}
+  .metrics{font:11px/1.8 ui-monospace,monospace;overflow-wrap:anywhere;margin-top:9px;color:#ccc}.pass{color:#bce8a6}.fail{color:#ffada8}
+  details{margin-top:16px;max-width:1500px}summary{cursor:pointer}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+  td,th{text-align:right;padding:7px;border-bottom:1px solid #414141}td:first-child,th:first-child{text-align:left}
+  @media(max-width:600px){body{margin:14px}.grid{grid-template-columns:1fr 1fr;gap:10px}article{padding:8px}h2{font-size:13px}}
+</style>
+<h1>全部 3D 模板 · 真实浏览器渲染验收</h1>
+<p>使用产品原始渲染器，固定 <code>720 × 1280 · t = 2s</code>；默认参数、默认配色、3D 模式，关闭公式、标题、拖尾、开场与自动旋转。</p>
+<p>每个模板：逐字节比较预览与导出画面，再将视角调整 <code>yaw + 0.7 · pitch + 0.2</code>。缩略图仅展示结果，所有检测都在原始分辨率执行。</p>
+<output id="status" role="status" data-state="running">正在准备…</output>
+<p id="timing">等待浏览器完成渲染。</p>
+<p>通过标准：预览／导出 RGBA 完全相同；前后视角均有至少 1,000 个非黑像素；旋转至少改变 1,000 个像素。计时包含真实 Canvas 绘制及像素读回，不替换或模拟运行时 API。</p>
+<details>
+  <summary>逐模板像素与耗时明细</summary>
+  <div class="table-wrap"><table>
+    <thead><tr><th>模板</th><th>预览非黑像素</th><th>旋转非黑像素</th><th>导出差异像素</th><th>旋转差异像素</th><th>预览 ms</th><th>导出 ms</th><th>旋转 ms</th><th>结果</th></tr></thead>
+    <tbody id="results"></tbody>
+  </table></div>
+</details>
+<div class="grid" id="grid"></div>
+<script type="module">
+import { TEMPLATES } from '../public/lib/templates.js';
+import { defaultProject } from '../public/lib/project.js';
+import { createRenderer } from '../public/lib/renderer.js';
+
+const WIDTH = 720, HEIGHT = 1280, TIME = 2;
+const status = document.querySelector('#status');
+const report = window.spatialVerification = {
+  status: 'running', width: WIDTH, height: HEIGHT, fixedTime: TIME,
+  templateCount: TEMPLATES.length, rows: [], frameTimings: [],
+};
+const canvas = document.createElement('canvas');
+canvas.width = WIDTH; canvas.height = HEIGHT;
+const context = canvas.getContext('2d');
+const renderer = createRenderer(canvas);
+const started = performance.now();
+
+function countNonBlack(data) {
+  let count = 0;
+  for (let i = 0; i < data.length; i += 4) if (data[i] || data[i + 1] || data[i + 2]) count++;
+  return count;
+}
+function countDifferent(a, b) {
+  let count = 0;
+  for (let i = 0; i < a.length; i += 4) {
+    if (a[i] !== b[i] || a[i + 1] !== b[i + 1] || a[i + 2] !== b[i + 2] || a[i + 3] !== b[i + 3]) count++;
+  }
+  return count;
+}
+function draw(project, exporting) {
+  renderer.reset();
+  const begin = performance.now();
+  renderer.draw(project, TIME, { exporting, elapsed: TIME });
+  const drawn = performance.now();
+  const pixels = context.getImageData(0, 0, WIDTH, HEIGHT).data;
+  const finished = performance.now();
+  const timing = { drawMs: drawn - begin, readMs: finished - drawn, frameMs: finished - begin };
+  report.frameTimings.push(timing);
+  return { pixels, timing };
+}
+function thumbnail(label) {
+  const figure = document.createElement('figure');
+  const thumb = document.createElement('canvas');
+  thumb.width = 180; thumb.height = 320;
+  thumb.setAttribute('role', 'img'); thumb.setAttribute('aria-label', label);
+  thumb.getContext('2d').drawImage(canvas, 0, 0, thumb.width, thumb.height);
+  const caption = document.createElement('figcaption'); caption.textContent = label;
+  figure.append(thumb, caption);
+  return figure;
+}
+function cell(value) { const td = document.createElement('td'); td.textContent = value; return td; }
+function addResult(template, result, before, after) {
+  const article = document.createElement('article'); article.dataset.pass = String(result.pass);
+  const title = document.createElement('h2'); title.textContent = template.name + ' · ' + (result.pass ? 'PASS' : 'FAIL');
+  title.className = result.pass ? 'pass' : 'fail';
+  const pair = document.createElement('div'); pair.className = 'pair'; pair.append(before, after);
+  const metrics = document.createElement('div'); metrics.className = 'metrics';
+  metrics.textContent = `有效像素 ${result.artPixels.toLocaleString()} → ${result.rotatedArtPixels.toLocaleString()} · 导出差异 ${result.exportDifferentPixels} · 旋转差异 ${result.cameraDifferentPixels.toLocaleString()} · 平均帧耗时 ${result.averageFrameMs.toFixed(1)}ms`;
+  article.append(title, pair, metrics); document.querySelector('#grid').append(article);
+  const tr = document.createElement('tr');
+  tr.append(...[`${template.name} (${template.id})`, result.artPixels, result.rotatedArtPixels,
+    result.exportDifferentPixels, result.cameraDifferentPixels, result.previewMs.toFixed(2),
+    result.exportMs.toFixed(2), result.rotatedMs.toFixed(2), result.pass ? 'PASS' : 'FAIL'].map(cell));
+  document.querySelector('#results').append(tr);
+}
+
+try {
+  for (const template of TEMPLATES) {
+    status.textContent = `正在验收 ${report.rows.length + 1} / ${TEMPLATES.length} · ${template.name}`;
+    await new Promise(requestAnimationFrame);
+    const project = { ...defaultProject(template.id), viewMode: '3d', autoRotate: false,
+      showFormula: false, title: '', trails: false, intro: false };
+    const preview = draw(project, false);
+    const before = thumbnail('默认视角 · 预览／导出对比');
+    const exported = draw(project, true);
+    const rotated = draw({ ...project, camera: { ...project.camera,
+      yaw: project.camera.yaw + .7, pitch: project.camera.pitch + .2 } }, false);
+    const after = thumbnail('同一时刻 · 旋转视角');
+    const result = {
+      id: template.id, name: template.name,
+      artPixels: countNonBlack(preview.pixels), rotatedArtPixels: countNonBlack(rotated.pixels),
+      exportDifferentPixels: countDifferent(preview.pixels, exported.pixels),
+      cameraDifferentPixels: countDifferent(preview.pixels, rotated.pixels),
+      previewMs: preview.timing.frameMs, exportMs: exported.timing.frameMs,
+      rotatedMs: rotated.timing.frameMs,
+    };
+    result.averageFrameMs = (result.previewMs + result.exportMs + result.rotatedMs) / 3;
+    result.pass = result.exportDifferentPixels === 0 && result.artPixels >= 1000
+      && result.rotatedArtPixels >= 1000 && result.cameraDifferentPixels >= 1000;
+    report.rows.push(result);
+    addResult(template, result, before, after);
+  }
+  report.durationMs = performance.now() - started;
+  report.passed = report.rows.filter(row => row.pass).length;
+  report.failed = report.rows.length - report.passed;
+  report.averageDrawMs = report.frameTimings.reduce((sum, frame) => sum + frame.drawMs, 0) / report.frameTimings.length;
+  report.averageReadMs = report.frameTimings.reduce((sum, frame) => sum + frame.readMs, 0) / report.frameTimings.length;
+  report.averageFrameMs = report.averageDrawMs + report.averageReadMs;
+  report.status = report.failed ? 'fail' : 'pass';
+  status.dataset.state = report.status;
+  status.textContent = `${report.status.toUpperCase()} · ${report.passed} / ${TEMPLATES.length} 模板通过 · ${report.failed} 失败`;
+  document.querySelector('#timing').textContent = `浏览器实测 ${report.frameTimings.length} 帧 · 平均绘制 ${report.averageDrawMs.toFixed(2)}ms + 像素读回 ${report.averageReadMs.toFixed(2)}ms = ${report.averageFrameMs.toFixed(2)}ms/帧 · 整体验收 ${(report.durationMs / 1000).toFixed(2)}s（含像素扫描、缩略图和界面更新）。此为单帧基准，不代表持续播放帧率。`;
+} catch (error) {
+  report.status = 'error'; report.error = error.stack || error.message;
+  status.dataset.state = 'fail'; status.textContent = `ERROR · ${error.message}`;
+  console.error(error);
+}
+</script>
+</html>

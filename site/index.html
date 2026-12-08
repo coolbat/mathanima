@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="{{htmlLang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0e0f15">
+  <meta name="color-scheme" content="dark">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" hreflang="en" href="{{urlEn}}">
+  <link rel="alternate" hreflang="zh-Hans" href="{{urlZh}}">
+  <link rel="alternate" hreflang="x-default" href="{{urlEn}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathAnima">
+  <meta property="og:title" content="{{ogTitle}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:image" content="{{ogImage}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ogAlt}}">
+  <meta property="og:locale" content="{{ogLocale}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="/lang.js"></script>
+  <link rel="icon" href="/orbit.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/katex/KaTeX_Main-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/katex/KaTeX_Math-BoldItalic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/studio.css">
+  <script type="module" src="/studio.js"></script>
+  <script type="application/ld+json">{{jsonld}}</script>
+</head>
+<body>
+  <a class="skip" href="#stage" data-i18n="skip">跳到预览</a>
+  <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ff4d6d"/><stop offset=".3" stop-color="#ffb703"/><stop offset=".55" stop-color="#3ef0a0"/>
+        <stop offset=".78" stop-color="#36d6ff"/><stop offset="1" stop-color="#b980ff"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <header class="bar">
+    <a class="brand" href="{{base}}" id="brand" data-i18n-attr="aria-label:brandHome">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M34.5 20.0L34.2 21.9L33.4 23.8L32.1 25.5L30.3 27.3L28.1 28.8L25.5 30.3L22.8 31.5L20.0 32.6L17.2 33.4L14.5 34.0L11.9 34.4L9.7 34.5L7.9 34.4L6.6 34.0L5.8 33.4L5.5 32.6L5.8 31.5L6.6 30.3L7.9 28.8L9.7 27.3L11.9 25.5L14.5 23.8L17.2 21.9L20.0 20.0L22.8 18.1L25.5 16.2L28.1 14.5L30.3 12.8L32.1 11.2L33.4 9.7L34.2 8.5L34.5 7.4L34.2 6.6L33.4 6.0L32.1 5.6L30.3 5.5L28.1 5.6L25.5 6.0L22.8 6.6L20.0 7.4L17.2 8.5L14.5 9.7L11.9 11.2L9.7 12.7L7.9 14.5L6.6 16.2L5.8 18.1L5.5 20.0L5.8 21.9L6.6 23.8L7.9 25.5L9.7 27.3L11.9 28.8L14.5 30.3L17.2 31.5L20.0 32.6L22.8 33.4L25.5 34.0L28.1 34.4L30.3 34.5L32.1 34.4L33.4 34.0L34.2 33.4L34.5 32.6L34.2 31.5L33.4 30.3L32.1 28.8L30.3 27.2L28.1 25.5L25.5 23.8L22.8 21.9L20.0 20.0L17.2 18.1L14.5 16.2L11.9 14.5L9.7 12.8L7.9 11.2L6.6 9.7L5.8 8.5L5.5 7.4L5.8 6.6L6.6 6.0L7.9 5.6L9.7 5.5L11.9 5.6L14.5 6.0L17.2 6.6L20.0 7.4L22.8 8.5L25.5 9.7L28.1 11.2L30.3 12.7L32.1 14.5L33.4 16.2L34.2 18.1L34.5 20.0Z"/></svg>
+      <span class="brand-text">{{brandText}}</span>
+    </a>
+    <h1 class="tagline">{{h1}}</h1>
+    <nav class="views" data-i18n-attr="aria-label:navLabel">
+      <a id="navStudio" href="{{base}}" aria-current="page" data-i18n="navStudio">创作台</a>
+      <a id="navGallery" href="{{base}}#community" data-i18n="navGallery">作品社区</a>
+    </nav>
+    <div class="bar-tools">
+      <div class="tool-group studio-only" role="group" data-i18n-attr="aria-label:history">
+        <button class="icon-btn" id="undo" type="button" disabled data-i18n-attr="aria-label:undo;title:undoTip"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h8.5a3.5 3.5 0 0 1 0 7H10"/></svg></button>
+        <button class="icon-btn" id="redo" type="button" disabled data-i18n-attr="aria-label:redo;title:redoTip"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5 4 4-4 4M16 9H7.5a3.5 3.5 0 0 0 0 7H10"/></svg></button>
+      </div>
+      <div class="seg seg-mini" id="langSwitch"></div>
+      <button class="icon-btn lang-toggle" id="langToggle" type="button"></button>
+      <button class="icon-btn help-btn" id="openHelp" type="button" data-i18n-attr="aria-label:help;title:help"><span aria-hidden="true">?</span></button>
+      <button class="btn ghost studio-only" id="openPublish" type="button" data-i18n-attr="aria-label:publish">
+        <svg class="phone-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 3 3 9l6 2 2 6zM9 11l8-8"/></svg><span data-i18n="publish">发布</span>
+      </button>
+      <button class="btn primary studio-only" id="exportVideo" type="button" data-i18n-attr="aria-label:exportVideo">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m-4-4 4 4 4-4M4 13v3h12v-3"/></svg><span data-i18n="exportVideo">导出视频</span>
+      </button>
+    </div>
+  </header>
+  <div class="lang-hint" id="langHint" hidden>
+    <p>{{langHint}}</p>
+    <button class="btn ghost small" id="langHintGo" type="button" lang="{{otherLang}}">{{langHintGo}}</button>
+    <button class="icon-btn" id="langHintClose" type="button" aria-label="{{langHintClose}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+  </div>
+
+  <main id="main">
+    <section id="studio" class="studio" data-tab="templates">
+      <div class="tabs" role="tablist" id="panelTabs" data-i18n-attr="aria-label:panels">
+        <button role="tab" type="button" id="tab-templates" data-tab="templates" aria-controls="library" aria-selected="true" data-i18n="tabTemplates">创作</button>
+        <button role="tab" type="button" id="tab-params" data-tab="params" aria-controls="panelParams" aria-selected="false" tabindex="-1" data-i18n="tabParams">参数</button>
+        <button role="tab" type="button" id="tab-scene" data-tab="scene" aria-controls="panelScene" aria-selected="false" tabindex="-1" data-i18n="tabScene">画面</button>
+        <button role="tab" type="button" id="tab-sound" data-tab="sound" aria-controls="panelSound" aria-selected="false" tabindex="-1" data-i18n="tabSound">声音</button>
+      </div>
+
+      <aside class="library panel" id="library" aria-labelledby="libraryTitle">
+        <header class="panel-head">
+          <h2 id="libraryTitle" data-i18n="createTitle">创作</h2>
+          <button class="btn ghost small account-btn" id="accountButton" type="button" hidden></button>
+        </header>
+        <div class="library-body" id="libraryBody">
+          <form class="compose" id="compose">
+            <div class="compose-box">
+              <label class="sr-only" for="composePrompt" data-i18n="composeLabel">描述想要的画面</label>
+              <textarea id="composePrompt" rows="3" maxlength="200" enterkeyhint="send" data-i18n-attr="placeholder:composePlaceholder"></textarea>
+              <div class="compose-foot">
+                <p class="compose-mode" id="composeMode"></p>
+                <button class="btn primary small" id="composeGo" type="submit"><span aria-hidden="true">✦</span><span data-i18n="composeGo">生成</span></button>
+              </div>
+            </div>
+            <div class="compose-examples" id="composeExamples" role="group" data-i18n-attr="aria-label:composeExamples"></div>
+            <div class="compose-status" id="composeStatusRow"><p id="composeStatus" role="status"></p><button class="link-btn" id="composeAction" type="button" hidden></button></div>
+          </form>
+          <section class="results" id="results" hidden aria-labelledby="resultsTitle">
+            <div class="results-head"><h3 id="resultsTitle" data-i18n="resultsTitle">生成结果</h3><button class="link-btn" id="composeMore" type="button" data-i18n="composeMore">再来一组</button></div>
+            <div class="ideas" id="ideas" role="listbox" aria-labelledby="resultsTitle"></div>
+          </section>
+          <div class="library-divider" id="templatesHead"><span data-i18n="fromTemplate">或从模板开始</span><span class="count" id="templateCount"></span></div>
+          <form class="finder" id="finder" role="search">
+            <label class="search">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5"/><path d="m12.4 12.4 4.1 4.1"/></svg>
+              <input id="templateSearch" type="search" autocomplete="off" enterkeyhint="search" data-i18n-attr="placeholder:searchPlaceholder;aria-label:searchLabel">
+            </label>
+          </form>
+          <div class="chips" id="filters"></div>
+          <div class="pick-banner" id="pickBanner" hidden role="status"><span id="pickText"></span><button class="link-btn" id="pickCancel" type="button" data-i18n="cancel">取消</button></div>
+          <p class="empty" id="emptyTemplates" hidden data-i18n="emptyTemplates"></p>
+          <div class="cards" id="templates"></div>
+        </div>
+      </aside>
+
+      <section class="stage" id="stage" aria-labelledby="stageTitle" tabindex="-1">
+        <h2 class="sr-only" id="stageTitle" data-i18n="stageTitle">预览</h2>
+        <div class="stage-bar">
+          <div class="seg" id="modeSwitch"></div>
+          <div class="seg" id="viewSwitch"></div>
+          <p class="stage-name" id="stageName" aria-live="polite"></p>
+          <button class="btn ghost small" id="theater" type="button" aria-pressed="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4m6 0h4v4m0 6v4h-4m-6 0H3v-4"/></svg><span id="theaterLabel" data-i18n="theater">影院</span>
+          </button>
+        </div>
+        <p class="ai-why" id="aiWhy" hidden></p>
+        <div class="viewport" id="viewport">
+          <div class="frame" id="frame">
+            <canvas id="canvas" width="720" height="1280" tabindex="0" role="img"></canvas>
+            <span class="crop crop-tl" aria-hidden="true"></span><span class="crop crop-tr" aria-hidden="true"></span>
+            <span class="crop crop-bl" aria-hidden="true"></span><span class="crop crop-br" aria-hidden="true"></span>
+          </div>
+          <p class="stage-note" id="storyNote" hidden data-i18n="storyOnly2d"></p>
+        </div>
+        <div class="camera-row" id="cameraControls" hidden role="group" data-i18n-attr="aria-label:cameraLabel">
+          <label class="check"><input id="autoRotate" type="checkbox"><span data-i18n="autoRotate">自动旋转</span></label>
+          <label class="zoom"><span data-i18n="zoom">缩放</span><input id="cameraZoom" class="range" type="range" min=".65" max="1.8" step=".01" value="1"><output id="cameraZoomValue" for="cameraZoom">100%</output></label>
+          <button class="btn ghost small" id="resetCamera" type="button" data-i18n="resetCamera">恢复视角</button>
+          <span class="hint" data-i18n="cameraHint"></span>
+        </div>
+        <div class="transport">
+          <button class="icon-btn" id="play" type="button">
+            <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10m6-10v10"/></svg>
+            <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path class="solid" d="m7 4.5 8.5 5.5L7 15.5z"/></svg>
+          </button>
+          <button class="icon-btn" id="restart" type="button" data-i18n-attr="aria-label:restart;title:restart"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 9A5.6 5.6 0 1 1 6 14M4.5 4v5h5"/></svg></button>
+          <span class="timecode" aria-hidden="true"><span id="timeNow">00:00.0</span><span class="time-total"> / <span id="timeTotal">00:08</span></span></span>
+          <input class="scrub range" id="scrub" type="range" min="0" max="1000" step="1" value="0" data-i18n-attr="aria-label:scrub">
+          <div class="seg seg-mini" id="durationSwitch"></div>
+          <button class="icon-btn" id="screenshot" type="button" data-i18n-attr="aria-label:screenshot;title:screenshot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h3.5l1.2-2h4.6l1.2 2H17V16H3z"/><circle cx="10" cy="11" r="2.6"/></svg></button>
+        </div>
+        <form class="revise" id="revise" hidden>
+          <label class="sr-only" for="revisePrompt" data-i18n="reviseLabel">继续说，让 AI 修改当前画面</label>
+          <input class="revise-input" id="revisePrompt" maxlength="200" autocomplete="off" enterkeyhint="send" data-i18n-attr="placeholder:revisePlaceholder">
+          <button class="icon-btn revise-go" id="reviseGo" type="submit" data-i18n-attr="aria-label:reviseGo;title:reviseGo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg></button>
+        </form>
+        <a class="scroll-cue" href="#about">{{scrollCue}}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12m-5-5 5 5 5-5"/></svg></a>
+      </section>
+
+      <aside class="inspector panel" id="inspector" aria-labelledby="inspectorTitle">
+        <header class="panel-head">
+          <h2 id="inspectorTitle" data-i18n="inspectorTitle">设置</h2>
+          <button class="link-btn" id="reset" type="button" data-i18n="reset" data-i18n-attr="title:resetTip">重置</button>
+        </header>
+        <div class="inspector-body">
+          <section class="group" id="panelParams" role="tabpanel" aria-labelledby="tab-params">
+            <div class="group-head"><h3 data-i18n="palette">配色</h3><span class="meta" id="paletteName"></span></div>
+            <div class="swatches" id="palettes"></div>
+            <div class="group-head"><h3 data-i18n="fusion">融合与对称</h3></div>
+            <div class="fusion" id="fusion">
+              <button class="btn ghost small fusion-add" id="addBlend" type="button" data-i18n="addBlend">＋ 融合第二个公式</button>
+              <div class="fusion-pair" id="blendPair" hidden>
+                <span class="fusion-slot"><span class="slot-tag" aria-hidden="true">A</span><span class="slot-name" id="blendNameA"></span></span>
+                <button class="icon-btn" id="swapBlend" type="button" data-i18n-attr="aria-label:swapBlend;title:swapBlend"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h11l-3-3M16 13H5l3 3"/></svg></button>
+                <button class="fusion-slot slot-button" id="changeBlend" type="button" data-i18n-attr="title:changeBlend"><span class="slot-tag" aria-hidden="true">B</span><span class="slot-name" id="blendNameB"></span></button>
+                <button class="icon-btn" id="removeBlend" type="button" data-i18n-attr="aria-label:removeBlend;title:removeBlend"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+              </div>
+              <div class="fusion-controls" id="blendControls" hidden>
+                <div class="seg seg-wide" id="blendMode"></div>
+                <p class="note" id="blendModeNote"></p>
+                <div class="slider">
+                  <label class="slider-label" for="blendAmount"><span class="slider-name" data-i18n="blendAmount">融合程度</span><output class="slider-value" id="blendAmountValue" for="blendAmount"></output></label>
+                  <input id="blendAmount" class="range" type="range" min="0" max="1" step=".05">
+                </div>
+              </div>
+              <div class="fusion-row">
+                <span class="fusion-label" id="symmetryLabel" data-i18n="symmetry">对称</span>
+                <div class="stepper" role="group" aria-labelledby="symmetryLabel">
+                  <button class="icon-btn" id="symmetryDown" type="button" data-i18n-attr="aria-label:symmetryLess;title:symmetryLess"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button>
+                  <output id="symmetryValue" aria-live="polite"></output>
+                  <button class="icon-btn" id="symmetryUp" type="button" data-i18n-attr="aria-label:symmetryMore;title:symmetryMore"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg></button>
+                </div>
+              </div>
+              <label class="switch" id="mirrorToggle"><input id="mirror" type="checkbox"><span class="switch-ui" aria-hidden="true"></span><span data-i18n="mirror">镜像</span></label>
+              <p class="note" id="fusionNote" hidden></p>
+            </div>
+            <div class="group-head"><h3 data-i18n="params">参数</h3><button class="link-btn" id="randomize" type="button" data-i18n="randomize">随机参数</button></div>
+            <div class="sliders" id="parameters"></div>
+            <div class="sliders">
+              <div class="slider">
+                <label class="slider-label" for="speed"><span class="slider-name" data-i18n="speed">播放速度</span><output class="slider-value" id="speedValue" for="speed"></output></label>
+                <input id="speed" class="range" type="range" min=".2" max="2" step=".1">
+              </div>
+            </div>
+            <figure class="formula-card">
+              <canvas id="formulaCard" role="img"></canvas>
+              <figcaption><span class="note" data-i18n="formulaHint"></span><button class="link-btn" id="copyFormula" type="button" data-i18n="copyFormula">复制完整公式</button></figcaption>
+            </figure>
+          </section>
+          <section class="group" id="panelScene" role="tabpanel" aria-labelledby="tab-scene">
+            <div class="group-head"><h3 data-i18n="scene">画面</h3></div>
+            <label class="field-label" for="title" data-i18n="videoTitle">视频标题</label>
+            <input class="field" id="title" type="text" maxlength="24" data-i18n-attr="placeholder:titlePlaceholder">
+            <div class="phone-only">
+              <div class="field-label" id="durationSceneLabel" data-i18n="durationLabel">视频时长</div>
+              <div class="seg seg-wide" id="durationSwitchScene" aria-labelledby="durationSceneLabel"></div>
+            </div>
+            <div class="switches">
+              <label class="switch"><input id="showFormula" type="checkbox"><span class="switch-ui" aria-hidden="true"></span><span data-i18n="showFormula">叠加公式</span></label>
+              <label class="switch"><input id="trails" type="checkbox"><span class="switch-ui" aria-hidden="true"></span><span data-i18n="trails">粒子拖尾</span></label>
+              <label class="switch" data-i18n-attr="title:introTip"><input id="introMotion" type="checkbox"><span class="switch-ui" aria-hidden="true"></span><span data-i18n="intro">开场动画</span></label>
+            </div>
+            <div class="field-label" id="motionLabel" data-i18n="motion">运镜</div>
+            <div class="seg seg-wide" id="motionSwitch" aria-labelledby="motionLabel"></div>
+            <div class="field-label" id="canvasLangLabel" data-i18n="canvasLang">画面文字</div>
+            <div class="seg seg-wide" id="canvasLangSwitch" aria-labelledby="canvasLangLabel"></div>
+            <div class="story-info" id="storyInfo" hidden>
+              <div class="group-head"><h3 data-i18n="story">讲解</h3><span class="meta" id="storyName"></span></div>
+              <p class="note" data-i18n="storyAbout"></p>
+              <p class="note accent" id="storyOrigin"></p>
+            </div>
+            <details class="advanced" id="advanced">
+              <summary data-i18n="advanced">画风与安全区</summary>
+              <div class="field-label" id="styleLabel" data-i18n="style">画风</div>
+              <div class="seg seg-wide" id="styleSwitch" aria-labelledby="styleLabel"></div>
+              <p class="note" id="styleCopy"></p>
+              <label class="switch" id="safeAreaToggle" data-i18n-attr="title:safeAreaTip"><input id="safeArea" type="checkbox"><span class="switch-ui" aria-hidden="true"></span><span data-i18n="safeArea">平台安全区</span></label>
+            </details>
+          </section>
+          <section class="group" id="panelSound" role="tabpanel" aria-labelledby="tab-sound">
+            <div class="group-head"><h3 data-i18n="sound">声音</h3></div>
+            <div class="audio-row">
+              <label class="sr-only" for="music" data-i18n="music">背景音乐</label>
+              <select class="field" id="music"></select>
+              <button class="btn ghost small" type="button" id="previewMusic" data-i18n="listen">试听</button>
+            </div>
+            <p class="note" id="musicDescription"></p>
+            <div class="sliders">
+              <div class="slider">
+                <label class="slider-label" for="volume"><span class="slider-name" data-i18n="volume">配乐音量</span><output class="slider-value" id="volumeValue" for="volume"></output></label>
+                <input id="volume" class="range" type="range" min="0" max="100" step="1">
+              </div>
+            </div>
+          </section>
+        </div>
+        <p class="attribution" id="remixAttribution" hidden></p>
+        <p class="draft" id="draftStatus" role="status"></p>
+      </aside>
+    </section>
+
+    <section id="community" class="community" hidden>
+      <header class="community-head">
+        <div>
+          <h2 class="community-title" data-i18n="communityTitle">作品社区</h2>
+          <p class="lede" data-i18n="communityCopy"></p>
+        </div>
+        <a class="btn primary" href="{{base}}" id="backToStudio" data-i18n="backToStudio">回到创作台</a>
+      </header>
+      <section id="workDetail" class="work-detail" data-i18n-attr="aria-label:sharedWork" hidden></section>
+      <div class="gallery-head"><h2 data-i18n="worksHeading">最新作品</h2><button class="link-btn" id="refreshWorks" type="button" data-i18n="refresh">刷新</button></div>
+      <p class="gallery-status" id="galleryStatus" role="status"></p>
+      <div class="empty-works" id="emptyWorks" hidden><p data-i18n="emptyWorks"></p><a class="btn ghost" href="{{base}}" id="emptyCta" data-i18n="emptyCta">去创作</a></div>
+      <div id="works" class="works"></div>
+      <button class="btn ghost more" id="moreWorks" type="button" hidden data-i18n="loadMore">加载更多</button>
+      <div class="gallery-head"><h2 data-i18n="examplesHeading">官方示例</h2><span class="meta" data-i18n="examplesHint"></span></div>
+      <p id="examplesStatus" class="gallery-status" role="status"></p>
+      <div id="examples" class="works"></div>
+    </section>
+{{home}}
+  </main>
+{{footer}}
+
+  <div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button class="link-btn" id="toastAction" type="button" hidden></button></div>
+
+  <dialog class="dialog" id="exportDialog" aria-labelledby="exportHeading">
+    <div class="dialog-head"><h2 id="exportHeading" data-i18n="exportHeading">导出竖屏视频</h2><button class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <p class="dialog-copy" id="exportStatus" role="status"></p>
+    <progress class="progress" id="exportProgress" max="1" value="0"></progress>
+    <div class="export-output" id="exportOutput" hidden>
+      <video id="exportPreview" controls playsinline loop preload="metadata"></video>
+      <div class="export-side"><a class="btn primary" id="exportDownload" download></a><p class="note" id="exportMeta"></p></div>
+    </div>
+    <div class="dialog-actions"><button class="btn ghost" id="exportAction" type="button" data-i18n="cancelRecording">取消录制</button></div>
+  </dialog>
+
+  <dialog class="dialog" id="shotDialog" aria-labelledby="shotHeading">
+    <div class="dialog-head"><h2 id="shotHeading" data-i18n="shotHeading">保存截图</h2><button class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <p class="dialog-copy" id="shotStatus" role="status"></p>
+    <div class="export-output" id="shotOutput" hidden>
+      <img id="shotPreview" width="170" height="302" alt="" data-i18n-attr="alt:shotAlt">
+      <div class="export-side"><a class="btn primary" id="shotDownload" download data-i18n="downloadPng">下载 PNG</a><p class="note">720 × 1280</p></div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="publishDialog" aria-labelledby="publishHeading">
+    <div class="dialog-head"><h2 id="publishHeading" data-i18n="publishHeading">发布到作品社区</h2><button class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <form id="publishForm" class="publish-form">
+      <img class="publish-thumb" id="publishThumb" alt="" width="108" height="192">
+      <div class="publish-fields">
+        <p class="dialog-copy" data-i18n="publishCopy"></p>
+        <label class="field-label" for="workName" data-i18n="workName">作品名称</label>
+        <input class="field" id="workName" maxlength="40" required>
+        <label class="field-label" for="authorName" data-i18n="authorName">昵称</label>
+        <input class="field" id="authorName" maxlength="24" data-i18n-attr="placeholder:authorPlaceholder">
+        <p class="form-status" id="publishStatus" role="status"></p>
+        <button class="link-btn" id="clearMissingSource" type="button" hidden data-i18n="clearMissingSource"></button>
+      </div>
+      <div class="dialog-actions"><button class="btn ghost" type="button" data-close data-i18n="cancel">取消</button><button class="btn primary" id="publishButton" type="submit" data-i18n="confirmPublish">确认发布</button></div>
+    </form>
+    <div id="published" hidden>
+      <p class="dialog-copy" data-i18n="published"></p>
+      <label class="field-label" for="publishedUrl" data-i18n="workLink">作品链接</label>
+      <input class="field" id="publishedUrl" readonly>
+      <div class="dialog-actions"><button class="btn ghost" id="copyPublished" type="button" data-i18n="copyLink">复制链接</button><a class="btn primary" id="visitPublished" data-i18n="viewWork">查看作品</a></div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="helpDialog" aria-labelledby="helpHeading">
+    <div class="dialog-head"><h2 id="helpHeading" data-i18n="helpHeading">快捷键</h2><button class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <dl class="keys">
+      <div><dt><kbd>Space</kbd><kbd>K</kbd></dt><dd data-i18n="keyPlay"></dd></div>
+      <div><dt><kbd>R</kbd></dt><dd data-i18n="keyRestart"></dd></div>
+      <div><dt><kbd>F</kbd></dt><dd data-i18n="keyTheater"></dd></div>
+      <div><dt><kbd>←</kbd><kbd>→</kbd></dt><dd data-i18n="keyTemplates"></dd></div>
+      <div><dt id="keysUndo"><kbd>⌘</kbd><kbd>Z</kbd></dt><dd data-i18n="keyUndo"></dd></div>
+      <div><dt id="keysRedo"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>Z</kbd></dt><dd data-i18n="keyRedo"></dd></div>
+      <div><dt><kbd>?</kbd></dt><dd data-i18n="keyHelp"></dd></div>
+    </dl>
+  </dialog>
+
+  <dialog class="dialog" id="signInDialog" aria-labelledby="signInHeading">
+    <div class="dialog-head"><h2 id="signInHeading" data-i18n="signInHeading">登录后用 AI 生成</h2><button class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <form id="emailForm" class="sign-form" novalidate>
+      <p class="dialog-copy" id="signInCopy"></p>
+      <label class="field-label" for="signInEmail" data-i18n="emailLabel">邮箱</label>
+      <input class="field" id="signInEmail" type="email" autocomplete="email" inputmode="email" maxlength="254" required>
+      <p class="form-status" id="emailStatus" role="status"></p>
+      <div class="dialog-actions">
+        <button class="btn ghost" id="useLocal" type="button" data-i18n="useLocal">先用本地匹配</button>
+        <button class="btn primary" id="sendCode" type="submit" data-i18n="sendCode">发送验证码</button>
+      </div>
+      <p class="note sign-privacy">{{signInPrivacy}}</p>
+    </form>
+    <form id="codeForm" class="sign-form" novalidate hidden>
+      <p class="dialog-copy" id="codeSent"></p>
+      <label class="field-label" for="signInCode" data-i18n="codeLabel">6 位验证码</label>
+      <input class="field code-field" id="signInCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required>
+      <p class="form-status" id="codeStatus" role="status"></p>
+      <div class="dialog-actions">
+        <button class="link-btn" id="changeEmail" type="button" data-i18n="changeEmail">换个邮箱</button>
+        <button class="link-btn" id="resendCode" type="button" data-i18n="resend">重新发送</button>
+        <button class="btn primary" id="verifyButton" type="submit" data-i18n="verify">登录</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="accountDialog" aria-labelledby="accountHeading">
+    <div class="dialog-head"><h2 id="accountHeading" data-i18n="accountHeading">账号</h2><button class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <p class="account-email" id="accountEmail"></p>
+    <p class="dialog-copy" id="accountUsage"></p>
+    <p class="note" data-i18n="accountNote">发布的作品是匿名的，不和账号关联。</p>
+    <div class="dialog-actions">
+      <button class="link-btn" id="deleteAccount" type="button" data-i18n="deleteAccount">删除账号</button>
+      <button class="btn ghost" id="signOut" type="button" data-i18n="signOut">退出登录</button>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">{{noscript}}</p></noscript>
+</body>
+</html>

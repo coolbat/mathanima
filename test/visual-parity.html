@@ -1,0 +1,79 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>原型渲染一致性校验</title>
+<style>body{font:15px system-ui;margin:24px;background:#f7f7f7}canvas,iframe{width:180px;height:320px;border:0}.row{display:flex;gap:16px;align-items:start}li{margin:5px 0}.pass{color:#176b33}.fail{color:#b11}</style>
+<h1>原型 → 工作台：同一时间、同一参数逐像素对比</h1>
+<p id="status">正在校验四个模板 × 五套配色…</p>
+<ul id="results"></ul>
+<div class="row" id="preview"></div>
+<script type="module">
+import { createRenderer } from '../public/lib/renderer.js';
+import { defaultProject } from '../public/lib/project.js';
+import { TEMPLATES, PALETTES } from '../public/lib/templates.js';
+const templates=TEMPLATES.filter(t=>t.reference);
+const results=document.querySelector('#results');
+let failures=0;
+function mismatch(a,b){
+  const x=a.getContext('2d').getImageData(0,0,720,1280).data,y=b.getContext('2d').getImageData(0,0,720,1280).data;
+  const result={pixels:0,formula:0,art:0,title:0,minX:720,minY:1280,maxX:-1,maxY:-1,maxChannelDelta:0};
+  for(let i=0;i<x.length;i+=4)if(x[i]!==y[i]||x[i+1]!==y[i+1]||x[i+2]!==y[i+2]||x[i+3]!==y[i+3]){
+    const px=(i/4)%720,py=Math.floor(i/4/720);
+    result.pixels++;result[py<250?'formula':py<1100?'art':'title']++;
+    result.minX=Math.min(result.minX,px);result.maxX=Math.max(result.maxX,px);
+    result.minY=Math.min(result.minY,py);result.maxY=Math.max(result.maxY,py);
+    for(let c=0;c<4;c++)result.maxChannelDelta=Math.max(result.maxChannelDelta,Math.abs(x[i+c]-y[i+c]));
+  }
+  return result;
+}
+// In a fresh browser the prototype's first loads can draw a slightly different
+// frame; later loads match each other and the studio exactly (see
+// output/p2/parity-probe.html). A combination that differs gets one more load of
+// the prototype, and the comparison stays pixel-exact.
+async function prototypeCanvas(i,j){
+  const frame=document.createElement('iframe');
+  frame.src='../'+encodeURIComponent('公式生命-原型.html')+'?static=1&t=2&tpl='+i+'&theme='+j;
+  const ready=new Promise((resolve,reject)=>{frame.onload=resolve;frame.onerror=reject;});
+  document.body.append(frame);await ready;
+  return frame;
+}
+for(let i=0;i<templates.length;i++)for(let j=0;j<5;j++){
+  let frame=await prototypeCanvas(i,j);
+  let original=frame.contentDocument.getElementById('cv');
+  const project={...defaultProject(templates[i].id),paletteId:PALETTES[j].id,intro:false,safeArea:false,style:'classic'};
+  const canvas=document.createElement('canvas');canvas.width=720;canvas.height=1280;
+  const renderer=createRenderer(canvas);
+  const output=document.createElement('canvas');output.width=720;output.height=1280;
+  const exportRenderer=createRenderer(output);
+  for(let k=0;k<8;k++){
+    const time=2-(7-k)*.03;
+    renderer.draw(project,time);
+    exportRenderer.draw(project,time,{exporting:true,elapsed:time});
+  }
+  let diagnostic=mismatch(original,canvas), retried=false;
+  if(diagnostic.pixels){
+    frame.remove();frame=await prototypeCanvas(i,j);original=frame.contentDocument.getElementById('cv');
+    diagnostic=mismatch(original,canvas);retried=true;
+  }
+  const exportDiagnostic=mismatch(canvas,output);
+  const difference=diagnostic.pixels,exportDifference=exportDiagnostic.pixels;
+  const line=document.createElement('li');
+  line.className=difference||exportDifference?'fail':'pass';
+  line.textContent=templates[i].name+' / '+PALETTES[j].name+'：原型与预览 '+difference+' 个像素差异；预览与导出 '+exportDifference+' 个像素差异'+(retried?'（原型重新加载 1 次）':'');
+  if(difference){
+    const detail=document.createElement('div');detail.style.font='12px monospace';
+    detail.textContent='区域差异：公式 '+diagnostic.formula+' / 动画 '+diagnostic.art+' / 标题 '+diagnostic.title
+      +'；范围 ('+diagnostic.minX+','+diagnostic.minY+')–('+diagnostic.maxX+','+diagnostic.maxY+')'
+      +'；最大通道差 '+diagnostic.maxChannelDelta;
+    line.append(detail);
+  }
+  results.append(line);if(difference||exportDifference)failures++;
+  if(i===0&&j===0){
+    const baseline=document.createElement('canvas');baseline.width=720;baseline.height=1280;
+    baseline.getContext('2d').drawImage(original,0,0);
+    document.querySelector('#preview').append(baseline,canvas);
+  }
+  frame.remove();
+}
+document.querySelector('#status').textContent=failures?'失败：'+failures+' 个组合不一致':'通过：20 / 20 个组合逐像素一致，预览与导出一致';
+document.documentElement.dataset.result=failures?'fail':'pass';
+</script>

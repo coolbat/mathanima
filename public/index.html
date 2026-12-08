@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0e0f15">
+  <meta name="color-scheme" content="dark">
+  <title>Math Art Generator – Animated Equation Art | MathAnima</title>
+  <meta name="description" content="Turn real equations into glowing particle animations: the Lorenz attractor, the heart curve and 43 more. Export 9:16 loops for TikTok, Reels and Shorts. Free.">
+  <link rel="canonical" href="https://mathanima.com/">
+  <link rel="alternate" hreflang="en" href="https://mathanima.com/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://mathanima.com/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://mathanima.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathAnima">
+  <meta property="og:title" content="MathAnima – Math Art Generator">
+  <meta property="og:description" content="Turn real equations into glowing particle animations: the Lorenz attractor, the heart curve and 43 more. Export 9:16 loops for TikTok, Reels and Shorts. Free.">
+  <meta property="og:url" content="https://mathanima.com/">
+  <meta property="og:image" content="https://mathanima.com/og/home-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Particle animations drawn from equations: a Lorenz butterfly, a beating heart and a black hole">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="/lang.js"></script>
+  <link rel="icon" href="/orbit.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/katex/KaTeX_Main-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/katex/KaTeX_Math-BoldItalic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/studio.css">
+  <script type="module" src="/studio.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MathAnima","alternateName":"公式生命","url":"https://mathanima.com/","inLanguage":"en","description":"Turn real equations into glowing particle animations: the Lorenz attractor, the heart curve and 43 more. Export 9:16 loops for TikTok, Reels and Shorts. Free.","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript. Video export works best in Chrome or Edge.","image":"https://mathanima.com/og/home-en.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+  <a class="skip" href="#stage" data-i18n="skip">Skip to preview</a>
+  <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ff4d6d"/><stop offset=".3" stop-color="#ffb703"/><stop offset=".55" stop-color="#3ef0a0"/>
+        <stop offset=".78" stop-color="#36d6ff"/><stop offset="1" stop-color="#b980ff"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <header class="bar">
+    <a aria-label="MathAnima home" class="brand" href="/" id="brand" data-i18n-attr="aria-label:brandHome">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M34.5 20.0L34.2 21.9L33.4 23.8L32.1 25.5L30.3 27.3L28.1 28.8L25.5 30.3L22.8 31.5L20.0 32.6L17.2 33.4L14.5 34.0L11.9 34.4L9.7 34.5L7.9 34.4L6.6 34.0L5.8 33.4L5.5 32.6L5.8 31.5L6.6 30.3L7.9 28.8L9.7 27.3L11.9 25.5L14.5 23.8L17.2 21.9L20.0 20.0L22.8 18.1L25.5 16.2L28.1 14.5L30.3 12.8L32.1 11.2L33.4 9.7L34.2 8.5L34.5 7.4L34.2 6.6L33.4 6.0L32.1 5.6L30.3 5.5L28.1 5.6L25.5 6.0L22.8 6.6L20.0 7.4L17.2 8.5L14.5 9.7L11.9 11.2L9.7 12.7L7.9 14.5L6.6 16.2L5.8 18.1L5.5 20.0L5.8 21.9L6.6 23.8L7.9 25.5L9.7 27.3L11.9 28.8L14.5 30.3L17.2 31.5L20.0 32.6L22.8 33.4L25.5 34.0L28.1 34.4L30.3 34.5L32.1 34.4L33.4 34.0L34.2 33.4L34.5 32.6L34.2 31.5L33.4 30.3L32.1 28.8L30.3 27.2L28.1 25.5L25.5 23.8L22.8 21.9L20.0 20.0L17.2 18.1L14.5 16.2L11.9 14.5L9.7 12.8L7.9 11.2L6.6 9.7L5.8 8.5L5.5 7.4L5.8 6.6L6.6 6.0L7.9 5.6L9.7 5.5L11.9 5.6L14.5 6.0L17.2 6.6L20.0 7.4L22.8 8.5L25.5 9.7L28.1 11.2L30.3 12.7L32.1 14.5L33.4 16.2L34.2 18.1L34.5 20.0Z"/></svg>
+      <span class="brand-text"><span class="brand-main">MathAnima</span><span class="brand-sub" lang="zh-CN">公式生命</span></span>
+    </a>
+    <h1 class="tagline">Math Art Generator</h1>
+    <nav aria-label="Main" class="views" data-i18n-attr="aria-label:navLabel">
+      <a id="navStudio" href="/" aria-current="page" data-i18n="navStudio">Studio</a>
+      <a id="navGallery" href="/#community" data-i18n="navGallery">Community</a>
+    </nav>
+    <div class="bar-tools">
+      <div aria-label="History" class="tool-group studio-only" role="group" data-i18n-attr="aria-label:history">
+        <button title="Undo (⌘Z / Ctrl+Z)" aria-label="Undo" class="icon-btn" id="undo" type="button" disabled data-i18n-attr="aria-label:undo;title:undoTip"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h8.5a3.5 3.5 0 0 1 0 7H10"/></svg></button>
+        <button title="Redo (⇧⌘Z / Ctrl+Y)" aria-label="Redo" class="icon-btn" id="redo" type="button" disabled data-i18n-attr="aria-label:redo;title:redoTip"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5 4 4-4 4M16 9H7.5a3.5 3.5 0 0 0 0 7H10"/></svg></button>
+      </div>
+      <div class="seg seg-mini" id="langSwitch"></div>
+      <button class="icon-btn lang-toggle" id="langToggle" type="button"></button>
+      <button title="Shortcuts" aria-label="Shortcuts" class="icon-btn help-btn" id="openHelp" type="button" data-i18n-attr="aria-label:help;title:help"><span aria-hidden="true">?</span></button>
+      <button aria-label="Publish" class="btn ghost studio-only" id="openPublish" type="button" data-i18n-attr="aria-label:publish">
+        <svg class="phone-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 3 3 9l6 2 2 6zM9 11l8-8"/></svg><span data-i18n="publish">Publish</span>
+      </button>
+      <button aria-label="Export video" class="btn primary studio-only" id="exportVideo" type="button" data-i18n-attr="aria-label:exportVideo">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m-4-4 4 4 4-4M4 13v3h12v-3"/></svg><span data-i18n="exportVideo">Export video</span>
+      </button>
+    </div>
+  </header>
+  <div class="lang-hint" id="langHint" hidden>
+    <p>This page is also available in Chinese.</p>
+    <button class="btn ghost small" id="langHintGo" type="button" lang="zh-CN">中文版</button>
+    <button class="icon-btn" id="langHintClose" type="button" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+  </div>
+
+  <main id="main">
+    <section id="studio" class="studio" data-tab="templates">
+      <div aria-label="Panels" class="tabs" role="tablist" id="panelTabs" data-i18n-attr="aria-label:panels">
+        <button role="tab" type="button" id="tab-templates" data-tab="templates" aria-controls="library" aria-selected="true" data-i18n="tabTemplates">Create</button>
+        <button role="tab" type="button" id="tab-params" data-tab="params" aria-controls="panelParams" aria-selected="false" tabindex="-1" data-i18n="tabParams">Parameters</button>
+        <button role="tab" type="button" id="tab-scene" data-tab="scene" aria-controls="panelScene" aria-selected="false" tabindex="-1" data-i18n="tabScene">Scene</button>
+        <button role="tab" type="button" id="tab-sound" data-tab="sound" aria-controls="panelSound" aria-selected="false" tabindex="-1" data-i18n="tabSound">Sound</button>
+      </div>
+
+      <aside class="library panel" id="library" aria-labelledby="libraryTitle">
+        <header class="panel-head">
+          <h2 id="libraryTitle" data-i18n="createTitle">Create</h2>
+          <button class="btn ghost small account-btn" id="accountButton" type="button" hidden></button>
+        </header>
+        <div class="library-body" id="libraryBody">
+          <form class="compose" id="compose">
+            <div class="compose-box">
+              <label class="sr-only" for="composePrompt" data-i18n="composeLabel">Describe the picture you want</label>
+              <textarea placeholder="Describe the picture you want…" id="composePrompt" rows="3" maxlength="200" enterkeyhint="send" data-i18n-attr="placeholder:composePlaceholder"></textarea>
+              <div class="compose-foot">
+                <p class="compose-mode" id="composeMode"></p>
+                <button class="btn primary small" id="composeGo" type="submit"><span aria-hidden="true">✦</span><span data-i18n="composeGo">Generate</span></button>
+              </div>
+            </div>
+            <div aria-label="Examples" class="compose-examples" id="composeExamples" role="group" data-i18n-attr="aria-label:composeExamples"></div>
+            <div class="compose-status" id="composeStatusRow"><p id="composeStatus" role="status"></p><button class="link-btn" id="composeAction" type="button" hidden></button></div>
+          </form>
+          <section class="results" id="results" hidden aria-labelledby="resultsTitle">
+            <div class="results-head"><h3 id="resultsTitle" data-i18n="resultsTitle">Ideas</h3><button class="link-btn" id="composeMore" type="button" data-i18n="composeMore">Another set</button></div>
+            <div class="ideas" id="ideas" role="listbox" aria-labelledby="resultsTitle"></div>
+          </section>
+          <div class="library-divider" id="templatesHead"><span data-i18n="fromTemplate">Or start from a template</span><span class="count" id="templateCount"></span></div>
+          <form class="finder" id="finder" role="search">
+            <label class="search">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5"/><path d="m12.4 12.4 4.1 4.1"/></svg>
+              <input aria-label="Search templates by name" placeholder="Search templates" id="templateSearch" type="search" autocomplete="off" enterkeyhint="search" data-i18n-attr="placeholder:searchPlaceholder;aria-label:searchLabel">
+            </label>
+          </form>
+          <div class="chips" id="filters"></div>
+          <div class="pick-banner" id="pickBanner" hidden role="status"><span id="pickText"></span><button class="link-btn" id="pickCancel" type="button" data-i18n="cancel">Cancel</button></div>
+          <p class="empty" id="emptyTemplates" hidden data-i18n="emptyTemplates">No template has that name. To make something new, describe it in the box above.</p>
+          <div class="cards" id="templates"></div>
+        </div>
+      </aside>
+
+      <section class="stage" id="stage" aria-labelledby="stageTitle" tabindex="-1">
+        <h2 class="sr-only" id="stageTitle" data-i18n="stageTitle">Preview</h2>
+        <div class="stage-bar">
+          <div class="seg" id="modeSwitch"></div>
+          <div class="seg" id="viewSwitch"></div>
+          <p class="stage-name" id="stageName" aria-live="polite"></p>
+          <button class="btn ghost small" id="theater" type="button" aria-pressed="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4m6 0h4v4m0 6v4h-4m-6 0H3v-4"/></svg><span id="theaterLabel" data-i18n="theater">Theater</span>
+          </button>
+        </div>
+        <p class="ai-why" id="aiWhy" hidden></p>
+        <div class="viewport" id="viewport">
+          <div class="frame" id="frame">
+            <canvas id="canvas" width="720" height="1280" tabindex="0" role="img"></canvas>
+            <span class="crop crop-tl" aria-hidden="true"></span><span class="crop crop-tr" aria-hidden="true"></span>
+            <span class="crop crop-bl" aria-hidden="true"></span><span class="crop crop-br" aria-hidden="true"></span>
+          </div>
+          <p class="stage-note" id="storyNote" hidden data-i18n="storyOnly2d">Explainers play in 2D</p>
+        </div>
+        <div aria-label="3D camera" class="camera-row" id="cameraControls" hidden role="group" data-i18n-attr="aria-label:cameraLabel">
+          <label class="check"><input id="autoRotate" type="checkbox"><span data-i18n="autoRotate">Auto-rotate</span></label>
+          <label class="zoom"><span data-i18n="zoom">Zoom</span><input id="cameraZoom" class="range" type="range" min=".65" max="1.8" step=".01" value="1"><output id="cameraZoomValue" for="cameraZoom">100%</output></label>
+          <button class="btn ghost small" id="resetCamera" type="button" data-i18n="resetCamera">Reset view</button>
+          <span class="hint" data-i18n="cameraHint">Drag to rotate · scroll to zoom</span>
+        </div>
+        <div class="transport">
+          <button class="icon-btn" id="play" type="button">
+            <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10m6-10v10"/></svg>
+            <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path class="solid" d="m7 4.5 8.5 5.5L7 15.5z"/></svg>
+          </button>
+          <button title="Play from start" aria-label="Play from start" class="icon-btn" id="restart" type="button" data-i18n-attr="aria-label:restart;title:restart"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 9A5.6 5.6 0 1 1 6 14M4.5 4v5h5"/></svg></button>
+          <span class="timecode" aria-hidden="true"><span id="timeNow">00:00.0</span><span class="time-total"> / <span id="timeTotal">00:08</span></span></span>
+          <input aria-label="Playback position" class="scrub range" id="scrub" type="range" min="0" max="1000" step="1" value="0" data-i18n-attr="aria-label:scrub">
+          <div class="seg seg-mini" id="durationSwitch"></div>
+          <button title="Save still" aria-label="Save still" class="icon-btn" id="screenshot" type="button" data-i18n-attr="aria-label:screenshot;title:screenshot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h3.5l1.2-2h4.6l1.2 2H17V16H3z"/><circle cx="10" cy="11" r="2.6"/></svg></button>
+        </div>
+        <form class="revise" id="revise" hidden>
+          <label class="sr-only" for="revisePrompt" data-i18n="reviseLabel">Keep talking: ask the AI to change this picture</label>
+          <input placeholder="Keep talking: slower, blue and violet, 6-fold symmetry…" class="revise-input" id="revisePrompt" maxlength="200" autocomplete="off" enterkeyhint="send" data-i18n-attr="placeholder:revisePlaceholder">
+          <button title="Change this picture" aria-label="Change this picture" class="icon-btn revise-go" id="reviseGo" type="submit" data-i18n-attr="aria-label:reviseGo;title:reviseGo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg></button>
+        </form>
+        <a class="scroll-cue" href="#about">Learn more<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12m-5-5 5 5 5-5"/></svg></a>
+      </section>
+
+      <aside class="inspector panel" id="inspector" aria-labelledby="inspectorTitle">
+        <header class="panel-head">
+          <h2 id="inspectorTitle" data-i18n="inspectorTitle">Settings</h2>
+          <button title="Restore this template’s defaults and clear the remix source" class="link-btn" id="reset" type="button" data-i18n="reset" data-i18n-attr="title:resetTip">Reset</button>
+        </header>
+        <div class="inspector-body">
+          <section class="group" id="panelParams" role="tabpanel" aria-labelledby="tab-params">
+            <div class="group-head"><h3 data-i18n="palette">Palette</h3><span class="meta" id="paletteName"></span></div>
+            <div class="swatches" id="palettes"></div>
+            <div class="group-head"><h3 data-i18n="fusion">Blend and symmetry</h3></div>
+            <div class="fusion" id="fusion">
+              <button class="btn ghost small fusion-add" id="addBlend" type="button" data-i18n="addBlend">+ Blend in a second formula</button>
+              <div class="fusion-pair" id="blendPair" hidden>
+                <span class="fusion-slot"><span class="slot-tag" aria-hidden="true">A</span><span class="slot-name" id="blendNameA"></span></span>
+                <button title="Swap A and B" aria-label="Swap A and B" class="icon-btn" id="swapBlend" type="button" data-i18n-attr="aria-label:swapBlend;title:swapBlend"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h11l-3-3M16 13H5l3 3"/></svg></button>
+                <button title="Choose another formula" class="fusion-slot slot-button" id="changeBlend" type="button" data-i18n-attr="title:changeBlend"><span class="slot-tag" aria-hidden="true">B</span><span class="slot-name" id="blendNameB"></span></button>
+                <button title="Remove the second formula" aria-label="Remove the second formula" class="icon-btn" id="removeBlend" type="button" data-i18n-attr="aria-label:removeBlend;title:removeBlend"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+              </div>
+              <div class="fusion-controls" id="blendControls" hidden>
+                <div class="seg seg-wide" id="blendMode"></div>
+                <p class="note" id="blendModeNote"></p>
+                <div class="slider">
+                  <label class="slider-label" for="blendAmount"><span class="slider-name" data-i18n="blendAmount">Amount</span><output class="slider-value" id="blendAmountValue" for="blendAmount"></output></label>
+                  <input id="blendAmount" class="range" type="range" min="0" max="1" step=".05">
+                </div>
+              </div>
+              <div class="fusion-row">
+                <span class="fusion-label" id="symmetryLabel" data-i18n="symmetry">Symmetry</span>
+                <div class="stepper" role="group" aria-labelledby="symmetryLabel">
+                  <button title="Fewer copies" aria-label="Fewer copies" class="icon-btn" id="symmetryDown" type="button" data-i18n-attr="aria-label:symmetryLess;title:symmetryLess"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button>
+                  <output id="symmetryValue" aria-live="polite"></output>
+                  <button title="More copies" aria-label="More copies" class="icon-btn" id="symmetryUp" type="button" data-i18n-attr="aria-label:symmetryMore;title:symmetryMore"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg></button>
+                </div>
+              </div>
+              <label class="switch" id="mirrorToggle"><input id="mirror" type="checkbox"><span class="switch-ui" aria-hidden="true"></span><span data-i18n="mirror">Mirror</span></label>
+              <p class="note" id="fusionNote" hidden></p>
+            </div>
+            <div class="group-head"><h3 data-i18n="params">Parameters</h3><button class="link-btn" id="randomize" type="button" data-i18n="randomize">Randomize</button></div>
+            <div class="sliders" id="parameters"></div>
+            <div class="sliders">
+              <div class="slider">
+                <label class="slider-label" for="speed"><span class="slider-name" data-i18n="speed">Speed</span><output class="slider-value" id="speedValue" for="speed"></output></label>
+                <input id="speed" class="range" type="range" min=".2" max="2" step=".1">
+              </div>
+            </div>
+            <figure class="formula-card">
+              <canvas id="formulaCard" role="img"></canvas>
+              <figcaption><span class="note" data-i18n="formulaHint">Drag a slider and the numbers it changes light up on screen.</span><button class="link-btn" id="copyFormula" type="button" data-i18n="copyFormula">Copy full formula</button></figcaption>
+            </figure>
+          </section>
+          <section class="group" id="panelScene" role="tabpanel" aria-labelledby="tab-scene">
+            <div class="group-head"><h3 data-i18n="scene">Scene</h3></div>
+            <label class="field-label" for="title" data-i18n="videoTitle">Video title</label>
+            <input placeholder="Optional" class="field" id="title" type="text" maxlength="24" data-i18n-attr="placeholder:titlePlaceholder">
+            <div class="phone-only">
+              <div class="field-label" id="durationSceneLabel" data-i18n="durationLabel">Video length</div>
+              <div class="seg seg-wide" id="durationSwitchScene" aria-labelledby="durationSceneLabel"></div>
+            </div>
+            <div class="switches">
+              <label class="switch"><input id="showFormula" type="checkbox"><span class="switch-ui" aria-hidden="true"></span><span data-i18n="showFormula">Show formula</span></label>
+              <label class="switch"><input id="trails" type="checkbox"><span class="switch-ui" aria-hidden="true"></span><span data-i18n="trails">Trails</span></label>
+              <label title="The pattern grows in and the formula types out" class="switch" data-i18n-attr="title:introTip"><input id="introMotion" type="checkbox"><span class="switch-ui" aria-hidden="true"></span><span data-i18n="intro">Opening</span></label>
+            </div>
+            <div class="field-label" id="motionLabel" data-i18n="motion">Camera</div>
+            <div class="seg seg-wide" id="motionSwitch" aria-labelledby="motionLabel"></div>
+            <div class="field-label" id="canvasLangLabel" data-i18n="canvasLang">On-screen text</div>
+            <div class="seg seg-wide" id="canvasLangSwitch" aria-labelledby="canvasLangLabel"></div>
+            <div class="story-info" id="storyInfo" hidden>
+              <div class="group-head"><h3 data-i18n="story">Explainer</h3><span class="meta" id="storyName"></span></div>
+              <p class="note" data-i18n="storyAbout">Names the rule, grows the picture step by step, changes one number, then gives the origin and a question.</p>
+              <p class="note accent" id="storyOrigin"></p>
+            </div>
+            <details class="advanced" id="advanced">
+              <summary data-i18n="advanced">Style and safe area</summary>
+              <div class="field-label" id="styleLabel" data-i18n="style">Style</div>
+              <div class="seg seg-wide" id="styleSwitch" aria-labelledby="styleLabel"></div>
+              <p class="note" id="styleCopy"></p>
+              <label title="Keep the title and formula where TikTok, Reels and Shorts buttons never cover them" class="switch" id="safeAreaToggle" data-i18n-attr="title:safeAreaTip"><input id="safeArea" type="checkbox"><span class="switch-ui" aria-hidden="true"></span><span data-i18n="safeArea">Platform safe area</span></label>
+            </details>
+          </section>
+          <section class="group" id="panelSound" role="tabpanel" aria-labelledby="tab-sound">
+            <div class="group-head"><h3 data-i18n="sound">Sound</h3></div>
+            <div class="audio-row">
+              <label class="sr-only" for="music" data-i18n="music">Music</label>
+              <select class="field" id="music"></select>
+              <button class="btn ghost small" type="button" id="previewMusic" data-i18n="listen">Listen</button>
+            </div>
+            <p class="note" id="musicDescription"></p>
+            <div class="sliders">
+              <div class="slider">
+                <label class="slider-label" for="volume"><span class="slider-name" data-i18n="volume">Volume</span><output class="slider-value" id="volumeValue" for="volume"></output></label>
+                <input id="volume" class="range" type="range" min="0" max="100" step="1">
+              </div>
+            </div>
+          </section>
+        </div>
+        <p class="attribution" id="remixAttribution" hidden></p>
+        <p class="draft" id="draftStatus" role="status"></p>
+      </aside>
+    </section>
+
+    <section id="community" class="community" hidden>
+      <header class="community-head">
+        <div>
+          <h2 class="community-title" data-i18n="communityTitle">Community</h2>
+          <p class="lede" data-i18n="communityCopy">Open someone’s formula and keep going. Remixes credit the source.</p>
+        </div>
+        <a class="btn primary" href="/" id="backToStudio" data-i18n="backToStudio">Back to studio</a>
+      </header>
+      <section aria-label="Shared work" id="workDetail" class="work-detail" data-i18n-attr="aria-label:sharedWork" hidden></section>
+      <div class="gallery-head"><h2 data-i18n="worksHeading">Latest</h2><button class="link-btn" id="refreshWorks" type="button" data-i18n="refresh">Refresh</button></div>
+      <p class="gallery-status" id="galleryStatus" role="status"></p>
+      <div class="empty-works" id="emptyWorks" hidden><p data-i18n="emptyWorks">Nothing published yet. Make one and be the first here.</p><a class="btn ghost" href="/" id="emptyCta" data-i18n="emptyCta">Start creating</a></div>
+      <div id="works" class="works"></div>
+      <button class="btn ghost more" id="moreWorks" type="button" hidden data-i18n="loadMore">Load more</button>
+      <div class="gallery-head"><h2 data-i18n="examplesHeading">Examples</h2><span class="meta" data-i18n="examplesHint">Pick one and remix it</span></div>
+      <p id="examplesStatus" class="gallery-status" role="status"></p>
+      <div id="examples" class="works"></div>
+    </section>
+  <div class="home" id="about">
+    <section class="home-section" id="intro" aria-labelledby="h-intro">
+      <h2 id="h-intro">Turn equations into moving art</h2>
+      <p>MathAnima is a math art generator that runs in your browser. Pick an equation and thousands of particles draw it and set it moving. Drag a slider and the numbers in the formula change with the picture. Then export a vertical video for TikTok, Reels or Shorts.</p>
+      <ul class="badges"><li>Free</li><li>Runs in your browser</li><li>9:16 video export</li><li>45 formulas</li><li>English and Chinese</li></ul>
+    </section>
+    <section class="home-section" id="how" aria-labelledby="h-how">
+      <h2 id="h-how">How to make math art in 3 steps</h2>
+      <ol class="steps">
+        <li class="step"><span class="step-n" aria-hidden="true">1</span><h3>Pick a formula, or describe a picture</h3><p>Start from 45 formulas, search them by name, or write one sentence and choose from four ideas.</p></li>
+        <li class="step"><span class="step-n" aria-hidden="true">2</span><h3>Drag the sliders</h3><p>Each slider is a number in the formula. The number lights up on screen while it changes.</p></li>
+        <li class="step"><span class="step-n" aria-hidden="true">3</span><h3>Export a 9:16 video</h3><p>An MP4 of 8 or 12 seconds that loops without a seam, with music if you want it.</p></li>
+      </ol>
+    </section>
+    <section class="home-section" id="formulas" aria-labelledby="h-formulas">
+      <h2 id="h-formulas">45 equations to start from: the Lorenz attractor, Fourier epicycles, the heart curve</h2>
+      <p>Every picture below is drawn by the formula under its name. Open one and change its numbers.</p>
+      <h3 class="dir-group">Chaos, physics and the cosmos</h3>
+      <ul class="dir-grid">
+          <li><a class="dir-card" href="?t=lorenz" data-template="lorenz" aria-label="Open Lorenz Butterfly in the studio"><img src="/thumbs/lorenz.webp" alt="Lorenz Butterfly – Six streams race along one chaotic orbit, never repeating, never leaving the two wings." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Lorenz Butterfly</span><span class="dir-formula">dx/dt = σ(y − x),  dz/dt = xy − βz</span></a></li>
+          <li><a class="dir-card" href="?t=rossler" data-template="rossler" aria-label="Open Infinite Approach in the studio"><img src="/thumbs/rossler.webp" alt="Infinite Approach – Six orbits come ever closer on one attractor without crossing, swirling out and folding back." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Infinite Approach</span><span class="dir-formula">dx/dt = −y − z,  dz/dt = b + z(x − c)</span></a></li>
+          <li><a class="dir-card" href="?t=galaxy-collision" data-template="galaxy-collision" aria-label="Open Galaxy Collision in the studio"><img src="/thumbs/galaxy-collision.webp" alt="Galaxy Collision – Two spiral galaxies brush past; gravity pulls out a bridge and two long tidal tails." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Galaxy Collision</span><span class="dir-formula">r̈ = −Σ Mₖ(r − Rₖ) / (|r − Rₖ|² + ε²)^(3/2)</span></a></li>
+          <li><a class="dir-card" href="?t=black-hole" data-template="black-hole" aria-label="Open Black Hole Lens in the studio"><img src="/thumbs/black-hole.webp" alt="Black Hole Lens – Light from the far side of the disk bends over the hole; the near side is brighter." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Black Hole Lens</span><span class="dir-formula">b² − s·b − 4M·d = 0</span></a></li>
+          <li><a class="dir-card" href="?t=harmonograph" data-template="harmonograph" aria-label="Open Harmonograph in the studio"><img src="/thumbs/harmonograph.webp" alt="Harmonograph – A damped pendulum loses energy; the trace gathers to the center." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Harmonograph</span><span class="dir-formula">X = e^(−1.3u)·(0.67 sin(2.7s + 0.2t) + …)</span></a></li>
+          <li><a class="dir-card" href="?t=interference" data-template="interference" aria-label="Open Interference in the studio"><img src="/thumbs/interference.webp" alt="Interference – Two waves meet; only nodes above a threshold leave dots." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Interference</span><span class="dir-formula">A = sin(12d₊ − t) + sin(12d₋ + t)</span></a></li>
+          <li><a class="dir-card" href="?t=breather" data-template="breather" aria-label="Open Breather Surface in the studio"><img src="/thumbs/breather.webp" alt="Breather Surface – A breather solution of the sine-Gordon equation, rolling up and opening like a breathing star." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Breather Surface</span><span class="dir-formula">x = −u + 2r·cosh(au)·sinh(au) / d</span></a></li>
+          <li><a class="dir-card" href="?t=galaxy" data-template="galaxy" aria-label="Open Galaxy in the studio"><img src="/thumbs/galaxy.webp" alt="Galaxy – 18,000 particles gather into a turning spiral galaxy." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Galaxy</span><span class="dir-formula">θ = 4π·r/175 + 2πm/3 + 0.35t</span></a></li>
+          <li><a class="dir-card" href="?t=binary-vortex" data-template="binary-vortex" aria-label="Open Twin Vortex in the studio"><img src="/thumbs/binary-vortex.webp" alt="Twin Vortex – Two layered vortices circle each other with six tidal ribbons between them." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Twin Vortex</span><span class="dir-formula">θ = σ(2πm/3 + 4.68π(1 − u) − 0.38t)</span></a></li>
+          <li><a class="dir-card" href="?t=accretion" data-template="accretion" aria-label="Open Event Horizon in the studio"><img src="/thumbs/accretion.webp" alt="Event Horizon – Thin dust spirals into an empty horizon past two polar jets." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Event Horizon</span><span class="dir-formula">θ = 2πv + t(1 − r)</span></a></li>
+          <li><a class="dir-card" href="?t=supernova" data-template="supernova" aria-label="Open Supernova in the studio"><img src="/thumbs/supernova.webp" alt="Supernova – An expanding shell breaks into bright streaks and scattered sparks." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Supernova</span><span class="dir-formula">r = s(0.8 + 0.13 sin 1.2t + 0.19 cos(8θ + 2s − t))</span></a></li>
+          <li><a class="dir-card" href="?t=nebula" data-template="nebula" aria-label="Open Nebula in the studio"><img src="/thumbs/nebula.webp" alt="Nebula – Thin gas winds into filaments on a torus, a cloud still in motion." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Nebula</span><span class="dir-formula">r = 0.68 + 0.29 cos φ,  φ = 5θ + 2πv + 0.65t</span></a></li>
+          <li><a class="dir-card" href="?t=aurora" data-template="aurora" aria-label="Open Aurora Curtain in the studio"><img src="/thumbs/aurora.webp" alt="Aurora Curtain – Layered curtains unfold in a crosswind." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Aurora Curtain</span><span class="dir-formula">X = 2u − 1 + 0.28 sin(2πv + 0.7t)</span></a></li>
+          <li><a class="dir-card" href="?t=crescent" data-template="crescent" aria-label="Open Crescent Moon in the studio"><img src="/thumbs/crescent.webp" alt="Crescent Moon – A disk of stardust cut by an off-center shadow." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Crescent Moon</span><span class="dir-formula">(X − δ)² + (Y + 0.12)² &gt; 0.757</span></a></li>
+          <li><a class="dir-card" href="?t=celestial-engine" data-template="celestial-engine" aria-label="Open Orrery in the studio"><img src="/thumbs/celestial-engine.webp" alt="Orrery – Fifteen folded rings tilt, cross and turn around a pulsing core." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Orrery</span><span class="dir-formula">r = 42 + 19g + 5 sin(5θ + 0.7g + 0.5t)</span></a></li>
+      </ul>
+      <h3 class="dir-group">Plants and growth</h3>
+      <ul class="dir-grid">
+          <li><a class="dir-card" href="?t=seedhead" data-template="seedhead" aria-label="Open Sunflower Head in the studio"><img src="/thumbs/seedhead.webp" alt="Sunflower Head – Seeds placed at the golden angle form crossing spirals." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Sunflower Head</span><span class="dir-formula">θₙ = n × 137.5°,  r = c·√n</span></a></li>
+          <li><a class="dir-card" href="?t=christmas-tree" data-template="christmas-tree" aria-label="Open Christmas Tree in the studio"><img src="/thumbs/christmas-tree.webp" alt="Christmas Tree – Sunflower seeds at the golden angle, wrapped onto a cone, grow into a tree; three garlands spiral up while snow falls." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Christmas Tree</span><span class="dir-formula">θₙ = n·137.5°,  sₙ = √(n/N)</span></a></li>
+          <li><a class="dir-card" href="?t=barnsley-fern" data-template="barnsley-fern" aria-label="Open Fractal Fern in the studio"><img src="/thumbs/barnsley-fern.webp" alt="Fractal Fern – Four affine maps applied at random: 18,000 points make a fern swaying in the wind." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Fractal Fern</span><span class="dir-formula">f₂: (x, y) → 0.85·R(x, y) + (0, 1.6)</span></a></li>
+          <li><a class="dir-card" href="?t=fern" data-template="fern" aria-label="Open Fiddlehead in the studio"><img src="/thumbs/fern.webp" alt="Fiddlehead – Fronds radiate from a spiral stem, smaller at every turn." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Fiddlehead</span><span class="dir-formula">θ = 2π·1.65s + 0.2t,  r = 0.88(1 − 0.84s)</span></a></li>
+          <li><a class="dir-card" href="?t=lotus-mandala" data-template="lotus-mandala" aria-label="Open Fractal Lotus in the studio"><img src="/thumbs/lotus-mandala.webp" alt="Fractal Lotus – Six layers of petals turn in turn; each petal splits again into smaller veined petals." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Fractal Lotus</span><span class="dir-formula">θ = 2πk/8 + ℓπ/8 + (−1)ˡ·0.09t</span></a></li>
+          <li><a class="dir-card" href="?t=lotus" data-template="lotus" aria-label="Open Lotus Cup in the studio"><img src="/thumbs/lotus.webp" alt="Lotus Cup – Layers of petals on concentric rings, slowly opening at the rim." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Lotus Cup</span><span class="dir-formula">θ₀ = 2πk/8 + 0.29j</span></a></li>
+          <li><a class="dir-card" href="?t=ginkgo" data-template="ginkgo" aria-label="Open Ginkgo in the studio"><img src="/thumbs/ginkgo.webp" alt="Ginkgo – Fine veins fan out from one point; the split edge sways." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Ginkgo</span><span class="dir-formula">X = r sin θ,  Y = 0.45 − 1.42r cos θ</span></a></li>
+          <li><a class="dir-card" href="?t=dandelion" data-template="dandelion" aria-label="Open Dandelion in the studio"><img src="/thumbs/dandelion.webp" alt="Dandelion – Seeds resting on a floating crown of fine filaments." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Dandelion</span><span class="dir-formula">θ = kπ(3 − √5) + 0.14t</span></a></li>
+          <li><a class="dir-card" href="?t=heartflower" data-template="heartflower" aria-label="Open Heart Flower in the studio"><img src="/thumbs/heartflower.webp" alt="Heart Flower – Forty layers of curves overlap; the petals open over time." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Heart Flower</span><span class="dir-formula">r = ρ(0.55 + 0.45|sin(5θ/2 + (0.6 + ℓ)t)|)</span></a></li>
+          <li><a class="dir-card" href="?t=collatz" data-template="collatz" aria-label="Open Collatz Coral in the studio"><img src="/thumbs/collatz.webp" alt="Collatz Coral – Every number walks back to 1 by “halve if even, triple plus one if odd”; drawn backwards, the paths grow into coral." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Collatz Coral</span><span class="dir-formula">n → n/2  or  n → 3n + 1</span></a></li>
+          <li><a class="dir-card" href="?t=nautilus" data-template="nautilus" aria-label="Open Nautilus in the studio"><img src="/thumbs/nautilus.webp" alt="Nautilus – Chamber after chamber grows along a logarithmic spiral." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Nautilus</span><span class="dir-formula">r = e^(0.18(θ − 2π·2.6))</span></a></li>
+      </ul>
+      <h3 class="dir-group">Curves and geometry</h3>
+      <ul class="dir-grid">
+          <li><a class="dir-card" href="?t=heart" data-template="heart" aria-label="Open Beating Heart in the studio"><img src="/thumbs/heart.webp" alt="Beating Heart – The classic heart curve x = 16 sin³θ, filled with 18,000 points that pulse with every beat." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Beating Heart</span><span class="dir-formula">x = 16 sin³θ,  y = 13 cos θ − 5 cos 2θ − 2 cos 3θ − cos 4θ</span></a></li>
+          <li><a class="dir-card" href="?t=times-circle" data-template="times-circle" aria-label="Open Times-Table Circle in the studio"><img src="/thumbs/times-circle.webp" alt="Times-Table Circle – Point k on a circle joins point m·k; a heart appears in the envelope of the chords." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Times-Table Circle</span><span class="dir-formula">P(k) → P(m·k mod N)</span></a></li>
+          <li><a class="dir-card" href="?t=epicycles" data-template="epicycles" aria-label="Open Epicycles in the studio"><img src="/thumbs/epicycles.webp" alt="Epicycles – Three circles turn end to end at their own speeds; the outer pen draws a closed orbit." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Epicycles</span><span class="dir-formula">z(θ) = e^(iθ) + 0.45·e^(6iθ) + 0.162·e^(−4iθ)</span></a></li>
+          <li><a class="dir-card" href="?t=lissajous" data-template="lissajous" aria-label="Open Phase Echo in the studio"><img src="/thumbs/lissajous.webp" alt="Phase Echo – Two independent oscillations weave a transparent thread." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Phase Echo</span><span class="dir-formula">X = sin(3θ + φ),  Y = 0.84 sin 4θ</span></a></li>
+          <li><a class="dir-card" href="?t=spirograph" data-template="spirograph" aria-label="Open Spirograph in the studio"><img src="/thumbs/spirograph.webp" alt="Spirograph – A small circle rolls inside a large one; the pen leaves dense loops." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Spirograph</span><span class="dir-formula">X = ((R − r) cos θ + d cos kθ) / R</span></a></li>
+          <li><a class="dir-card" href="?t=torusknot" data-template="torusknot" aria-label="Open Torus Knot in the studio"><img src="/thumbs/torusknot.webp" alt="Torus Knot – A closed curve winding through a torus, turning with the view." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Torus Knot</span><span class="dir-formula">r = 0.61 + 0.32 cos 3θ</span></a></li>
+          <li><a class="dir-card" href="?t=mobius" data-template="mobius" aria-label="Open Möbius Band in the studio"><img src="/thumbs/mobius.webp" alt="Möbius Band – A half-twisted surface with no separate front and back." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Möbius Band</span><span class="dir-formula">r = 0.66 + s cos(θ/2)</span></a></li>
+          <li><a class="dir-card" href="?t=hopf" data-template="hopf" aria-label="Open Hopf Fibration in the studio"><img src="/thumbs/hopf.webp" alt="Hopf Fibration – Six layers of rings, and every circle links every other exactly once." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Hopf Fibration</span><span class="dir-formula">(z₁, z₂) = (cos(θ/2)·e^(iψ), sin(θ/2)·e^(i(ψ + φ)))</span></a></li>
+          <li><a class="dir-card" href="?t=mandala" data-template="mandala" aria-label="Open Thousand-Petal Mandala in the studio"><img src="/thumbs/mandala.webp" alt="Thousand-Petal Mandala – Six rings turn against each other; fine pleats breathe into a mandala." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Thousand-Petal Mandala</span><span class="dir-formula">r = (28 + 22g)(0.83 + 0.15 cos 9θ)</span></a></li>
+      </ul>
+      <h3 class="dir-group">Formula creatures</h3>
+      <ul class="dir-grid">
+          <li><a class="dir-card" href="?t=dragon" data-template="dragon" aria-label="Open Dragon in the studio"><img src="/thumbs/dragon.webp" alt="Dragon – 14,000 particles in vertical color bands, twisting over time." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Dragon</span><span class="dir-formula">k = (4 + 3 sin(y/9 − t)) cos(x/22)</span></a></li>
+          <li><a class="dir-card" href="?t=jellyfish" data-template="jellyfish" aria-label="Open Jellyfish in the studio"><img src="/thumbs/jellyfish.webp" alt="Jellyfish – A breathing bell with tentacles swaying in the current." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Jellyfish</span><span class="dir-formula">r = 130 sin w·P·(1 + 0.05 sin(7u + 3t))</span></a></li>
+          <li><a class="dir-card" href="?t=mesh-jelly" data-template="mesh-jelly" aria-label="Open Mesh Jellyfish in the studio"><img src="/thumbs/mesh-jelly.webp" alt="Mesh Jellyfish – 34 rings and 44 meridians weave a breathing bell; 14 tentacles trail behind." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Mesh Jellyfish</span><span class="dir-formula">r(s, φ) = (sin(πs/2) + 0.3s⁴)·P</span></a></li>
+          <li><a class="dir-card" href="?t=creature-kelp" data-template="creature-kelp" aria-label="Open Sea-God Kelp in the studio"><img src="/thumbs/creature-kelp.webp" alt="Sea-God Kelp – 12,000 points join into hundreds of strands drifting and curling from one spine." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Sea-God Kelp</span><span class="dir-formula">k = (5 + 2.5 sin(1.7y − t)) cos(x/29)</span></a></li>
+          <li><a class="dir-card" href="?t=feather" data-template="feather" aria-label="Open Light Feather in the studio"><img src="/thumbs/feather.webp" alt="Light Feather – 130 barbs grow from the shaft and curl faster toward the tip." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Light Feather</span><span class="dir-formula">φ ← φ − 1.35(2.4 + 0.8 sin(5s + 0.8t))(0.3 + 3a²)/90</span></a></li>
+          <li><a class="dir-card" href="?t=phoenix" data-template="phoenix" aria-label="Open Phoenix Plume in the studio"><img src="/thumbs/phoenix.webp" alt="Phoenix Plume – Six layers of wings beat out of phase; the crest and eighteen tail plumes stream." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Phoenix Plume</span><span class="dir-formula">X = 200 ± (20 + uL cos θ + ν sin θ)</span></a></li>
+          <li><a class="dir-card" href="?t=anemone" data-template="anemone" aria-label="Open Anemone Crown in the studio"><img src="/thumbs/anemone.webp" alt="Anemone Crown – Six spirals of tentacles grow from a pulsing cup, curling around the center." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Anemone Crown</span><span class="dir-formula">θ = 2πk/16 + 0.075ℓ + 0.12t</span></a></li>
+          <li><a class="dir-card" href="?t=manta" data-template="manta" aria-label="Open Manta in the studio"><img src="/thumbs/manta.webp" alt="Manta – Broad wings glide through the flow; the wake narrows into a single line." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Manta</span><span class="dir-formula">r = (1 − |u|)^0.65</span></a></li>
+          <li><a class="dir-card" href="?t=butterfly" data-template="butterfly" aria-label="Open Butterfly in the studio"><img src="/thumbs/butterfly.webp" alt="Butterfly – Two pairs of folding wings with fine radial veins." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Butterfly</span><span class="dir-formula">r = λu^0.61 (0.87 + 0.09 cos 9φ)</span></a></li>
+          <li><a class="dir-card" href="?t=shoal" data-template="shoal" aria-label="Open Shoal in the studio"><img src="/thumbs/shoal.webp" alt="Shoal – A school of fish crosses the same water along a wave band." width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">Shoal</span><span class="dir-formula">φ = 2πk/6 + 0.18t</span></a></li>
+      </ul>
+    </section>
+    <section class="home-section" id="sliders" aria-labelledby="h-sliders">
+      <h2 id="h-sliders">Drag a slider, watch the equation change</h2>
+      <p>Each slider is one number in the formula, such as ρ in the Lorenz equations. As you drag it, that number lights up in the picture and in the formula card, so you can see what each term does. “Copy full formula” copies it with the current values.</p>
+    </section>
+    <section class="home-section" id="export" aria-labelledby="h-export">
+      <h2 id="h-export">Export 9:16 videos for TikTok, Reels and Shorts</h2>
+      <p>Videos are 720 × 1280 and 8 or 12 seconds long. The last moment blends into the first, so the clip loops without a seam. Titles and formulas stay clear of the buttons and captions that TikTok, Reels and Shorts lay over a video. Add one of three original music tracks, or save a still as PNG.</p>
+    </section>
+    <section class="home-section" id="explain" aria-labelledby="h-explain">
+      <h2 id="h-explain">Explainer mode: the story behind a formula in 12 seconds</h2>
+      <p>Four formulas come with a short script: Sunflower Head, Times-Table Circle, Collatz Coral and Epicycles. The rule appears, the picture grows step by step, one number changes, and the video ends with where the idea comes from and a question for your viewers. Captions are in English or Chinese.</p>
+    </section>
+    <section class="home-section" id="space" aria-labelledby="h-space">
+      <h2 id="h-space">See the same equation in 3D</h2>
+      <p>Switch to 3D and the particles get real depth. Drag to turn the camera; scroll or pinch to zoom. The Lorenz attractor, the Hopf fibration and the Christmas tree are defined in 3D space, so every angle shows the same shape.</p>
+    </section>
+    <section class="home-section" id="ai" aria-labelledby="h-ai">
+      <h2 id="h-ai">Describe a picture and get the equations</h2>
+      <p>Write what you want to see, like “a golden butterfly flapping in chaos”, and get four ideas: a formula from the library, two formulas blended together, or a new formula written for you. Every idea is real math that you can open, edit and export, not a painted image. AI generation needs a free account.</p>
+      <p>You can also blend two formulas yourself: one turns into the other and back, both play at once, or the pattern repeats around a circle like a kaleidoscope.</p>
+    </section>
+    <section class="home-section" id="remix" aria-labelledby="h-remix">
+      <h2 id="h-remix">Open someone else’s formula and keep going</h2>
+      <p>Publish a piece to the community and anyone can open its exact settings and remix it. Remixes link back to the original.</p>
+    </section>
+    <section class="home-section" id="free" aria-labelledby="h-free">
+      <h2 id="h-free">Free, and it runs in your browser</h2>
+      <p>The studio is free. Drawing and video encoding happen on your device, and drafts stay in this browser. You only need an account for AI generation. The fonts are open source: KaTeX’s Computer Modern (MIT) and LXGW WenKai (OFL).</p>
+    </section>
+    <section class="home-section" id="keys" aria-labelledby="h-keys">
+      <h2 id="h-keys">Keyboard shortcuts</h2>
+      <dl class="keys">
+        <div><dt><kbd>Space</kbd> <kbd>K</kbd></dt><dd>Play / pause</dd></div>
+        <div><dt><kbd>R</kbd></dt><dd>Play from start</dd></div>
+        <div><dt><kbd>F</kbd></dt><dd>Theater mode</dd></div>
+        <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Previous / next template</dd></div>
+        <div><dt><kbd>⌘Z</kbd> <kbd>Ctrl+Z</kbd></dt><dd>Undo</dd></div>
+        <div><dt><kbd>⇧⌘Z</kbd> <kbd>Ctrl+Y</kbd></dt><dd>Redo</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd>Show shortcuts</dd></div>
+      </dl>
+    </section>
+    <section class="home-section" id="faq" aria-labelledby="h-faq">
+      <h2 id="h-faq">Questions</h2>
+      <details class="faq-item"><summary>Is MathAnima free?</summary><p>Yes. Templates, sliders, 3D, video export and publishing are free. AI generation needs a free account and has a daily limit.</p></details>
+      <details class="faq-item"><summary>Do I need an account?</summary><p>Only for AI generation. Everything else works as soon as the page opens.</p></details>
+      <details class="faq-item"><summary>Are the equations real?</summary><p>Yes. Every point on screen is computed from the formula shown with it, at the values you set. To stay readable on a phone, some formulas leave out bookkeeping such as how the points are numbered; “Copy full formula” gives the complete version.</p></details>
+      <details class="faq-item"><summary>How is this different from Desmos art?</summary><p>Desmos is a graphing calculator: you type equations, it plots them, and sliders can animate them. MathAnima is a video tool: it starts from finished formulas made of thousands of moving particles, adds glow and camera moves, and exports a looping 9:16 video.</p></details>
+      <details class="faq-item"><summary>What is the Lorenz attractor?</summary><p>Three equations that Edward Lorenz wrote in 1963 as a simple model of convection in the air. Its path never repeats and never settles, and two starting points that differ by a hair soon go separate ways, which is where the idea of the “butterfly effect” comes from. Here, six streams of particles follow one path around its two wings.</p></details>
+      <details class="faq-item"><summary>How do I animate a heart equation?</summary><p>Open Beating Heart. Its outline is the curve x = 16 sin³θ, y = 13 cos θ − 5 cos 2θ − 2 cos 3θ − cos 4θ. The heart rate slider sets the beats per minute and the beat slider sets how far it swells.</p></details>
+      <details class="faq-item"><summary>What size are the videos?</summary><p>720 × 1280 pixels, 8 or 12 seconds, as MP4 (WebM in browsers that cannot record MP4), with or without music.</p></details>
+      <details class="faq-item"><summary>Can I post the videos on TikTok?</summary><p>Yes. They are vertical 9:16, and titles and formulas sit where the app’s buttons and captions do not cover them.</p></details>
+      <details class="faq-item"><summary>Does it work on my phone?</summary><p>Yes. On a phone the picture stays at the top while you change settings below it. Video export works best in Chrome or Edge.</p></details>
+    </section>
+    <p class="home-cta"><a class="btn primary" href="#studio" id="homeCta">Start making math art</a></p>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <p>© 2026 MathAnima · <span lang="zh-CN">公式生命</span></p>
+    <nav aria-label="Footer links"><a href="/privacy/">Privacy</a><a href="/zh/" hreflang="zh-Hans" lang="zh-CN" data-lang-link="zh">中文</a></nav>
+  </footer>
+
+  <div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button class="link-btn" id="toastAction" type="button" hidden></button></div>
+
+  <dialog class="dialog" id="exportDialog" aria-labelledby="exportHeading">
+    <div class="dialog-head"><h2 id="exportHeading" data-i18n="exportHeading">Export vertical video</h2><button aria-label="Close" class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <p class="dialog-copy" id="exportStatus" role="status"></p>
+    <progress class="progress" id="exportProgress" max="1" value="0"></progress>
+    <div class="export-output" id="exportOutput" hidden>
+      <video id="exportPreview" controls playsinline loop preload="metadata"></video>
+      <div class="export-side"><a class="btn primary" id="exportDownload" download></a><p class="note" id="exportMeta"></p></div>
+    </div>
+    <div class="dialog-actions"><button class="btn ghost" id="exportAction" type="button" data-i18n="cancelRecording">Cancel</button></div>
+  </dialog>
+
+  <dialog class="dialog" id="shotDialog" aria-labelledby="shotHeading">
+    <div class="dialog-head"><h2 id="shotHeading" data-i18n="shotHeading">Save still</h2><button aria-label="Close" class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <p class="dialog-copy" id="shotStatus" role="status"></p>
+    <div class="export-output" id="shotOutput" hidden>
+      <img id="shotPreview" width="170" height="302" alt="Still of the current frame" data-i18n-attr="alt:shotAlt">
+      <div class="export-side"><a class="btn primary" id="shotDownload" download data-i18n="downloadPng">Download PNG</a><p class="note">720 × 1280</p></div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="publishDialog" aria-labelledby="publishHeading">
+    <div class="dialog-head"><h2 id="publishHeading" data-i18n="publishHeading">Publish to the community</h2><button aria-label="Close" class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <form id="publishForm" class="publish-form">
+      <img class="publish-thumb" id="publishThumb" alt="" width="108" height="192">
+      <div class="publish-fields">
+        <p class="dialog-copy" data-i18n="publishCopy">Anyone in the community can view your settings and remix them.</p>
+        <label class="field-label" for="workName" data-i18n="workName">Title</label>
+        <input class="field" id="workName" maxlength="40" required>
+        <label class="field-label" for="authorName" data-i18n="authorName">Your name</label>
+        <input placeholder="Leave blank to stay anonymous" class="field" id="authorName" maxlength="24" data-i18n-attr="placeholder:authorPlaceholder">
+        <p class="form-status" id="publishStatus" role="status"></p>
+        <button class="link-btn" id="clearMissingSource" type="button" hidden data-i18n="clearMissingSource">Remove missing source</button>
+      </div>
+      <div class="dialog-actions"><button class="btn ghost" type="button" data-close data-i18n="cancel">Cancel</button><button class="btn primary" id="publishButton" type="submit" data-i18n="confirmPublish">Publish</button></div>
+    </form>
+    <div id="published" hidden>
+      <p class="dialog-copy" data-i18n="published">Published. Copy the link or open it in the community.</p>
+      <label class="field-label" for="publishedUrl" data-i18n="workLink">Link</label>
+      <input class="field" id="publishedUrl" readonly>
+      <div class="dialog-actions"><button class="btn ghost" id="copyPublished" type="button" data-i18n="copyLink">Copy link</button><a class="btn primary" id="visitPublished" data-i18n="viewWork">View</a></div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="helpDialog" aria-labelledby="helpHeading">
+    <div class="dialog-head"><h2 id="helpHeading" data-i18n="helpHeading">Keyboard shortcuts</h2><button aria-label="Close" class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <dl class="keys">
+      <div><dt><kbd>Space</kbd><kbd>K</kbd></dt><dd data-i18n="keyPlay">Play / pause</dd></div>
+      <div><dt><kbd>R</kbd></dt><dd data-i18n="keyRestart">Play from start</dd></div>
+      <div><dt><kbd>F</kbd></dt><dd data-i18n="keyTheater">Theater mode</dd></div>
+      <div><dt><kbd>←</kbd><kbd>→</kbd></dt><dd data-i18n="keyTemplates">Previous / next template</dd></div>
+      <div><dt id="keysUndo"><kbd>⌘</kbd><kbd>Z</kbd></dt><dd data-i18n="keyUndo">Undo</dd></div>
+      <div><dt id="keysRedo"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>Z</kbd></dt><dd data-i18n="keyRedo">Redo</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd data-i18n="keyHelp">Show shortcuts</dd></div>
+    </dl>
+  </dialog>
+
+  <dialog class="dialog" id="signInDialog" aria-labelledby="signInHeading">
+    <div class="dialog-head"><h2 id="signInHeading" data-i18n="signInHeading">Sign in to use AI ideas</h2><button aria-label="Close" class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <form id="emailForm" class="sign-form" novalidate>
+      <p class="dialog-copy" id="signInCopy"></p>
+      <label class="field-label" for="signInEmail" data-i18n="emailLabel">Email</label>
+      <input class="field" id="signInEmail" type="email" autocomplete="email" inputmode="email" maxlength="254" required>
+      <p class="form-status" id="emailStatus" role="status"></p>
+      <div class="dialog-actions">
+        <button class="btn ghost" id="useLocal" type="button" data-i18n="useLocal">Use local matching for now</button>
+        <button class="btn primary" id="sendCode" type="submit" data-i18n="sendCode">Send code</button>
+      </div>
+      <p class="note sign-privacy">Signing in means you agree to the <a href="/privacy/">privacy notice</a>.</p>
+    </form>
+    <form id="codeForm" class="sign-form" novalidate hidden>
+      <p class="dialog-copy" id="codeSent"></p>
+      <label class="field-label" for="signInCode" data-i18n="codeLabel">6-digit code</label>
+      <input class="field code-field" id="signInCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required>
+      <p class="form-status" id="codeStatus" role="status"></p>
+      <div class="dialog-actions">
+        <button class="link-btn" id="changeEmail" type="button" data-i18n="changeEmail">Use another email</button>
+        <button class="link-btn" id="resendCode" type="button" data-i18n="resend">Send again</button>
+        <button class="btn primary" id="verifyButton" type="submit" data-i18n="verify">Sign in</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="accountDialog" aria-labelledby="accountHeading">
+    <div class="dialog-head"><h2 id="accountHeading" data-i18n="accountHeading">Account</h2><button aria-label="Close" class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <p class="account-email" id="accountEmail"></p>
+    <p class="dialog-copy" id="accountUsage"></p>
+    <p class="note" data-i18n="accountNote">Published works are anonymous and not linked to your account.</p>
+    <div class="dialog-actions">
+      <button class="link-btn" id="deleteAccount" type="button" data-i18n="deleteAccount">Delete account</button>
+      <button class="btn ghost" id="signOut" type="button" data-i18n="signOut">Sign out</button>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">Turn on JavaScript to use the MathAnima studio.</p></noscript>
+</body>
+</html>

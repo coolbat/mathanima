@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run tests after each task",
+      "trigger": "PostTaskExec",
+      "description": "Runs the whole Node test suite after each spec task is completed and shows the summary, so a task is never marked done on a red suite.",
+      "action": {
+        "type": "command",
+        "command": "npm test --silent 2>&1 | tail -n 12",
+        "timeout": 300
+      }
+    }
+  ]
+}

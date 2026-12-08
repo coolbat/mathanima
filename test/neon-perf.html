@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>霓虹渲染耗时</title>
+<pre id="out">测量中…</pre>
+<script type="module">
+// Local check: average draw time per frame at 720 × 1280, 2D and 3D.
+import { createRenderer } from '../public/lib/renderer.js';
+import { defaultProject } from '../public/lib/project.js';
+const ids = ['dragon', 'mandala', 'galaxy', 'lorenz', 'rossler', 'breather', 'feather', 'creature-kelp', 'mesh-jelly', 'hopf', 'seedhead', 'butterfly'];
+const lines = [];
+for (const mode of ['2d', '3d']) {
+  for (const id of ids) {
+    const canvas = Object.assign(document.createElement('canvas'), { width: 720, height: 1280 });
+    document.body.append(canvas); canvas.style.display = 'none';
+    const renderer = createRenderer(canvas);
+    const project = { ...defaultProject(id), viewMode: mode, autoRotate: mode === '3d' };
+    for (let k = 0; k < 4; k++) renderer.draw(project, k / 60);
+    canvas.getContext('2d').getImageData(0, 0, 1, 1);
+    const start = performance.now(), frames = 30;
+    for (let k = 0; k < frames; k++) renderer.draw(project, 1 + k / 60);
+    canvas.getContext('2d').getImageData(0, 0, 1, 1);
+    lines.push(mode + ' ' + id.padEnd(14) + ((performance.now() - start) / frames).toFixed(1) + ' ms');
+    canvas.remove();
+  }
+}
+document.querySelector('#out').textContent = lines.join('\n');
+document.documentElement.dataset.done = '1';
+</script>

@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0e0f15">
+  <meta name="color-scheme" content="dark">
+  <title>数学公式画图 · 用公式生成艺术图案和动画 | 公式生命</title>
+  <meta name="description" content="用真实的数学公式生成会动的艺术图案：洛伦兹蝴蝶、傅里叶画圆、跳动的爱心等 45 个公式。拖动参数，公式和画面一起变；一键导出抖音、小红书竖屏视频。免费使用。">
+  <link rel="canonical" href="https://mathanima.com/zh/">
+  <link rel="alternate" hreflang="en" href="https://mathanima.com/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://mathanima.com/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://mathanima.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MathAnima">
+  <meta property="og:title" content="公式生命 · 在线数学公式画图">
+  <meta property="og:description" content="用真实的数学公式生成会动的艺术图案：洛伦兹蝴蝶、傅里叶画圆、跳动的爱心等 45 个公式。拖动参数，公式和画面一起变；一键导出抖音、小红书竖屏视频。免费使用。">
+  <meta property="og:url" content="https://mathanima.com/zh/">
+  <meta property="og:image" content="https://mathanima.com/og/home-zh.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="由公式画出的粒子动画：洛伦兹蝴蝶、跳动的爱心和黑洞">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="/lang.js"></script>
+  <link rel="icon" href="/orbit.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/katex/KaTeX_Main-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/katex/KaTeX_Math-BoldItalic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/studio.css">
+  <script type="module" src="/studio.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"MathAnima","alternateName":"公式生命","url":"https://mathanima.com/zh/","inLanguage":"zh-CN","description":"用真实的数学公式生成会动的艺术图案：洛伦兹蝴蝶、傅里叶画圆、跳动的爱心等 45 个公式。拖动参数，公式和画面一起变；一键导出抖音、小红书竖屏视频。免费使用。","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript. Video export works best in Chrome or Edge.","image":"https://mathanima.com/og/home-zh.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+  <a class="skip" href="#stage" data-i18n="skip">跳到预览</a>
+  <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ff4d6d"/><stop offset=".3" stop-color="#ffb703"/><stop offset=".55" stop-color="#3ef0a0"/>
+        <stop offset=".78" stop-color="#36d6ff"/><stop offset="1" stop-color="#b980ff"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <header class="bar">
+    <a aria-label="公式生命首页" class="brand" href="/zh/" id="brand" data-i18n-attr="aria-label:brandHome">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M34.5 20.0L34.2 21.9L33.4 23.8L32.1 25.5L30.3 27.3L28.1 28.8L25.5 30.3L22.8 31.5L20.0 32.6L17.2 33.4L14.5 34.0L11.9 34.4L9.7 34.5L7.9 34.4L6.6 34.0L5.8 33.4L5.5 32.6L5.8 31.5L6.6 30.3L7.9 28.8L9.7 27.3L11.9 25.5L14.5 23.8L17.2 21.9L20.0 20.0L22.8 18.1L25.5 16.2L28.1 14.5L30.3 12.8L32.1 11.2L33.4 9.7L34.2 8.5L34.5 7.4L34.2 6.6L33.4 6.0L32.1 5.6L30.3 5.5L28.1 5.6L25.5 6.0L22.8 6.6L20.0 7.4L17.2 8.5L14.5 9.7L11.9 11.2L9.7 12.7L7.9 14.5L6.6 16.2L5.8 18.1L5.5 20.0L5.8 21.9L6.6 23.8L7.9 25.5L9.7 27.3L11.9 28.8L14.5 30.3L17.2 31.5L20.0 32.6L22.8 33.4L25.5 34.0L28.1 34.4L30.3 34.5L32.1 34.4L33.4 34.0L34.2 33.4L34.5 32.6L34.2 31.5L33.4 30.3L32.1 28.8L30.3 27.2L28.1 25.5L25.5 23.8L22.8 21.9L20.0 20.0L17.2 18.1L14.5 16.2L11.9 14.5L9.7 12.8L7.9 11.2L6.6 9.7L5.8 8.5L5.5 7.4L5.8 6.6L6.6 6.0L7.9 5.6L9.7 5.5L11.9 5.6L14.5 6.0L17.2 6.6L20.0 7.4L22.8 8.5L25.5 9.7L28.1 11.2L30.3 12.7L32.1 14.5L33.4 16.2L34.2 18.1L34.5 20.0Z"/></svg>
+      <span class="brand-text"><span class="brand-main">公式生命</span><span class="brand-sub" lang="en">MathAnima</span></span>
+    </a>
+    <h1 class="tagline">在线数学公式画图</h1>
+    <nav aria-label="主导航" class="views" data-i18n-attr="aria-label:navLabel">
+      <a id="navStudio" href="/zh/" aria-current="page" data-i18n="navStudio">创作台</a>
+      <a id="navGallery" href="/zh/#community" data-i18n="navGallery">作品社区</a>
+    </nav>
+    <div class="bar-tools">
+      <div aria-label="编辑历史" class="tool-group studio-only" role="group" data-i18n-attr="aria-label:history">
+        <button title="撤销（⌘Z / Ctrl+Z）" aria-label="撤销" class="icon-btn" id="undo" type="button" disabled data-i18n-attr="aria-label:undo;title:undoTip"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h8.5a3.5 3.5 0 0 1 0 7H10"/></svg></button>
+        <button title="重做（⇧⌘Z / Ctrl+Y）" aria-label="重做" class="icon-btn" id="redo" type="button" disabled data-i18n-attr="aria-label:redo;title:redoTip"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5 4 4-4 4M16 9H7.5a3.5 3.5 0 0 0 0 7H10"/></svg></button>
+      </div>
+      <div class="seg seg-mini" id="langSwitch"></div>
+      <button class="icon-btn lang-toggle" id="langToggle" type="button"></button>
+      <button title="快捷键" aria-label="快捷键" class="icon-btn help-btn" id="openHelp" type="button" data-i18n-attr="aria-label:help;title:help"><span aria-hidden="true">?</span></button>
+      <button aria-label="发布" class="btn ghost studio-only" id="openPublish" type="button" data-i18n-attr="aria-label:publish">
+        <svg class="phone-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 3 3 9l6 2 2 6zM9 11l8-8"/></svg><span data-i18n="publish">发布</span>
+      </button>
+      <button aria-label="导出视频" class="btn primary studio-only" id="exportVideo" type="button" data-i18n-attr="aria-label:exportVideo">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m-4-4 4 4 4-4M4 13v3h12v-3"/></svg><span data-i18n="exportVideo">导出视频</span>
+      </button>
+    </div>
+  </header>
+  <div class="lang-hint" id="langHint" hidden>
+    <p>这个页面也有英文版。</p>
+    <button class="btn ghost small" id="langHintGo" type="button" lang="en">English</button>
+    <button class="icon-btn" id="langHintClose" type="button" aria-label="关闭"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+  </div>
+
+  <main id="main">
+    <section id="studio" class="studio" data-tab="templates">
+      <div aria-label="面板" class="tabs" role="tablist" id="panelTabs" data-i18n-attr="aria-label:panels">
+        <button role="tab" type="button" id="tab-templates" data-tab="templates" aria-controls="library" aria-selected="true" data-i18n="tabTemplates">创作</button>
+        <button role="tab" type="button" id="tab-params" data-tab="params" aria-controls="panelParams" aria-selected="false" tabindex="-1" data-i18n="tabParams">参数</button>
+        <button role="tab" type="button" id="tab-scene" data-tab="scene" aria-controls="panelScene" aria-selected="false" tabindex="-1" data-i18n="tabScene">画面</button>
+        <button role="tab" type="button" id="tab-sound" data-tab="sound" aria-controls="panelSound" aria-selected="false" tabindex="-1" data-i18n="tabSound">声音</button>
+      </div>
+
+      <aside class="library panel" id="library" aria-labelledby="libraryTitle">
+        <header class="panel-head">
+          <h2 id="libraryTitle" data-i18n="createTitle">创作</h2>
+          <button class="btn ghost small account-btn" id="accountButton" type="button" hidden></button>
+        </header>
+        <div class="library-body" id="libraryBody">
+          <form class="compose" id="compose">
+            <div class="compose-box">
+              <label class="sr-only" for="composePrompt" data-i18n="composeLabel">描述想要的画面</label>
+              <textarea placeholder="说说你想要的画面…" id="composePrompt" rows="3" maxlength="200" enterkeyhint="send" data-i18n-attr="placeholder:composePlaceholder"></textarea>
+              <div class="compose-foot">
+                <p class="compose-mode" id="composeMode"></p>
+                <button class="btn primary small" id="composeGo" type="submit"><span aria-hidden="true">✦</span><span data-i18n="composeGo">生成</span></button>
+              </div>
+            </div>
+            <div aria-label="示例" class="compose-examples" id="composeExamples" role="group" data-i18n-attr="aria-label:composeExamples"></div>
+            <div class="compose-status" id="composeStatusRow"><p id="composeStatus" role="status"></p><button class="link-btn" id="composeAction" type="button" hidden></button></div>
+          </form>
+          <section class="results" id="results" hidden aria-labelledby="resultsTitle">
+            <div class="results-head"><h3 id="resultsTitle" data-i18n="resultsTitle">生成结果</h3><button class="link-btn" id="composeMore" type="button" data-i18n="composeMore">再来一组</button></div>
+            <div class="ideas" id="ideas" role="listbox" aria-labelledby="resultsTitle"></div>
+          </section>
+          <div class="library-divider" id="templatesHead"><span data-i18n="fromTemplate">或从模板开始</span><span class="count" id="templateCount"></span></div>
+          <form class="finder" id="finder" role="search">
+            <label class="search">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5"/><path d="m12.4 12.4 4.1 4.1"/></svg>
+              <input aria-label="按名字搜索模板" placeholder="搜索模板" id="templateSearch" type="search" autocomplete="off" enterkeyhint="search" data-i18n-attr="placeholder:searchPlaceholder;aria-label:searchLabel">
+            </label>
+          </form>
+          <div class="chips" id="filters"></div>
+          <div class="pick-banner" id="pickBanner" hidden role="status"><span id="pickText"></span><button class="link-btn" id="pickCancel" type="button" data-i18n="cancel">取消</button></div>
+          <p class="empty" id="emptyTemplates" hidden data-i18n="emptyTemplates">没有名字匹配的模板。想要新的画面，可以在上面的创作框里描述。</p>
+          <div class="cards" id="templates"></div>
+        </div>
+      </aside>
+
+      <section class="stage" id="stage" aria-labelledby="stageTitle" tabindex="-1">
+        <h2 class="sr-only" id="stageTitle" data-i18n="stageTitle">预览</h2>
+        <div class="stage-bar">
+          <div class="seg" id="modeSwitch"></div>
+          <div class="seg" id="viewSwitch"></div>
+          <p class="stage-name" id="stageName" aria-live="polite"></p>
+          <button class="btn ghost small" id="theater" type="button" aria-pressed="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4m6 0h4v4m0 6v4h-4m-6 0H3v-4"/></svg><span id="theaterLabel" data-i18n="theater">影院</span>
+          </button>
+        </div>
+        <p class="ai-why" id="aiWhy" hidden></p>
+        <div class="viewport" id="viewport">
+          <div class="frame" id="frame">
+            <canvas id="canvas" width="720" height="1280" tabindex="0" role="img"></canvas>
+            <span class="crop crop-tl" aria-hidden="true"></span><span class="crop crop-tr" aria-hidden="true"></span>
+            <span class="crop crop-bl" aria-hidden="true"></span><span class="crop crop-br" aria-hidden="true"></span>
+          </div>
+          <p class="stage-note" id="storyNote" hidden data-i18n="storyOnly2d">讲解只在 2D 下播放</p>
+        </div>
+        <div aria-label="三维视角" class="camera-row" id="cameraControls" hidden role="group" data-i18n-attr="aria-label:cameraLabel">
+          <label class="check"><input id="autoRotate" type="checkbox"><span data-i18n="autoRotate">自动旋转</span></label>
+          <label class="zoom"><span data-i18n="zoom">缩放</span><input id="cameraZoom" class="range" type="range" min=".65" max="1.8" step=".01" value="1"><output id="cameraZoomValue" for="cameraZoom">100%</output></label>
+          <button class="btn ghost small" id="resetCamera" type="button" data-i18n="resetCamera">恢复视角</button>
+          <span class="hint" data-i18n="cameraHint">拖动旋转 · 滚轮缩放</span>
+        </div>
+        <div class="transport">
+          <button class="icon-btn" id="play" type="button">
+            <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10m6-10v10"/></svg>
+            <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path class="solid" d="m7 4.5 8.5 5.5L7 15.5z"/></svg>
+          </button>
+          <button title="从头播放" aria-label="从头播放" class="icon-btn" id="restart" type="button" data-i18n-attr="aria-label:restart;title:restart"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 9A5.6 5.6 0 1 1 6 14M4.5 4v5h5"/></svg></button>
+          <span class="timecode" aria-hidden="true"><span id="timeNow">00:00.0</span><span class="time-total"> / <span id="timeTotal">00:08</span></span></span>
+          <input aria-label="播放位置" class="scrub range" id="scrub" type="range" min="0" max="1000" step="1" value="0" data-i18n-attr="aria-label:scrub">
+          <div class="seg seg-mini" id="durationSwitch"></div>
+          <button title="保存截图" aria-label="保存截图" class="icon-btn" id="screenshot" type="button" data-i18n-attr="aria-label:screenshot;title:screenshot"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h3.5l1.2-2h4.6l1.2 2H17V16H3z"/><circle cx="10" cy="11" r="2.6"/></svg></button>
+        </div>
+        <form class="revise" id="revise" hidden>
+          <label class="sr-only" for="revisePrompt" data-i18n="reviseLabel">继续说，让 AI 修改当前画面</label>
+          <input placeholder="继续说：更慢一点、换成蓝紫色、加 6 份对称…" class="revise-input" id="revisePrompt" maxlength="200" autocomplete="off" enterkeyhint="send" data-i18n-attr="placeholder:revisePlaceholder">
+          <button title="修改当前画面" aria-label="修改当前画面" class="icon-btn revise-go" id="reviseGo" type="submit" data-i18n-attr="aria-label:reviseGo;title:reviseGo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg></button>
+        </form>
+        <a class="scroll-cue" href="#about">了解更多<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12m-5-5 5 5 5-5"/></svg></a>
+      </section>
+
+      <aside class="inspector panel" id="inspector" aria-labelledby="inspectorTitle">
+        <header class="panel-head">
+          <h2 id="inspectorTitle" data-i18n="inspectorTitle">设置</h2>
+          <button title="恢复这个模板的默认设置，并清除 Remix 来源" class="link-btn" id="reset" type="button" data-i18n="reset" data-i18n-attr="title:resetTip">重置</button>
+        </header>
+        <div class="inspector-body">
+          <section class="group" id="panelParams" role="tabpanel" aria-labelledby="tab-params">
+            <div class="group-head"><h3 data-i18n="palette">配色</h3><span class="meta" id="paletteName"></span></div>
+            <div class="swatches" id="palettes"></div>
+            <div class="group-head"><h3 data-i18n="fusion">融合与对称</h3></div>
+            <div class="fusion" id="fusion">
+              <button class="btn ghost small fusion-add" id="addBlend" type="button" data-i18n="addBlend">＋ 融合第二个公式</button>
+              <div class="fusion-pair" id="blendPair" hidden>
+                <span class="fusion-slot"><span class="slot-tag" aria-hidden="true">A</span><span class="slot-name" id="blendNameA"></span></span>
+                <button title="交换 A 和 B" aria-label="交换 A 和 B" class="icon-btn" id="swapBlend" type="button" data-i18n-attr="aria-label:swapBlend;title:swapBlend"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h11l-3-3M16 13H5l3 3"/></svg></button>
+                <button title="换一个公式" class="fusion-slot slot-button" id="changeBlend" type="button" data-i18n-attr="title:changeBlend"><span class="slot-tag" aria-hidden="true">B</span><span class="slot-name" id="blendNameB"></span></button>
+                <button title="移除第二个公式" aria-label="移除第二个公式" class="icon-btn" id="removeBlend" type="button" data-i18n-attr="aria-label:removeBlend;title:removeBlend"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+              </div>
+              <div class="fusion-controls" id="blendControls" hidden>
+                <div class="seg seg-wide" id="blendMode"></div>
+                <p class="note" id="blendModeNote"></p>
+                <div class="slider">
+                  <label class="slider-label" for="blendAmount"><span class="slider-name" data-i18n="blendAmount">融合程度</span><output class="slider-value" id="blendAmountValue" for="blendAmount"></output></label>
+                  <input id="blendAmount" class="range" type="range" min="0" max="1" step=".05">
+                </div>
+              </div>
+              <div class="fusion-row">
+                <span class="fusion-label" id="symmetryLabel" data-i18n="symmetry">对称</span>
+                <div class="stepper" role="group" aria-labelledby="symmetryLabel">
+                  <button title="减少对称份数" aria-label="减少对称份数" class="icon-btn" id="symmetryDown" type="button" data-i18n-attr="aria-label:symmetryLess;title:symmetryLess"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button>
+                  <output id="symmetryValue" aria-live="polite"></output>
+                  <button title="增加对称份数" aria-label="增加对称份数" class="icon-btn" id="symmetryUp" type="button" data-i18n-attr="aria-label:symmetryMore;title:symmetryMore"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg></button>
+                </div>
+              </div>
+              <label class="switch" id="mirrorToggle"><input id="mirror" type="checkbox"><span class="switch-ui" aria-hidden="true"></span><span data-i18n="mirror">镜像</span></label>
+              <p class="note" id="fusionNote" hidden></p>
+            </div>
+            <div class="group-head"><h3 data-i18n="params">参数</h3><button class="link-btn" id="randomize" type="button" data-i18n="randomize">随机参数</button></div>
+            <div class="sliders" id="parameters"></div>
+            <div class="sliders">
+              <div class="slider">
+                <label class="slider-label" for="speed"><span class="slider-name" data-i18n="speed">播放速度</span><output class="slider-value" id="speedValue" for="speed"></output></label>
+                <input id="speed" class="range" type="range" min=".2" max="2" step=".1">
+              </div>
+            </div>
+            <figure class="formula-card">
+              <canvas id="formulaCard" role="img"></canvas>
+              <figcaption><span class="note" data-i18n="formulaHint">拖动滑杆，变化的数字会在画面里亮起。</span><button class="link-btn" id="copyFormula" type="button" data-i18n="copyFormula">复制完整公式</button></figcaption>
+            </figure>
+          </section>
+          <section class="group" id="panelScene" role="tabpanel" aria-labelledby="tab-scene">
+            <div class="group-head"><h3 data-i18n="scene">画面</h3></div>
+            <label class="field-label" for="title" data-i18n="videoTitle">视频标题</label>
+            <input placeholder="可留空" class="field" id="title" type="text" maxlength="24" data-i18n-attr="placeholder:titlePlaceholder">
+            <div class="phone-only">
+              <div class="field-label" id="durationSceneLabel" data-i18n="durationLabel">视频时长</div>
+              <div class="seg seg-wide" id="durationSwitchScene" aria-labelledby="durationSceneLabel"></div>
+            </div>
+            <div class="switches">
+              <label class="switch"><input id="showFormula" type="checkbox"><span class="switch-ui" aria-hidden="true"></span><span data-i18n="showFormula">叠加公式</span></label>
+              <label class="switch"><input id="trails" type="checkbox"><span class="switch-ui" aria-hidden="true"></span><span data-i18n="trails">粒子拖尾</span></label>
+              <label title="图案从无到有长出来，公式逐行打出" class="switch" data-i18n-attr="title:introTip"><input id="introMotion" type="checkbox"><span class="switch-ui" aria-hidden="true"></span><span data-i18n="intro">开场动画</span></label>
+            </div>
+            <div class="field-label" id="motionLabel" data-i18n="motion">运镜</div>
+            <div class="seg seg-wide" id="motionSwitch" aria-labelledby="motionLabel"></div>
+            <div class="field-label" id="canvasLangLabel" data-i18n="canvasLang">画面文字</div>
+            <div class="seg seg-wide" id="canvasLangSwitch" aria-labelledby="canvasLangLabel"></div>
+            <div class="story-info" id="storyInfo" hidden>
+              <div class="group-head"><h3 data-i18n="story">讲解</h3><span class="meta" id="storyName"></span></div>
+              <p class="note" data-i18n="storyAbout">先点出公式，再让图案一步步长出来，改一个数看变化，最后给出来历和一个问题。</p>
+              <p class="note accent" id="storyOrigin"></p>
+            </div>
+            <details class="advanced" id="advanced">
+              <summary data-i18n="advanced">画风与安全区</summary>
+              <div class="field-label" id="styleLabel" data-i18n="style">画风</div>
+              <div class="seg seg-wide" id="styleSwitch" aria-labelledby="styleLabel"></div>
+              <p class="note" id="styleCopy"></p>
+              <label title="标题和公式放进 TikTok、Reels、Shorts 都不会被按钮和文案遮挡的区域" class="switch" id="safeAreaToggle" data-i18n-attr="title:safeAreaTip"><input id="safeArea" type="checkbox"><span class="switch-ui" aria-hidden="true"></span><span data-i18n="safeArea">平台安全区</span></label>
+            </details>
+          </section>
+          <section class="group" id="panelSound" role="tabpanel" aria-labelledby="tab-sound">
+            <div class="group-head"><h3 data-i18n="sound">声音</h3></div>
+            <div class="audio-row">
+              <label class="sr-only" for="music" data-i18n="music">背景音乐</label>
+              <select class="field" id="music"></select>
+              <button class="btn ghost small" type="button" id="previewMusic" data-i18n="listen">试听</button>
+            </div>
+            <p class="note" id="musicDescription"></p>
+            <div class="sliders">
+              <div class="slider">
+                <label class="slider-label" for="volume"><span class="slider-name" data-i18n="volume">配乐音量</span><output class="slider-value" id="volumeValue" for="volume"></output></label>
+                <input id="volume" class="range" type="range" min="0" max="100" step="1">
+              </div>
+            </div>
+          </section>
+        </div>
+        <p class="attribution" id="remixAttribution" hidden></p>
+        <p class="draft" id="draftStatus" role="status"></p>
+      </aside>
+    </section>
+
+    <section id="community" class="community" hidden>
+      <header class="community-head">
+        <div>
+          <h2 class="community-title" data-i18n="communityTitle">作品社区</h2>
+          <p class="lede" data-i18n="communityCopy">打开别人的公式，接着创作。Remix 会保留来源。</p>
+        </div>
+        <a class="btn primary" href="/zh/" id="backToStudio" data-i18n="backToStudio">回到创作台</a>
+      </header>
+      <section aria-label="共享作品" id="workDetail" class="work-detail" data-i18n-attr="aria-label:sharedWork" hidden></section>
+      <div class="gallery-head"><h2 data-i18n="worksHeading">最新作品</h2><button class="link-btn" id="refreshWorks" type="button" data-i18n="refresh">刷新</button></div>
+      <p class="gallery-status" id="galleryStatus" role="status"></p>
+      <div class="empty-works" id="emptyWorks" hidden><p data-i18n="emptyWorks">还没有人发布作品。做一件，第一个出现在这里。</p><a class="btn ghost" href="/zh/" id="emptyCta" data-i18n="emptyCta">去创作</a></div>
+      <div id="works" class="works"></div>
+      <button class="btn ghost more" id="moreWorks" type="button" hidden data-i18n="loadMore">加载更多</button>
+      <div class="gallery-head"><h2 data-i18n="examplesHeading">官方示例</h2><span class="meta" data-i18n="examplesHint">选一件，试试 Remix</span></div>
+      <p id="examplesStatus" class="gallery-status" role="status"></p>
+      <div id="examples" class="works"></div>
+    </section>
+  <div class="home" id="about">
+    <section class="home-section" id="intro" aria-labelledby="h-intro">
+      <h2 id="h-intro">用数学公式生成会动的图案</h2>
+      <p>公式生命是一个在线数学公式画图工具。选一个公式，几千个粒子会按公式画出图案并动起来；拖动参数，屏幕上的公式和画面一起变。做好后导出竖屏视频，直接发抖音、小红书、TikTok 和 Reels。</p>
+      <ul class="badges"><li>免费</li><li>在浏览器里渲染</li><li>导出 9:16 视频</li><li>45 个公式</li><li>中英双语</li></ul>
+    </section>
+    <section class="home-section" id="how" aria-labelledby="h-how">
+      <h2 id="h-how">三步做一条数学公式动画</h2>
+      <ol class="steps">
+        <li class="step"><span class="step-n" aria-hidden="true">1</span><h3>选一个公式，或写一句描述</h3><p>从 45 个公式开始，可以按名字搜索；也可以写一句想要的画面，从 4 个方案里挑一个。</p></li>
+        <li class="step"><span class="step-n" aria-hidden="true">2</span><h3>拖动滑杆</h3><p>每个滑杆都是公式里的一个数，拖动时这个数会在画面里亮起。</p></li>
+        <li class="step"><span class="step-n" aria-hidden="true">3</span><h3>导出 9:16 竖屏视频</h3><p>MP4，8 或 12 秒，首尾无缝循环，可以加配乐。</p></li>
+      </ol>
+    </section>
+    <section class="home-section" id="formulas" aria-labelledby="h-formulas">
+      <h2 id="h-formulas">45 个公式图案：洛伦兹蝴蝶、傅里叶画圆、跳动的爱心……</h2>
+      <p>下面每个图案都由它名字下面的公式画出。点开一个，改改里面的数。</p>
+      <h3 class="dir-group">混沌、物理与星空</h3>
+      <ul class="dir-grid">
+          <li><a class="dir-card" href="?t=lorenz" data-template="lorenz" aria-label="在工作台打开「洛伦兹蝴蝶」"><img src="/thumbs/lorenz.webp" alt="洛伦兹蝴蝶 – 六股粒子流沿着同一条混沌轨道奔流，永不重复，却始终困在两只翅膀上。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">洛伦兹蝴蝶</span><span class="dir-formula">dx/dt = σ(y − x),  dz/dt = xy − βz</span></a></li>
+          <li><a class="dir-card" href="?t=rossler" data-template="rossler" aria-label="在工作台打开「无限趋近」"><img src="/thumbs/rossler.webp" alt="无限趋近 – 六条轨道在同一个吸引子上无限靠近，却永远不会相交，转出漩涡又翻折下坠。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">无限趋近</span><span class="dir-formula">dx/dt = −y − z,  dz/dt = b + z(x − c)</span></a></li>
+          <li><a class="dir-card" href="?t=galaxy-collision" data-template="galaxy-collision" aria-label="在工作台打开「星系碰撞」"><img src="/thumbs/galaxy-collision.webp" alt="星系碰撞 – 两个旋涡星系擦身而过，引力把外圈的恒星拉成一座桥和两条长长的潮汐尾。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">星系碰撞</span><span class="dir-formula">r̈ = −Σ Mₖ(r − Rₖ) / (|r − Rₖ|² + ε²)^(3/2)</span></a></li>
+          <li><a class="dir-card" href="?t=black-hole" data-template="black-hole" aria-label="在工作台打开「黑洞透镜」"><img src="/thumbs/black-hole.webp" alt="黑洞透镜 – 吸积盘背面的光被引力弯过黑洞头顶，正面的盘挡在阴影前，靠近你的一侧更亮。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">黑洞透镜</span><span class="dir-formula">b² − s·b − 4M·d = 0</span></a></li>
+          <li><a class="dir-card" href="?t=harmonograph" data-template="harmonograph" aria-label="在工作台打开「谐振绘图」"><img src="/thumbs/harmonograph.webp" alt="谐振绘图 – 阻尼摆的能量逐步消散，轨迹向中心凝聚。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">谐振绘图</span><span class="dir-formula">X = e^(−1.3u)·(0.67 sin(2.7s + 0.2t) + …)</span></a></li>
+          <li><a class="dir-card" href="?t=interference" data-template="interference" aria-label="在工作台打开「干涉纹」"><img src="/thumbs/interference.webp" alt="干涉纹 – 两束波相遇，只有亮度超过阈值的节点留下点迹。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">干涉纹</span><span class="dir-formula">A = sin(12d₊ − t) + sin(12d₋ + t)</span></a></li>
+          <li><a class="dir-card" href="?t=breather" data-template="breather" aria-label="在工作台打开「呼吸曲面」"><img src="/thumbs/breather.webp" alt="呼吸曲面 – 孤立波方程的「呼吸子」解画成的曲面，一圈圈卷起又展开，像一颗会呼吸的星。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">呼吸曲面</span><span class="dir-formula">x = −u + 2r·cosh(au)·sinh(au) / d</span></a></li>
+          <li><a class="dir-card" href="?t=galaxy" data-template="galaxy" aria-label="在工作台打开「星系」"><img src="/thumbs/galaxy.webp" alt="星系 – 原型星系：18000 个粒子汇成旋转的螺旋星系。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">星系</span><span class="dir-formula">θ = 4π·r/175 + 2πm/3 + 0.35t</span></a></li>
+          <li><a class="dir-card" href="?t=binary-vortex" data-template="binary-vortex" aria-label="在工作台打开「双生星涡」"><img src="/thumbs/binary-vortex.webp" alt="双生星涡 – 两座分层星涡相向盘旋，六束潮汐丝带在双星之间流动。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">双生星涡</span><span class="dir-formula">θ = σ(2πm/3 + 4.68π(1 − u) − 0.38t)</span></a></li>
+          <li><a class="dir-card" href="?t=accretion" data-template="accretion" aria-label="在工作台打开「视界」"><img src="/thumbs/accretion.webp" alt="视界 – 稀薄尘埃向空心视界聚拢，掠过两道极向射流。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">视界</span><span class="dir-formula">θ = 2πv + t(1 − r)</span></a></li>
+          <li><a class="dir-card" href="?t=supernova" data-template="supernova" aria-label="在工作台打开「超新星」"><img src="/thumbs/supernova.webp" alt="超新星 – 膨胀壳层破出亮纹与飞散的细碎星点。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">超新星</span><span class="dir-formula">r = s(0.8 + 0.13 sin 1.2t + 0.19 cos(8θ + 2s − t))</span></a></li>
+          <li><a class="dir-card" href="?t=nebula" data-template="nebula" aria-label="在工作台打开「星云」"><img src="/thumbs/nebula.webp" alt="星云 – 细薄气体在环面上卷成丝，像一团仍在运动的云。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">星云</span><span class="dir-formula">r = 0.68 + 0.29 cos φ,  φ = 5θ + 2πv + 0.65t</span></a></li>
+          <li><a class="dir-card" href="?t=aurora" data-template="aurora" aria-label="在工作台打开「极光帘」"><img src="/thumbs/aurora.webp" alt="极光帘 – 层叠的薄帘在横向风里舒展。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">极光帘</span><span class="dir-formula">X = 2u − 1 + 0.28 sin(2πv + 0.7t)</span></a></li>
+          <li><a class="dir-card" href="?t=crescent" data-template="crescent" aria-label="在工作台打开「弦月」"><img src="/thumbs/crescent.webp" alt="弦月 – 被偏心阴影切开的星尘圆面。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">弦月</span><span class="dir-formula">(X − δ)² + (Y + 0.12)² &gt; 0.757</span></a></li>
+          <li><a class="dir-card" href="?t=celestial-engine" data-template="celestial-engine" aria-label="在工作台打开「天穹仪」"><img src="/thumbs/celestial-engine.webp" alt="天穹仪 – 十五道折纹轨环绕着脉动星核，倾斜、穿插并缓缓翻转。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">天穹仪</span><span class="dir-formula">r = 42 + 19g + 5 sin(5θ + 0.7g + 0.5t)</span></a></li>
+      </ul>
+      <h3 class="dir-group">植物与生长</h3>
+      <ul class="dir-grid">
+          <li><a class="dir-card" href="?t=seedhead" data-template="seedhead" aria-label="在工作台打开「种子盘」"><img src="/thumbs/seedhead.webp" alt="种子盘 – 黄金角排出的种子，在盘面形成交错螺旋。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">种子盘</span><span class="dir-formula">θₙ = n × 137.5°,  r = c·√n</span></a></li>
+          <li><a class="dir-card" href="?t=christmas-tree" data-template="christmas-tree" aria-label="在工作台打开「圣诞树」"><img src="/thumbs/christmas-tree.webp" alt="圣诞树 – 向日葵的黄金角种子卷成一个圆锥，就是一棵树；三条灯串绕着它盘旋，雪从树间落下。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">圣诞树</span><span class="dir-formula">θₙ = n·137.5°,  sₙ = √(n/N)</span></a></li>
+          <li><a class="dir-card" href="?t=barnsley-fern" data-template="barnsley-fern" aria-label="在工作台打开「分形蕨」"><img src="/thumbs/barnsley-fern.webp" alt="分形蕨 – 四个仿射变换随机反复作用，一万八千个点拼出一片在风里摆动的蕨叶。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">分形蕨</span><span class="dir-formula">f₂: (x, y) → 0.85·R(x, y) + (0, 1.6)</span></a></li>
+          <li><a class="dir-card" href="?t=fern" data-template="fern" aria-label="在工作台打开「蕨卷」"><img src="/thumbs/fern.webp" alt="蕨卷 – 放射羽叶沿螺旋茎逐层递减。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">蕨卷</span><span class="dir-formula">θ = 2π·1.65s + 0.2t,  r = 0.88(1 − 0.84s)</span></a></li>
+          <li><a class="dir-card" href="?t=lotus-mandala" data-template="lotus-mandala" aria-label="在工作台打开「分形莲华」"><img src="/thumbs/lotus-mandala.webp" alt="分形莲华 – 六层立体莲瓣交替旋转，每层花瓣又生出细小分瓣与波纹叶脉。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">分形莲华</span><span class="dir-formula">θ = 2πk/8 + ℓπ/8 + (−1)ˡ·0.09t</span></a></li>
+          <li><a class="dir-card" href="?t=lotus" data-template="lotus" aria-label="在工作台打开「莲盏」"><img src="/thumbs/lotus.webp" alt="莲盏 – 多层花瓣沿同心圆排布，外缘缓缓张开。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">莲盏</span><span class="dir-formula">θ₀ = 2πk/8 + 0.29j</span></a></li>
+          <li><a class="dir-card" href="?t=ginkgo" data-template="ginkgo" aria-label="在工作台打开「银杏」"><img src="/thumbs/ginkgo.webp" alt="银杏 – 扇叶的细脉从同一点出发，双裂外缘轻轻摆动。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">银杏</span><span class="dir-formula">X = r sin θ,  Y = 0.45 − 1.42r cos θ</span></a></li>
+          <li><a class="dir-card" href="?t=dandelion" data-template="dandelion" aria-label="在工作台打开「蒲公英」"><img src="/thumbs/dandelion.webp" alt="蒲公英 – 种子停在一簇悬浮的伞状细丝上。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">蒲公英</span><span class="dir-formula">θ = kπ(3 − √5) + 0.14t</span></a></li>
+          <li><a class="dir-card" href="?t=heartflower" data-template="heartflower" aria-label="在工作台打开「心花」"><img src="/thumbs/heartflower.webp" alt="心花 – 原型心花：40 层曲线交叠，花瓣随时间舒展。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">心花</span><span class="dir-formula">r = ρ(0.55 + 0.45|sin(5θ/2 + (0.6 + ℓ)t)|)</span></a></li>
+          <li><a class="dir-card" href="?t=collatz" data-template="collatz" aria-label="在工作台打开「考拉兹海藻」"><img src="/thumbs/collatz.webp" alt="考拉兹海藻 – 每个数按「偶数减半、奇数乘三加一」走回 1，倒着画出的路径长成一丛海藻。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">考拉兹海藻</span><span class="dir-formula">n → n/2  or  n → 3n + 1</span></a></li>
+          <li><a class="dir-card" href="?t=nautilus" data-template="nautilus" aria-label="在工作台打开「鹦鹉螺」"><img src="/thumbs/nautilus.webp" alt="鹦鹉螺 – 一圈圈密室沿对数螺线生长。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">鹦鹉螺</span><span class="dir-formula">r = e^(0.18(θ − 2π·2.6))</span></a></li>
+      </ul>
+      <h3 class="dir-group">曲线与几何</h3>
+      <ul class="dir-grid">
+          <li><a class="dir-card" href="?t=heart" data-template="heart" aria-label="在工作台打开「跳动的爱心」"><img src="/thumbs/heart.webp" alt="跳动的爱心 – 经典的心形曲线 x = 16 sin³θ，一万八千个点填满它，跟着心跳一收一放。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">跳动的爱心</span><span class="dir-formula">x = 16 sin³θ,  y = 13 cos θ − 5 cos 2θ − 2 cos 3θ − cos 4θ</span></a></li>
+          <li><a class="dir-card" href="?t=times-circle" data-template="times-circle" aria-label="在工作台打开「倍数圆环」"><img src="/thumbs/times-circle.webp" alt="倍数圆环 – 圆上第 k 个点连向第 m·k 个点，上百根直线的包络里浮现心形。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">倍数圆环</span><span class="dir-formula">P(k) → P(m·k mod N)</span></a></li>
+          <li><a class="dir-card" href="?t=epicycles" data-template="epicycles" aria-label="在工作台打开「本轮星轨」"><img src="/thumbs/epicycles.webp" alt="本轮星轨 – 三个圆首尾相接、各转各的，最外圈的笔尖描出一条闭合星轨。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">本轮星轨</span><span class="dir-formula">z(θ) = e^(iθ) + 0.45·e^(6iθ) + 0.162·e^(−4iθ)</span></a></li>
+          <li><a class="dir-card" href="?t=lissajous" data-template="lissajous" aria-label="在工作台打开「相位回声」"><img src="/thumbs/lissajous.webp" alt="相位回声 – 两个方向的独立振荡，交织成透明的相位丝。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">相位回声</span><span class="dir-formula">X = sin(3θ + φ),  Y = 0.84 sin 4θ</span></a></li>
+          <li><a class="dir-card" href="?t=spirograph" data-template="spirograph" aria-label="在工作台打开「内旋轮」"><img src="/thumbs/spirograph.webp" alt="内旋轮 – 小圆在大圆内滚动，画笔留下密密的旋轮线。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">内旋轮</span><span class="dir-formula">X = ((R − r) cos θ + d cos kθ) / R</span></a></li>
+          <li><a class="dir-card" href="?t=torusknot" data-template="torusknot" aria-label="在工作台打开「环结」"><img src="/thumbs/torusknot.webp" alt="环结 – 一根穿过环面的闭合曲线，随视角旋转。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">环结</span><span class="dir-formula">r = 0.61 + 0.32 cos 3θ</span></a></li>
+          <li><a class="dir-card" href="?t=mobius" data-template="mobius" aria-label="在工作台打开「莫比乌斯」"><img src="/thumbs/mobius.webp" alt="莫比乌斯 – 半扭转的曲面没有分离的正反两面。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">莫比乌斯</span><span class="dir-formula">r = 0.66 + s cos(θ/2)</span></a></li>
+          <li><a class="dir-card" href="?t=hopf" data-template="hopf" aria-label="在工作台打开「霍普夫纤维」"><img src="/thumbs/hopf.webp" alt="霍普夫纤维 – 六层圆环套在一起，每一个圆都和其它任何一个圆恰好扣住一次。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">霍普夫纤维</span><span class="dir-formula">(z₁, z₂) = (cos(θ/2)·e^(iψ), sin(θ/2)·e^(i(ψ + φ)))</span></a></li>
+          <li><a class="dir-card" href="?t=mandala" data-template="mandala" aria-label="在工作台打开「千瓣曼陀罗」"><img src="/thumbs/mandala.webp" alt="千瓣曼陀罗 – 六层花轮反向旋转，细密褶线在呼吸中交织成彩色曼陀罗。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">千瓣曼陀罗</span><span class="dir-formula">r = (28 + 22g)(0.83 + 0.15 cos 9θ)</span></a></li>
+      </ul>
+      <h3 class="dir-group">公式生物</h3>
+      <ul class="dir-grid">
+          <li><a class="dir-card" href="?t=dragon" data-template="dragon" aria-label="在工作台打开「游龙」"><img src="/thumbs/dragon.webp" alt="游龙 – 原型游龙：14000 个粒子按纵向色带分组，随时间扭动。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">游龙</span><span class="dir-formula">k = (4 + 3 sin(y/9 − t)) cos(x/22)</span></a></li>
+          <li><a class="dir-card" href="?t=jellyfish" data-template="jellyfish" aria-label="在工作台打开「水母」"><img src="/thumbs/jellyfish.webp" alt="水母 – 原型水母：伞冠呼吸起伏，触须随波摆动。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">水母</span><span class="dir-formula">r = 130 sin w·P·(1 + 0.05 sin(7u + 3t))</span></a></li>
+          <li><a class="dir-card" href="?t=mesh-jelly" data-template="mesh-jelly" aria-label="在工作台打开「网纹水母」"><img src="/thumbs/mesh-jelly.webp" alt="网纹水母 – 三十四道环线和四十四道经线织成会呼吸的伞，十四根触须在身后飘荡。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">网纹水母</span><span class="dir-formula">r(s, φ) = (sin(πs/2) + 0.3s⁴)·P</span></a></li>
+          <li><a class="dir-card" href="?t=creature-kelp" data-template="creature-kelp" aria-label="在工作台打开「海神须」"><img src="/thumbs/creature-kelp.webp" alt="海神须 – 一万两千个点按顺序连成上百根发丝，从同一根脊柱上飘散、卷曲。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">海神须</span><span class="dir-formula">k = (5 + 2.5 sin(1.7y − t)) cos(x/29)</span></a></li>
+          <li><a class="dir-card" href="?t=feather" data-template="feather" aria-label="在工作台打开「流光羽」"><img src="/thumbs/feather.webp" alt="流光羽 – 一百三十根羽枝从羽轴两侧长出，越往末端转得越急，卷成一片流光的羽毛。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">流光羽</span><span class="dir-formula">φ ← φ − 1.35(2.4 + 0.8 sin(5s + 0.8t))(0.3 + 3a²)/90</span></a></li>
+          <li><a class="dir-card" href="?t=phoenix" data-template="phoenix" aria-label="在工作台打开「凤凰翎」"><img src="/thumbs/phoenix.webp" alt="凤凰翎 – 六层羽翼交错振动，翎冠与十八束长尾随气流舒展。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">凤凰翎</span><span class="dir-formula">X = 200 ± (20 + uL cos θ + ν sin θ)</span></a></li>
+          <li><a class="dir-card" href="?t=anemone" data-template="anemone" aria-label="在工作台打开「海葵王冠」"><img src="/thumbs/anemone.webp" alt="海葵王冠 – 六圈螺旋触手从脉动的杯冠向上生长，卷曲的细丝环绕中心。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">海葵王冠</span><span class="dir-formula">θ = 2πk/16 + 0.075ℓ + 0.12t</span></a></li>
+          <li><a class="dir-card" href="?t=manta" data-template="manta" aria-label="在工作台打开「蝠鲼」"><img src="/thumbs/manta.webp" alt="蝠鲼 – 宽翼滑过流场，尾迹在身后收成一根线。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">蝠鲼</span><span class="dir-formula">r = (1 − |u|)^0.65</span></a></li>
+          <li><a class="dir-card" href="?t=butterfly" data-template="butterfly" aria-label="在工作台打开「蝶影」"><img src="/thumbs/butterfly.webp" alt="蝶影 – 两对翻折的翅膀，带着放射状细纹。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">蝶影</span><span class="dir-formula">r = λu^0.61 (0.87 + 0.09 cos 9φ)</span></a></li>
+          <li><a class="dir-card" href="?t=shoal" data-template="shoal" aria-label="在工作台打开「鱼群」"><img src="/thumbs/shoal.webp" alt="鱼群 – 连续的鱼影沿波带穿过同一片水域。" width="240" height="320" loading="lazy" decoding="async"><span class="dir-name">鱼群</span><span class="dir-formula">φ = 2πk/6 + 0.18t</span></a></li>
+      </ul>
+    </section>
+    <section class="home-section" id="sliders" aria-labelledby="h-sliders">
+      <h2 id="h-sliders">拖动滑杆，公式里的数字一起变</h2>
+      <p>每个滑杆都对应公式里的一个数，比如洛伦兹方程里的 ρ。拖动时，这个数在画面和公式卡里亮起，看得出每一项管什么。「复制完整公式」会带上当前的数值。</p>
+    </section>
+    <section class="home-section" id="export" aria-labelledby="h-export">
+      <h2 id="h-export">导出抖音、小红书、TikTok、Reels 竖屏视频</h2>
+      <p>视频 720 × 1280，8 或 12 秒。结尾淡入开头，首尾无缝循环。标题和公式放在平台按钮和文案挡不到的区域。可以加三首原创配乐之一，也可以存一张 PNG。</p>
+    </section>
+    <section class="home-section" id="explain" aria-labelledby="h-explain">
+      <h2 id="h-explain">讲解模式：12 秒讲清一个公式的来历</h2>
+      <p>种子盘、倍数圆环、考拉兹海藻和本轮星轨带讲解脚本：先点出规则，再让图案一步步长出来，改一个数看变化，最后给出来历和一个问题。字幕可选中文或英文。</p>
+    </section>
+    <section class="home-section" id="space" aria-labelledby="h-space">
+      <h2 id="h-space">同一个公式，换到 3D 看</h2>
+      <p>切到 3D，粒子有了真实的深度。拖动旋转，滚轮或双指缩放。洛伦兹吸引子、霍普夫纤维和圣诞树都是在三维空间里定义的，换任何角度都是同一个形状。</p>
+    </section>
+    <section class="home-section" id="ai" aria-labelledby="h-ai">
+      <h2 id="h-ai">说出想要的画面，AI 帮你挑公式、写公式</h2>
+      <p>写一句想看的画面，比如「金色的蝴蝶在混沌里扇翅膀」，会得到 4 个方案：公式库里的一个公式、两个公式的融合，或者专门写的新公式。每个方案都是真的数学，可以打开、修改、导出，不是画出来的图片。AI 生成需要登录。</p>
+      <p>你也可以自己融合两个公式：一个变成另一个再变回来，两个同时播放，或者像万花筒一样绕一圈重复。</p>
+    </section>
+    <section class="home-section" id="remix" aria-labelledby="h-remix">
+      <h2 id="h-remix">打开别人的公式，接着改</h2>
+      <p>把作品发布到社区，任何人都能打开它的全部参数接着改；Remix 会链接回原作品。</p>
+    </section>
+    <section class="home-section" id="free" aria-labelledby="h-free">
+      <h2 id="h-free">免费，在浏览器里完成</h2>
+      <p>工作台免费使用。绘制和视频编码都在你的设备上完成，草稿只存在这个浏览器里。只有 AI 生成需要账号。字体是开源字体：KaTeX 的 Computer Modern（MIT 许可）和霞鹜文楷（OFL 许可）。</p>
+    </section>
+    <section class="home-section" id="keys" aria-labelledby="h-keys">
+      <h2 id="h-keys">快捷键</h2>
+      <dl class="keys">
+        <div><dt><kbd>Space</kbd> <kbd>K</kbd></dt><dd>播放 / 暂停</dd></div>
+        <div><dt><kbd>R</kbd></dt><dd>从头播放</dd></div>
+        <div><dt><kbd>F</kbd></dt><dd>影院模式</dd></div>
+        <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>上一个 / 下一个模板</dd></div>
+        <div><dt><kbd>⌘Z</kbd> <kbd>Ctrl+Z</kbd></dt><dd>撤销</dd></div>
+        <div><dt><kbd>⇧⌘Z</kbd> <kbd>Ctrl+Y</kbd></dt><dd>重做</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd>显示快捷键</dd></div>
+      </dl>
+    </section>
+    <section class="home-section" id="faq" aria-labelledby="h-faq">
+      <h2 id="h-faq">常见问题</h2>
+      <details class="faq-item"><summary>公式生命免费吗？</summary><p>免费。模板、滑杆、3D、导出视频和发布都不收费。AI 生成需要登录，每天有次数上限。</p></details>
+      <details class="faq-item"><summary>需要注册吗？</summary><p>只有 AI 生成需要登录，其他功能打开网页就能用。</p></details>
+      <details class="faq-item"><summary>画面里的公式是真的吗？</summary><p>是真的。屏幕上每个点都是按旁边的公式、用你设的数值算出来的。为了在手机上看得清，有些公式省略了粒子编号这类细节；「复制完整公式」可以拿到完整版本。</p></details>
+      <details class="faq-item"><summary>和 Desmos、GeoGebra 有什么不同？</summary><p>Desmos 和 GeoGebra 是作图计算器：你输入方程，它画出图像，也能让滑杆动起来。公式生命是做视频的工具：从现成的、由几千个粒子组成的公式出发，加上发光和运镜，导出首尾循环的竖屏视频。</p></details>
+      <details class="faq-item"><summary>洛伦兹吸引子是什么？为什么叫蝴蝶效应？</summary><p>洛伦兹在 1963 年写下这三条方程，作为大气对流的简化模型。它的轨迹永不重复、也不停下；起点只差一点点，过一会儿就走上完全不同的路，这就是「蝴蝶效应」说法的来源。在这里，六股粒子流沿同一条轨迹绕着两只翅膀流动。</p></details>
+      <details class="faq-item"><summary>怎么用数学公式画爱心？</summary><p>打开「跳动的爱心」。它的轮廓是心形线 x = 16 sin³θ，y = 13 cos θ − 5 cos 2θ − 2 cos 3θ − cos 4θ。「心率」设每分钟跳几下，「心跳」设每次放大多少。</p></details>
+      <details class="faq-item"><summary>导出的视频是什么格式、多大？</summary><p>720 × 1280 像素，8 或 12 秒，MP4（不支持录制 MP4 的浏览器用 WebM），可带配乐。</p></details>
+      <details class="faq-item"><summary>能发到抖音、小红书吗？</summary><p>能。视频是 9:16 竖屏，标题和公式放在平台按钮和文案挡不到的地方。</p></details>
+      <details class="faq-item"><summary>手机上能用吗？</summary><p>能。手机上画面固定在顶部，下面调参数。导出视频建议用 Chrome 或 Edge。</p></details>
+    </section>
+    <p class="home-cta"><a class="btn primary" href="#studio" id="homeCta">开始用公式画图</a></p>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <p>© 2026 MathAnima · <span lang="zh-CN">公式生命</span></p>
+    <nav aria-label="页脚链接"><a href="/zh/privacy/">隐私说明</a><a href="/" hreflang="en" lang="en" data-lang-link="en">English</a></nav>
+  </footer>
+
+  <div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button class="link-btn" id="toastAction" type="button" hidden></button></div>
+
+  <dialog class="dialog" id="exportDialog" aria-labelledby="exportHeading">
+    <div class="dialog-head"><h2 id="exportHeading" data-i18n="exportHeading">导出竖屏视频</h2><button aria-label="关闭" class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <p class="dialog-copy" id="exportStatus" role="status"></p>
+    <progress class="progress" id="exportProgress" max="1" value="0"></progress>
+    <div class="export-output" id="exportOutput" hidden>
+      <video id="exportPreview" controls playsinline loop preload="metadata"></video>
+      <div class="export-side"><a class="btn primary" id="exportDownload" download></a><p class="note" id="exportMeta"></p></div>
+    </div>
+    <div class="dialog-actions"><button class="btn ghost" id="exportAction" type="button" data-i18n="cancelRecording">取消录制</button></div>
+  </dialog>
+
+  <dialog class="dialog" id="shotDialog" aria-labelledby="shotHeading">
+    <div class="dialog-head"><h2 id="shotHeading" data-i18n="shotHeading">保存截图</h2><button aria-label="关闭" class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <p class="dialog-copy" id="shotStatus" role="status"></p>
+    <div class="export-output" id="shotOutput" hidden>
+      <img id="shotPreview" width="170" height="302" alt="当前画面截图" data-i18n-attr="alt:shotAlt">
+      <div class="export-side"><a class="btn primary" id="shotDownload" download data-i18n="downloadPng">下载 PNG</a><p class="note">720 × 1280</p></div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="publishDialog" aria-labelledby="publishHeading">
+    <div class="dialog-head"><h2 id="publishHeading" data-i18n="publishHeading">发布到作品社区</h2><button aria-label="关闭" class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <form id="publishForm" class="publish-form">
+      <img class="publish-thumb" id="publishThumb" alt="" width="108" height="192">
+      <div class="publish-fields">
+        <p class="dialog-copy" data-i18n="publishCopy">发布后，访问社区的人可以查看你的参数并 Remix。</p>
+        <label class="field-label" for="workName" data-i18n="workName">作品名称</label>
+        <input class="field" id="workName" maxlength="40" required>
+        <label class="field-label" for="authorName" data-i18n="authorName">昵称</label>
+        <input placeholder="留空则匿名" class="field" id="authorName" maxlength="24" data-i18n-attr="placeholder:authorPlaceholder">
+        <p class="form-status" id="publishStatus" role="status"></p>
+        <button class="link-btn" id="clearMissingSource" type="button" hidden data-i18n="clearMissingSource">移除失效来源</button>
+      </div>
+      <div class="dialog-actions"><button class="btn ghost" type="button" data-close data-i18n="cancel">取消</button><button class="btn primary" id="publishButton" type="submit" data-i18n="confirmPublish">确认发布</button></div>
+    </form>
+    <div id="published" hidden>
+      <p class="dialog-copy" data-i18n="published">作品已发布。你可以复制链接，或者去社区查看。</p>
+      <label class="field-label" for="publishedUrl" data-i18n="workLink">作品链接</label>
+      <input class="field" id="publishedUrl" readonly>
+      <div class="dialog-actions"><button class="btn ghost" id="copyPublished" type="button" data-i18n="copyLink">复制链接</button><a class="btn primary" id="visitPublished" data-i18n="viewWork">查看作品</a></div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="helpDialog" aria-labelledby="helpHeading">
+    <div class="dialog-head"><h2 id="helpHeading" data-i18n="helpHeading">快捷键</h2><button aria-label="关闭" class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <dl class="keys">
+      <div><dt><kbd>Space</kbd><kbd>K</kbd></dt><dd data-i18n="keyPlay">播放 / 暂停</dd></div>
+      <div><dt><kbd>R</kbd></dt><dd data-i18n="keyRestart">从头播放</dd></div>
+      <div><dt><kbd>F</kbd></dt><dd data-i18n="keyTheater">影院模式</dd></div>
+      <div><dt><kbd>←</kbd><kbd>→</kbd></dt><dd data-i18n="keyTemplates">上一个 / 下一个模板</dd></div>
+      <div><dt id="keysUndo"><kbd>⌘</kbd><kbd>Z</kbd></dt><dd data-i18n="keyUndo">撤销</dd></div>
+      <div><dt id="keysRedo"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>Z</kbd></dt><dd data-i18n="keyRedo">重做</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd data-i18n="keyHelp">显示快捷键</dd></div>
+    </dl>
+  </dialog>
+
+  <dialog class="dialog" id="signInDialog" aria-labelledby="signInHeading">
+    <div class="dialog-head"><h2 id="signInHeading" data-i18n="signInHeading">登录后用 AI 生成</h2><button aria-label="关闭" class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <form id="emailForm" class="sign-form" novalidate>
+      <p class="dialog-copy" id="signInCopy"></p>
+      <label class="field-label" for="signInEmail" data-i18n="emailLabel">邮箱</label>
+      <input class="field" id="signInEmail" type="email" autocomplete="email" inputmode="email" maxlength="254" required>
+      <p class="form-status" id="emailStatus" role="status"></p>
+      <div class="dialog-actions">
+        <button class="btn ghost" id="useLocal" type="button" data-i18n="useLocal">先用本地匹配</button>
+        <button class="btn primary" id="sendCode" type="submit" data-i18n="sendCode">发送验证码</button>
+      </div>
+      <p class="note sign-privacy">登录即表示你同意<a href="/zh/privacy/">隐私说明</a>。</p>
+    </form>
+    <form id="codeForm" class="sign-form" novalidate hidden>
+      <p class="dialog-copy" id="codeSent"></p>
+      <label class="field-label" for="signInCode" data-i18n="codeLabel">6 位验证码</label>
+      <input class="field code-field" id="signInCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required>
+      <p class="form-status" id="codeStatus" role="status"></p>
+      <div class="dialog-actions">
+        <button class="link-btn" id="changeEmail" type="button" data-i18n="changeEmail">换个邮箱</button>
+        <button class="link-btn" id="resendCode" type="button" data-i18n="resend">重新发送</button>
+        <button class="btn primary" id="verifyButton" type="submit" data-i18n="verify">登录</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="accountDialog" aria-labelledby="accountHeading">
+    <div class="dialog-head"><h2 id="accountHeading" data-i18n="accountHeading">账号</h2><button aria-label="关闭" class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <p class="account-email" id="accountEmail"></p>
+    <p class="dialog-copy" id="accountUsage"></p>
+    <p class="note" data-i18n="accountNote">发布的作品是匿名的，不和账号关联。</p>
+    <div class="dialog-actions">
+      <button class="link-btn" id="deleteAccount" type="button" data-i18n="deleteAccount">删除账号</button>
+      <button class="btn ghost" id="signOut" type="button" data-i18n="signOut">退出登录</button>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript">开启 JavaScript 后即可使用公式生命工作室。</p></noscript>
+</body>
+</html>

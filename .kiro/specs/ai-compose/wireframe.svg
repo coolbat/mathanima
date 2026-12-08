@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" width="1200" height="1000" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <linearGradient id="sp" x1="0" x2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset=".3" stop-color="#ffb703"/><stop offset=".55" stop-color="#3ef0a0"/><stop offset=".78" stop-color="#36d6ff"/><stop offset="1" stop-color="#b980ff"/></linearGradient>
+    <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffb703"/><stop offset="1" stop-color="#ff6b3d"/></linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#ffffff" stroke-opacity=".04"/></pattern>
+    <style>
+      .t{fill:#e9eaf2}.t2{fill:#a9acbb}.t3{fill:#7d8091}
+      .panel{fill:#15161d;stroke:#2a2c38}
+      .pill{fill:none;stroke:#3a3d4c}
+      .card{fill:#000;stroke:#2a2c38}
+      .lbl{font-size:12px;font-weight:700;fill:#e9eaf2}
+      .sm{font-size:10.5px;fill:#7d8091}
+      .badge{font-size:10px;font-weight:700}
+      .num circle{fill:#ffb703}.num text{font-size:12px;font-weight:700;fill:#17181f}
+    </style>
+  </defs>
+  <rect width="1200" height="1000" fill="#0e0f15"/>
+
+  <!-- Top bar -->
+  <line x1="0" y1="44" x2="1200" y2="44" stroke="#23252f"/>
+  <circle cx="24" cy="22" r="10" fill="none" stroke="url(#sp)" stroke-width="2.4"/>
+  <text x="42" y="27" class="t" font-size="14" font-weight="700">公式生命</text>
+  <text x="128" y="27" class="t" font-size="13" font-weight="700">创作台</text>
+  <text x="186" y="27" class="t2" font-size="13" font-weight="700">作品社区</text>
+  <rect x="960" y="10" width="56" height="24" rx="12" class="pill"/><text x="988" y="26.5" class="t" font-size="12" font-weight="700" text-anchor="middle">发布</text>
+  <rect x="1024" y="10" width="160" height="24" rx="12" fill="#f6f1e3"/><text x="1104" y="26.5" fill="#17181f" font-size="12" font-weight="700" text-anchor="middle">导出视频</text>
+
+  <!-- ── Left: create panel ─────────────────────────────────── -->
+  <rect x="0" y="44" width="300" height="820" class="panel"/>
+  <text x="16" y="76" class="t" font-size="16" font-weight="700">创作</text>
+  <rect x="14" y="90" width="272" height="104" rx="12" fill="#1c1d26" stroke="#e9eaf2" stroke-opacity=".7"/>
+  <text x="30" y="118" class="t" font-size="14">金色的蝴蝶在混沌里</text>
+  <text x="30" y="140" class="t" font-size="14">扇翅膀</text>
+  <g stroke="#a9acbb" stroke-width="1.6" fill="none" stroke-linecap="round"><rect x="28" y="164" width="9" height="14" rx="4.5"/><path d="M24 173a8.5 8.5 0 0 0 17 0M32.5 182v4"/></g>
+  <text x="48" y="178" class="t3" font-size="11">语音</text>
+  <rect x="200" y="162" width="74" height="24" rx="12" fill="#f6f1e3"/><text x="237" y="178.5" fill="#17181f" font-size="12" font-weight="700" text-anchor="middle">✦ 生成</text>
+  <g font-size="11">
+    <rect x="14" y="204" width="70" height="22" rx="11" class="pill" stroke-dasharray="3 3"/><text x="49" y="219" class="t2" text-anchor="middle">发光水母</text>
+    <rect x="90" y="204" width="82" height="22" rx="11" class="pill" stroke-dasharray="3 3"/><text x="131" y="219" class="t2" text-anchor="middle">万花筒星系</text>
+    <rect x="178" y="204" width="70" height="22" rx="11" class="pill" stroke-dasharray="3 3"/><text x="213" y="219" class="t2" text-anchor="middle">跳动的心</text>
+  </g>
+  <text x="16" y="252" class="lbl">生成结果</text>
+  <text x="284" y="252" class="t2" font-size="12" font-weight="700" text-anchor="end" text-decoration="underline">再来一组</text>
+
+  <!-- candidate 1 (selected) -->
+  <g transform="translate(14 262)">
+    <rect width="130" height="176" rx="10" class="card" stroke="#ffb703" stroke-width="2"/>
+    <ellipse cx="48" cy="56" rx="17" ry="27" fill="none" stroke="url(#gold)" stroke-width="2" transform="rotate(-24 48 56)"/>
+    <ellipse cx="82" cy="56" rx="17" ry="27" fill="none" stroke="url(#gold)" stroke-width="2" transform="rotate(24 82 56)"/>
+    <circle cx="65" cy="56" r="34" fill="none" stroke="#ff9a3d" stroke-width="1.6" stroke-dasharray="1.5 4"/>
+    <rect x="8" y="8" width="34" height="18" rx="9" fill="#000" fill-opacity=".6" stroke="#ffffff" stroke-opacity=".3"/><text x="25" y="21" class="badge t" text-anchor="middle">融合</text>
+    <circle cx="114" cy="17" r="9" fill="#f6f1e3"/><path d="m109.5 17 3 3 5-6" stroke="#17181f" stroke-width="1.8" fill="none"/>
+    <text x="10" y="128" class="lbl">金色混沌蝶</text>
+    <text x="10" y="146" class="sm">洛伦兹 × 种子盘 · 形变</text>
+    <text x="10" y="163" class="sm" fill="#a9acbb">翅膀洛伦兹，花纹黄金角</text>
+  </g>
+  <!-- candidate 2 -->
+  <g transform="translate(156 262)">
+    <rect width="130" height="176" rx="10" class="card"/>
+    <ellipse cx="48" cy="56" rx="17" ry="27" fill="none" stroke="#ffb703" stroke-width="2" transform="rotate(-24 48 56)"/>
+    <ellipse cx="82" cy="56" rx="17" ry="27" fill="none" stroke="#ffb703" stroke-width="2" transform="rotate(24 82 56)"/>
+    <rect x="8" y="8" width="34" height="18" rx="9" fill="#000" fill-opacity=".6" stroke="#ffffff" stroke-opacity=".3"/><text x="25" y="21" class="badge t" text-anchor="middle">模板</text>
+    <text x="10" y="128" class="lbl">熔金蝴蝶</text>
+    <text x="10" y="146" class="sm">洛伦兹蝴蝶</text>
+    <text x="10" y="163" class="sm" fill="#a9acbb">只用洛伦兹，配熔金色</text>
+  </g>
+  <!-- candidate 3 -->
+  <g transform="translate(14 448)">
+    <rect width="130" height="176" rx="10" class="card"/>
+    <path d="M65 96 C 20 70, 18 30, 40 18 C 52 40, 60 60, 65 96 C 70 60, 78 40, 90 18 C 112 30, 110 70, 65 96" fill="none" stroke="url(#gold)" stroke-width="2"/>
+    <rect x="8" y="8" width="62" height="18" rx="9" fill="#000" fill-opacity=".6" stroke="#36d6ff" stroke-opacity=".7"/><text x="39" y="21" class="badge" fill="#9fe8ff" text-anchor="middle">AI 新公式</text>
+    <text x="10" y="128" class="lbl">混沌翼</text>
+    <text x="10" y="146" class="sm">AI 写的粒子公式 · 6 行</text>
+    <text x="10" y="163" class="sm" fill="#a9acbb">翅膀沿 d 一层层展开</text>
+  </g>
+  <!-- candidate 4 -->
+  <g transform="translate(156 448)">
+    <rect width="130" height="176" rx="10" class="card"/>
+    <g fill="none" stroke="#ffb703" stroke-width="1.6" stroke-opacity=".9">
+      <ellipse cx="65" cy="40" rx="9" ry="20"/><ellipse cx="65" cy="40" rx="9" ry="20" transform="rotate(60 65 58)"/><ellipse cx="65" cy="40" rx="9" ry="20" transform="rotate(120 65 58)"/>
+      <ellipse cx="65" cy="40" rx="9" ry="20" transform="rotate(180 65 58)"/><ellipse cx="65" cy="40" rx="9" ry="20" transform="rotate(240 65 58)"/><ellipse cx="65" cy="40" rx="9" ry="20" transform="rotate(300 65 58)"/>
+    </g>
+    <rect x="8" y="8" width="34" height="18" rx="9" fill="#000" fill-opacity=".6" stroke="#ffffff" stroke-opacity=".3"/><text x="25" y="21" class="badge t" text-anchor="middle">融合</text>
+    <text x="10" y="128" class="lbl">金色万花蝶</text>
+    <text x="10" y="146" class="sm">洛伦兹 · 6 份对称</text>
+    <text x="10" y="163" class="sm" fill="#a9acbb">对称让翅膀连成一圈</text>
+  </g>
+
+  <line x1="14" y1="652" x2="104" y2="652" stroke="#2a2c38"/><text x="150" y="656" class="t3" font-size="11" text-anchor="middle">或从模板开始</text><line x1="196" y1="652" x2="286" y2="652" stroke="#2a2c38"/>
+  <rect x="14" y="670" width="272" height="28" rx="14" fill="#1c1d26" stroke="#2f3140"/><text x="34" y="688.5" class="t3" font-size="11.5">搜索模板</text>
+  <g transform="translate(14 710)"><rect width="130" height="140" rx="10" class="card"/><path d="M50 110 C 40 70, 80 60, 64 20" fill="none" stroke="#e9eaf2" stroke-opacity=".7" stroke-width="2"/><text x="10" y="130" class="lbl" font-size="11">游龙</text></g>
+  <g transform="translate(156 710)">
+    <rect width="130" height="140" rx="10" class="card" stroke="#7d8091"/>
+    <circle cx="65" cy="60" r="32" fill="none" stroke="#ffb703" stroke-width="2" stroke-dasharray="1.5 4"/>
+    <rect x="28" y="96" width="74" height="24" rx="12" fill="#f6f1e3"/><text x="65" y="112.5" fill="#17181f" font-size="11.5" font-weight="700" text-anchor="middle">＋融合</text>
+    <text x="10" y="134" class="lbl" font-size="11">种子盘</text>
+  </g>
+
+  <!-- ── Stage ─────────────────────────────────────────────── -->
+  <rect x="300" y="44" width="600" height="820" fill="url(#grid)"/>
+  <rect x="316" y="56" width="104" height="28" rx="14" fill="#1c1d26" stroke="#2a2c38"/><text x="368" y="74.5" class="t2" font-size="12" text-anchor="middle">自由 · 讲解</text>
+  <rect x="428" y="56" width="84" height="28" rx="14" fill="#1c1d26" stroke="#2a2c38"/><text x="470" y="74.5" class="t2" font-size="12" text-anchor="middle">2D · 3D</text>
+  <text x="640" y="75" class="t" font-size="15" font-weight="700" text-anchor="middle">金色混沌蝶</text>
+  <rect x="818" y="56" width="66" height="28" rx="14" class="pill"/><text x="851" y="74.5" class="t" font-size="12" text-anchor="middle">影院</text>
+  <text x="600" y="106" class="t2" font-size="12" text-anchor="middle">✦ AI：翅膀用洛伦兹方程，花纹用黄金角排布，两者来回形变</text>
+
+  <rect x="465" y="120" width="270" height="480" rx="3" fill="#000" stroke="#2d2f3a"/>
+  <text x="486" y="160" fill="url(#gold)" font-size="17" font-weight="700">金色混沌蝶</text>
+  <g fill="none" stroke-width="2.2">
+    <ellipse cx="560" cy="300" rx="58" ry="90" stroke="url(#gold)" transform="rotate(-26 560 300)"/>
+    <ellipse cx="560" cy="300" rx="36" ry="62" stroke="#ff8a3d" stroke-opacity=".8" transform="rotate(-26 560 300)"/>
+    <ellipse cx="640" cy="300" rx="58" ry="90" stroke="url(#gold)" transform="rotate(26 640 300)"/>
+    <ellipse cx="640" cy="300" rx="36" ry="62" stroke="#ff8a3d" stroke-opacity=".8" transform="rotate(26 640 300)"/>
+    <circle cx="600" cy="300" r="112" stroke="#ffd166" stroke-opacity=".55" stroke-dasharray="1.5 6"/>
+    <circle cx="600" cy="300" r="80" stroke="#ffd166" stroke-opacity=".45" stroke-dasharray="1.5 6"/>
+  </g>
+  <rect x="465" y="470" width="270" height="130" fill="#000" fill-opacity=".55"/>
+  <text x="486" y="500" fill="#ffffff" font-size="13" font-style="italic">P = (1 − s)·A + s·B</text>
+  <text x="486" y="520" fill="#ffffff" font-size="13" font-style="italic">s = ½(1 − cos τ)</text>
+  <text x="486" y="546" fill="#ffd166" font-size="12" font-style="italic">A：dx/dt = σ(y − x) …</text>
+  <text x="486" y="566" fill="#ff9a3d" font-size="12" font-style="italic">B：θₙ = n × 137.5°</text>
+
+  <path d="M326 616v12m6-12v12" stroke="#a9acbb" stroke-width="2"/>
+  <text x="350" y="627" class="t" font-size="11">00:05.4 / 00:12</text>
+  <line x1="450" y1="622" x2="790" y2="622" stroke="#2f3140" stroke-width="4" stroke-linecap="round"/>
+  <line x1="450" y1="622" x2="640" y2="622" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/><circle cx="640" cy="622" r="7" fill="#e9eaf2"/>
+  <rect x="806" y="610" width="78" height="24" rx="12" fill="#1c1d26" stroke="#2a2c38"/><text x="845" y="626" class="t2" font-size="11" text-anchor="middle">8s · 12s</text>
+
+  <rect x="330" y="652" width="540" height="38" rx="19" fill="#1c1d26" stroke="#3a3d4c"/>
+  <text x="352" y="676" class="t3" font-size="13">继续说：更慢一点、换成蓝紫色、加 6 份对称…</text>
+  <circle cx="850" cy="671" r="13" fill="#f6f1e3"/><path d="M850 677v-12m-5 5 5-5 5 5" stroke="#17181f" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <text x="600" y="712" class="t3" font-size="11" text-anchor="middle">改动直接应用到画面，⌘Z 撤销</text>
+
+  <!-- ── Right: inspector ──────────────────────────────────── -->
+  <rect x="900" y="44" width="300" height="820" class="panel"/>
+  <text x="916" y="76" class="t" font-size="16" font-weight="700">设置</text>
+  <text x="916" y="108" class="lbl">融合</text>
+  <rect x="916" y="118" width="112" height="36" rx="8" fill="#1c1d26" stroke="#2f3140"/>
+  <rect x="922" y="124" width="24" height="24" rx="4" fill="#000"/><ellipse cx="934" cy="136" rx="5" ry="8" fill="none" stroke="#ffb703" stroke-width="1.4"/>
+  <text x="952" y="134" class="t3" font-size="9.5">A</text><text x="952" y="148" class="t" font-size="11.5" font-weight="700">洛伦兹蝴蝶</text>
+  <text x="1043" y="141" class="t2" font-size="15" text-anchor="middle">⇄</text>
+  <rect x="1058" y="118" width="126" height="36" rx="8" fill="#1c1d26" stroke="#2f3140"/>
+  <rect x="1064" y="124" width="24" height="24" rx="4" fill="#000"/><circle cx="1076" cy="136" r="7" fill="none" stroke="#ff9a3d" stroke-width="1.4" stroke-dasharray="1 2.5"/>
+  <text x="1094" y="134" class="t3" font-size="9.5">B</text><text x="1094" y="148" class="t" font-size="11.5" font-weight="700">种子盘</text>
+  <text x="1172" y="141" class="t2" font-size="13" text-anchor="middle">✕</text>
+  <rect x="916" y="166" width="268" height="30" rx="15" fill="#1c1d26" stroke="#2a2c38"/>
+  <rect x="919" y="169" width="131" height="24" rx="12" fill="#2a2c38"/>
+  <text x="984" y="185.5" class="t" font-size="12" font-weight="700" text-anchor="middle">形变</text><text x="1117" y="185.5" class="t2" font-size="12" font-weight="700" text-anchor="middle">叠加</text>
+  <text x="916" y="222" class="t2" font-size="12">融合程度</text><text x="1184" y="222" class="t" font-size="12" text-anchor="end">100%</text>
+  <line x1="916" y1="238" x2="1184" y2="238" stroke="#2f3140" stroke-width="4" stroke-linecap="round"/><line x1="916" y1="238" x2="1184" y2="238" stroke="#ffb703" stroke-width="4" stroke-linecap="round"/><circle cx="1184" cy="238" r="7" fill="#e9eaf2"/>
+
+  <line x1="916" y1="262" x2="1184" y2="262" stroke="#23252f"/>
+  <text x="916" y="288" class="lbl">变换</text>
+  <text x="916" y="316" class="t2" font-size="12">对称</text>
+  <rect x="1086" y="302" width="98" height="24" rx="12" fill="#1c1d26" stroke="#2a2c38"/><text x="1100" y="318.5" class="t2" font-size="13">−</text><text x="1135" y="318.5" class="t" font-size="12" text-anchor="middle">关</text><text x="1170" y="318.5" class="t2" font-size="13" text-anchor="end">+</text>
+  <text x="916" y="350" class="t2" font-size="12">镜像</text>
+  <rect x="1150" y="338" width="34" height="18" rx="9" fill="#2f3140"/><circle cx="1159" cy="347" r="6" fill="#a9acbb"/>
+  <text x="916" y="382" class="t2" font-size="12">极坐标卷绕</text>
+  <rect x="1150" y="370" width="34" height="18" rx="9" fill="#2f3140"/><circle cx="1159" cy="379" r="6" fill="#a9acbb"/>
+
+  <line x1="916" y1="404" x2="1184" y2="404" stroke="#23252f"/>
+  <text x="916" y="430" class="lbl">参数</text>
+  <text x="916" y="454" class="t3" font-size="11">A · 洛伦兹蝴蝶</text>
+  <text x="916" y="476" class="t2" font-size="12">温差 ρ</text><text x="1184" y="476" class="t" font-size="12" text-anchor="end">28</text>
+  <line x1="916" y1="490" x2="1184" y2="490" stroke="#2f3140" stroke-width="4" stroke-linecap="round"/><line x1="916" y1="490" x2="960" y2="490" stroke="#ffb703" stroke-width="4" stroke-linecap="round"/><circle cx="960" cy="490" r="7" fill="#e9eaf2"/>
+  <text x="916" y="516" class="t2" font-size="12">普朗特数 σ</text><text x="1184" y="516" class="t" font-size="12" text-anchor="end">10.0</text>
+  <line x1="916" y1="530" x2="1184" y2="530" stroke="#2f3140" stroke-width="4" stroke-linecap="round"/><line x1="916" y1="530" x2="1006" y2="530" stroke="#ffb703" stroke-width="4" stroke-linecap="round"/><circle cx="1006" cy="530" r="7" fill="#e9eaf2"/>
+  <text x="916" y="562" class="t3" font-size="11">B · 种子盘</text>
+  <text x="916" y="584" class="t2" font-size="12">种子</text><text x="1184" y="584" class="t" font-size="12" text-anchor="end">240</text>
+  <line x1="916" y1="598" x2="1184" y2="598" stroke="#2f3140" stroke-width="4" stroke-linecap="round"/><line x1="916" y1="598" x2="1080" y2="598" stroke="#ffb703" stroke-width="4" stroke-linecap="round"/><circle cx="1080" cy="598" r="7" fill="#e9eaf2"/>
+  <line x1="916" y1="624" x2="1184" y2="624" stroke="#23252f"/>
+  <text x="916" y="650" class="lbl">配色</text>
+  <g><circle cx="926" cy="674" r="10" fill="url(#sp)"/><circle cx="960" cy="674" r="10" fill="#36d6ff"/><circle cx="994" cy="674" r="10" fill="url(#gold)" stroke="#e9eaf2" stroke-width="2"/><circle cx="1028" cy="674" r="10" fill="#cfd6e6"/><circle cx="1062" cy="674" r="10" fill="#3ef0a0"/><circle cx="1096" cy="674" r="10" fill="#d38cff"/><circle cx="1130" cy="674" r="10" fill="#5fa8ff"/><circle cx="1164" cy="674" r="10" fill="#ff8fa3"/></g>
+
+  <!-- Callouts -->
+  <g class="num">
+    <circle cx="290" cy="92" r="10"/><text x="290" y="96.5" text-anchor="middle">1</text>
+    <circle cx="290" cy="262" r="10"/><text x="290" y="266.5" text-anchor="middle">2</text>
+    <circle cx="290" cy="806" r="10"/><text x="290" y="810.5" text-anchor="middle">3</text>
+    <circle cx="745" cy="484" r="10"/><text x="745" y="488.5" text-anchor="middle">4</text>
+    <circle cx="880" cy="652" r="10"/><text x="880" y="656.5" text-anchor="middle">5</text>
+    <circle cx="1190" cy="104" r="10"/><text x="1190" y="108.5" text-anchor="middle">6</text>
+  </g>
+  <line x1="0" y1="864" x2="1200" y2="864" stroke="#23252f"/>
+  <g font-size="12.5">
+    <g class="num"><circle cx="30" cy="894" r="9"/><text x="30" y="898.5" text-anchor="middle">1</text></g><text x="48" y="898.5" class="t">创作框：一句话描述，示例一点即填，可选语音</text>
+    <g class="num"><circle cx="30" cy="924" r="9"/><text x="30" y="928.5" text-anchor="middle">2</text></g><text x="48" y="928.5" class="t">4 个候选：标出来源（模板 / 融合 / AI 新公式）、用了哪些公式和一句理由</text>
+    <g class="num"><circle cx="30" cy="954" r="9"/><text x="30" y="958.5" text-anchor="middle">3</text></g><text x="48" y="958.5" class="t">模板卡上的「＋融合」：把它作为 B 加进来</text>
+    <g class="num"><circle cx="620" cy="894" r="9"/><text x="620" y="898.5" text-anchor="middle">4</text></g><text x="638" y="898.5" class="t">画面里显示融合式，下面跟着 A、B 的主公式</text>
+    <g class="num"><circle cx="620" cy="924" r="9"/><text x="620" y="928.5" text-anchor="middle">5</text></g><text x="638" y="928.5" class="t">继续说：AI 在当前配方上改，直接应用，可撤销</text>
+    <g class="num"><circle cx="620" cy="954" r="9"/><text x="620" y="958.5" text-anchor="middle">6</text></g><text x="638" y="958.5" class="t">融合与变换：方式、程度、对称、镜像、卷绕；参数按 A、B 分组</text>
+  </g>
+</svg>

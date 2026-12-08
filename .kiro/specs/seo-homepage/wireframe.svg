@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2250" width="1200" height="2250" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <linearGradient id="sp" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#ff4d6d"/><stop offset=".3" stop-color="#ffb703"/><stop offset=".55" stop-color="#3ef0a0"/>
+      <stop offset=".78" stop-color="#36d6ff"/><stop offset="1" stop-color="#b980ff"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#ffffff" stroke-opacity=".04"/></pattern>
+    <style>
+      .t{fill:#e9eaf2}.t2{fill:#a9acbb}.t3{fill:#7d8091}
+      .h2{font-size:24px;font-weight:700;fill:#e9eaf2}
+      .h3{font-size:14px;font-weight:700;fill:#e9eaf2}
+      .body{font-size:13px;fill:#a9acbb}
+      .small{font-size:11px;fill:#7d8091}
+      .panel{fill:#15161d;stroke:#2a2c38}
+      .card{fill:#000;stroke:#2a2c38}
+      .pill{fill:none;stroke:#3a3d4c}
+      .kwr{fill:#0f2530;stroke:#36d6ff}
+      .kwt{font-size:12px;fill:#9fe8ff}
+      .tagr{fill:#3a2a05;stroke:#ffb703}
+      .tagt{font-size:11px;font-weight:700;fill:#ffd166}
+      .note{font-size:12px;fill:#ff9db0}
+    </style>
+  </defs>
+
+  <rect width="1200" height="2250" fill="#0e0f15"/>
+
+  <!-- ── First screen: the studio ─────────────────────────────── -->
+  <rect x="0" y="0" width="1200" height="48" fill="#0e0f15"/>
+  <line x1="0" y1="48" x2="1200" y2="48" stroke="#23252f"/>
+  <circle cx="26" cy="24" r="11" fill="none" stroke="url(#sp)" stroke-width="2.6"/>
+  <text x="46" y="29" class="t" font-size="15" font-weight="700">公式生命</text>
+  <text x="124" y="29" class="t2" font-size="12.5">在线数学公式画图</text>
+  <rect x="228" y="15" width="26" height="17" rx="4" class="tagr"/><text x="241" y="27.5" class="tagt" text-anchor="middle">H1</text>
+  <text x="282" y="29" class="t" font-size="13" font-weight="700">创作台</text>
+  <text x="340" y="29" class="t2" font-size="13" font-weight="700">作品社区</text>
+  <rect x="868" y="11" width="74" height="26" rx="13" class="pill"/><text x="905" y="28.5" class="t2" font-size="12" text-anchor="middle">中 · EN</text>
+  <rect x="954" y="11" width="56" height="26" rx="13" class="pill"/><text x="982" y="28.5" class="t" font-size="12" font-weight="700" text-anchor="middle">发布</text>
+  <rect x="1020" y="11" width="160" height="26" rx="13" fill="#f6f1e3"/><text x="1100" y="28.5" fill="#17181f" font-size="12" font-weight="700" text-anchor="middle">导出视频</text>
+
+  <!-- Library -->
+  <rect x="0" y="48" width="250" height="592" class="panel"/>
+  <text x="16" y="80" class="t" font-size="16" font-weight="700">模板</text>
+  <rect x="14" y="92" width="222" height="30" rx="15" fill="#1c1d26" stroke="#2f3140"/>
+  <text x="34" y="112" class="small" font-size="12">搜索，或描述想要的画面</text>
+  <g font-size="11" font-weight="700">
+    <rect x="14" y="132" width="38" height="22" rx="11" fill="#f6f1e3"/><text x="33" y="147" fill="#17181f" text-anchor="middle">全部</text>
+    <rect x="58" y="132" width="38" height="22" rx="11" class="pill"/><text x="77" y="147" class="t2" text-anchor="middle">生灵</text>
+    <rect x="102" y="132" width="38" height="22" rx="11" class="pill"/><text x="121" y="147" class="t2" text-anchor="middle">植物</text>
+    <rect x="146" y="132" width="38" height="22" rx="11" class="pill"/><text x="165" y="147" class="t2" text-anchor="middle">宇宙</text>
+    <rect x="190" y="132" width="44" height="22" rx="11" class="pill"/><text x="212" y="147" class="t2" text-anchor="middle">有讲解</text>
+  </g>
+  <g>
+    <rect x="14" y="166" width="106" height="128" rx="8" class="card"/><rect x="130" y="166" width="106" height="128" rx="8" class="card" stroke="#ff4dd8" stroke-width="2"/>
+    <rect x="14" y="304" width="106" height="128" rx="8" class="card"/><rect x="130" y="304" width="106" height="128" rx="8" class="card"/>
+    <rect x="14" y="442" width="106" height="128" rx="8" class="card"/><rect x="130" y="442" width="106" height="128" rx="8" class="card"/>
+    <ellipse cx="166" cy="225" rx="20" ry="30" fill="none" stroke="#36d6ff" stroke-opacity=".7" transform="rotate(-25 166 225)"/>
+    <ellipse cx="200" cy="225" rx="20" ry="30" fill="none" stroke="#b980ff" stroke-opacity=".7" transform="rotate(25 200 225)"/>
+    <text x="22" y="284" class="t" font-size="11" font-weight="700">游龙</text><text x="138" y="284" class="t" font-size="11" font-weight="700">洛伦兹蝴蝶</text>
+  </g>
+  <text x="16" y="586" class="note" font-size="11">缩略图 alt 写成</text>
+  <text x="16" y="601" class="note" font-size="11">「洛伦兹蝴蝶：洛伦兹吸引子粒子动画」</text>
+  <text x="16" y="619" class="note" font-size="11">网格由 JS 生成，爬虫看不到，</text>
+  <text x="16" y="634" class="note" font-size="11">由 S3 的静态目录补上</text>
+
+  <!-- Stage -->
+  <rect x="250" y="48" width="700" height="592" fill="#0e0f15"/>
+  <rect x="250" y="48" width="700" height="592" fill="url(#grid)"/>
+  <rect x="266" y="60" width="104" height="28" rx="14" fill="#1c1d26" stroke="#2a2c38"/><text x="318" y="78.5" class="t2" font-size="12" text-anchor="middle">自由 · 讲解</text>
+  <rect x="378" y="60" width="84" height="28" rx="14" fill="#1c1d26" stroke="#2a2c38"/><text x="420" y="78.5" class="t2" font-size="12" text-anchor="middle">2D · 3D</text>
+  <text x="600" y="79" class="t" font-size="15" font-weight="700" text-anchor="middle">洛伦兹蝴蝶</text>
+  <rect x="868" y="60" width="66" height="28" rx="14" class="pill"/><text x="901" y="78.5" class="t" font-size="12" text-anchor="middle">影院</text>
+  <rect x="465" y="98" width="270" height="470" rx="3" fill="#000" stroke="#2d2f3a"/>
+  <text x="488" y="140" fill="#fff3c4" font-size="17" font-weight="700">数学生命</text>
+  <ellipse cx="560" cy="300" rx="62" ry="92" fill="none" stroke="#36d6ff" stroke-width="2" stroke-opacity=".85" transform="rotate(-28 560 300)"/>
+  <ellipse cx="560" cy="300" rx="40" ry="66" fill="none" stroke="#b980ff" stroke-width="2" stroke-opacity=".7" transform="rotate(-28 560 300)"/>
+  <ellipse cx="640" cy="300" rx="62" ry="92" fill="none" stroke="#36d6ff" stroke-width="2" stroke-opacity=".85" transform="rotate(28 640 300)"/>
+  <ellipse cx="640" cy="300" rx="40" ry="66" fill="none" stroke="#b980ff" stroke-width="2" stroke-opacity=".7" transform="rotate(28 640 300)"/>
+  <text x="488" y="470" fill="#36d6ff" font-size="12" font-style="italic">dx/dt = 10·(y − x)</text>
+  <text x="488" y="492" fill="#6fa8ff" font-size="12" font-style="italic">dy/dt = x·(28 − z) − y</text>
+  <text x="488" y="514" fill="#b980ff" font-size="12" font-style="italic">dz/dt = x·y − 8z/3</text>
+  <rect x="262" y="104" width="178" height="22" rx="4" class="tagr"/><text x="351" y="119" class="tagt" text-anchor="middle">首屏 = 工作台（一屏高）</text>
+  <g>
+    <path d="M276 586v12m6-12v12" stroke="#a9acbb" stroke-width="2"/>
+    <text x="300" y="597" class="t" font-size="11">00:03.1 / 00:08</text>
+    <line x1="400" y1="592" x2="800" y2="592" stroke="#2f3140" stroke-width="4" stroke-linecap="round"/>
+    <line x1="400" y1="592" x2="610" y2="592" stroke="url(#sp)" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="610" cy="592" r="7" fill="#e9eaf2"/>
+    <rect x="818" y="580" width="78" height="24" rx="12" fill="#1c1d26" stroke="#2a2c38"/><text x="857" y="596" class="t2" font-size="11" text-anchor="middle">8s · 12s</text>
+  </g>
+  <rect x="540" y="612" width="120" height="22" rx="11" fill="#1c1d26" stroke="#3a3d4c"/><text x="600" y="627" class="t2" font-size="11.5" text-anchor="middle">向下了解 ↓</text>
+
+  <!-- Inspector -->
+  <rect x="950" y="48" width="250" height="592" class="panel"/>
+  <text x="966" y="80" class="t" font-size="16" font-weight="700">设置</text>
+  <text x="966" y="112" class="t" font-size="12" font-weight="700">配色</text>
+  <g><circle cx="976" cy="134" r="10" fill="url(#sp)"/><circle cx="1004" cy="134" r="10" fill="#36d6ff"/><circle cx="1032" cy="134" r="10" fill="#ffb703"/><circle cx="1060" cy="134" r="10" fill="#cfd6e6"/><circle cx="1088" cy="134" r="10" fill="#3ef0a0"/><circle cx="1116" cy="134" r="10" fill="#d38cff"/><circle cx="1144" cy="134" r="10" fill="#5fa8ff"/><circle cx="1172" cy="134" r="10" fill="#ff8fa3"/></g>
+  <text x="966" y="172" class="t" font-size="12" font-weight="700">参数</text>
+  <g stroke-linecap="round">
+    <line x1="966" y1="200" x2="1184" y2="200" stroke="#2f3140" stroke-width="4"/><line x1="966" y1="200" x2="1010" y2="200" stroke="#ff4dd8" stroke-width="4"/>
+    <line x1="966" y1="238" x2="1184" y2="238" stroke="#2f3140" stroke-width="4"/><line x1="966" y1="238" x2="1060" y2="238" stroke="#ff4dd8" stroke-width="4"/>
+    <line x1="966" y1="276" x2="1184" y2="276" stroke="#2f3140" stroke-width="4"/><line x1="966" y1="276" x2="1110" y2="276" stroke="#ff4dd8" stroke-width="4"/>
+  </g>
+  <rect x="966" y="302" width="218" height="120" rx="8" fill="#000" stroke="#2a2c38"/>
+  <text x="980" y="340" fill="#36d6ff" font-size="12" font-style="italic">dx/dt = 10·(y − x)</text>
+  <text x="980" y="364" fill="#6fa8ff" font-size="12" font-style="italic">dy/dt = x·(28 − z) − y</text>
+  <text x="980" y="388" fill="#b980ff" font-size="12" font-style="italic">dz/dt = x·y − 8z/3</text>
+
+  <line x1="0" y1="640" x2="1200" y2="640" stroke="#3a3d4c" stroke-dasharray="6 6"/>
+  <text x="600" y="662" class="small" text-anchor="middle">以下为首屏之后的内容区块（静态 HTML，content-visibility: auto）</text>
+
+  <!-- ── S1 intro ───────────────────────────────────────────── -->
+  <rect x="40" y="690" width="40" height="20" rx="4" class="tagr"/><text x="60" y="704" class="tagt" text-anchor="middle">S1 H2</text>
+  <text x="92" y="708" class="h2">用数学公式生成会动的图案</text>
+  <text x="40" y="746" class="body">公式生命是一个在线数学公式画图工具。选一个公式，粒子会按公式一颗颗画出图案</text>
+  <text x="40" y="768" class="body">并动起来；拖动参数，屏幕上的公式和画面一起变。做好后导出竖屏视频，直接发抖音、</text>
+  <text x="40" y="790" class="body">小红书、TikTok 和 Reels。</text>
+  <g font-size="12" font-weight="700">
+    <rect x="40" y="808" width="52" height="24" rx="12" class="pill"/><text x="66" y="824.5" class="t" text-anchor="middle">免费</text>
+    <rect x="100" y="808" width="76" height="24" rx="12" class="pill"/><text x="138" y="824.5" class="t" text-anchor="middle">无需注册</text>
+    <rect x="184" y="808" width="112" height="24" rx="12" class="pill"/><text x="240" y="824.5" class="t" text-anchor="middle">在浏览器里渲染</text>
+    <rect x="304" y="808" width="112" height="24" rx="12" class="pill"/><text x="360" y="824.5" class="t" text-anchor="middle">导出 9:16 视频</text>
+    <rect x="424" y="808" width="76" height="24" rx="12" class="pill"/><text x="462" y="824.5" class="t" text-anchor="middle">中英双语</text>
+  </g>
+  <rect x="40" y="850" width="98" height="24" rx="6" class="kwr"/><text x="89" y="866.5" class="kwt" text-anchor="middle">数学公式画图</text>
+  <rect x="146" y="850" width="152" height="24" rx="6" class="kwr"/><text x="222" y="866.5" class="kwt" text-anchor="middle">数学公式生成艺术图案</text>
+  <rect x="800" y="684" width="360" height="200" rx="10" fill="#000" stroke="#2a2c38"/>
+  <path d="M840 840 C 900 700, 1000 700, 1060 840" fill="none" stroke="#ffb703" stroke-width="2" stroke-opacity=".8"/>
+  <path d="M860 840 C 930 730, 990 730, 1040 840" fill="none" stroke="#ff4d6d" stroke-width="2" stroke-opacity=".7"/>
+  <circle cx="950" cy="760" r="34" fill="none" stroke="#36d6ff" stroke-width="2" stroke-opacity=".7"/>
+  <text x="980" y="872" class="small" text-anchor="middle">循环示例（懒加载 WebP / MP4）</text>
+
+  <!-- ── S2 steps ───────────────────────────────────────────── -->
+  <rect x="40" y="920" width="40" height="20" rx="4" class="tagr"/><text x="60" y="934" class="tagt" text-anchor="middle">S2 H2</text>
+  <text x="92" y="938" class="h2">三步做一条数学公式动画</text>
+  <g>
+    <rect x="40" y="962" width="356" height="86" rx="10" class="panel"/>
+    <rect x="422" y="962" width="356" height="86" rx="10" class="panel"/>
+    <rect x="804" y="962" width="356" height="86" rx="10" class="panel"/>
+    <rect x="56" y="976" width="26" height="18" rx="4" class="tagr"/><text x="69" y="989" class="tagt" text-anchor="middle">H3</text>
+    <rect x="438" y="976" width="26" height="18" rx="4" class="tagr"/><text x="451" y="989" class="tagt" text-anchor="middle">H3</text>
+    <rect x="820" y="976" width="26" height="18" rx="4" class="tagr"/><text x="833" y="989" class="tagt" text-anchor="middle">H3</text>
+    <text x="92" y="991" class="h3">① 选一个公式，或写一句描述</text>
+    <text x="474" y="991" class="h3">② 拖动参数，公式跟着变</text>
+    <text x="856" y="991" class="h3">③ 导出 9:16 竖屏视频</text>
+    <text x="56" y="1022" class="body">43 个模板，按题材筛选或直接搜索</text>
+    <text x="438" y="1022" class="body">变化的数字在画面和公式卡里亮起</text>
+    <text x="820" y="1022" class="body">MP4，8 或 12 秒，首尾无缝循环</text>
+  </g>
+  <rect x="40" y="1062" width="74" height="24" rx="6" class="kwr"/><text x="77" y="1078.5" class="kwt" text-anchor="middle">公式动画</text>
+  <rect x="122" y="1062" width="150" height="24" rx="6" class="kwr"/><text x="197" y="1078.5" class="kwt" text-anchor="middle">math animation maker</text>
+
+  <!-- ── S3 directory ───────────────────────────────────────── -->
+  <rect x="40" y="1118" width="40" height="20" rx="4" class="tagr"/><text x="60" y="1132" class="tagt" text-anchor="middle">S3 H2</text>
+  <text x="92" y="1136" class="h2">43 个公式图案：洛伦兹蝴蝶、傅里叶画圆、黄金角种子盘……</text>
+  <g font-size="12" font-weight="700">
+    <rect x="40" y="1156" width="96" height="26" rx="13" fill="#f6f1e3"/><text x="88" y="1173.5" fill="#17181f" text-anchor="middle">混沌与物理</text>
+    <rect x="144" y="1156" width="96" height="26" rx="13" class="pill"/><text x="192" y="1173.5" class="t2" text-anchor="middle">植物与生长</text>
+    <rect x="248" y="1156" width="96" height="26" rx="13" class="pill"/><text x="296" y="1173.5" class="t2" text-anchor="middle">曲线与几何</text>
+    <rect x="352" y="1156" width="84" height="26" rx="13" class="pill"/><text x="394" y="1173.5" class="t2" text-anchor="middle">公式生物</text>
+    <rect x="446" y="1158" width="26" height="20" rx="4" class="tagr"/><text x="459" y="1172" class="tagt" text-anchor="middle">H3</text>
+  </g>
+  <g>
+    <g transform="translate(40 1196)"><rect width="176" height="122" rx="8" class="card"/><text x="10" y="94" class="t" font-size="12" font-weight="700">洛伦兹蝴蝶</text><text x="10" y="112" class="small" font-style="italic">dx/dt = σ(y − x)</text></g>
+    <g transform="translate(228 1196)"><rect width="176" height="122" rx="8" class="card"/><text x="10" y="94" class="t" font-size="12" font-weight="700">无限趋近</text><text x="10" y="112" class="small" font-style="italic">dz/dt = b + z(x − c)</text></g>
+    <g transform="translate(416 1196)"><rect width="176" height="122" rx="8" class="card"/><text x="10" y="94" class="t" font-size="12" font-weight="700">黑洞透镜</text><text x="10" y="112" class="small" font-style="italic">b² − sb − 4Md = 0</text></g>
+    <g transform="translate(604 1196)"><rect width="176" height="122" rx="8" class="card"/><text x="10" y="94" class="t" font-size="12" font-weight="700">本轮星轨</text><text x="10" y="112" class="small" font-style="italic">z(θ) = Σ cₖ e<tspan dy="-5" font-size="8">ikθ</tspan></text></g>
+    <g transform="translate(792 1196)"><rect width="176" height="122" rx="8" class="card"/><text x="10" y="94" class="t" font-size="12" font-weight="700">种子盘</text><text x="10" y="112" class="small" font-style="italic">θₙ = n × 137.5°</text></g>
+    <g transform="translate(980 1196)"><rect width="176" height="122" rx="8" class="card"/><text x="10" y="94" class="t" font-size="12" font-weight="700">分形蕨</text><text x="10" y="112" class="small">4 个仿射变换随机迭代</text></g>
+    <g fill="none" stroke-width="2" stroke-opacity=".8">
+      <ellipse cx="110" cy="1236" rx="16" ry="24" stroke="#36d6ff" transform="rotate(-25 110 1236)"/><ellipse cx="146" cy="1236" rx="16" ry="24" stroke="#b980ff" transform="rotate(25 146 1236)"/>
+      <path d="M280 1260 q30 -60 60 -10 q-20 30 -50 0" stroke="#ffb703"/>
+      <ellipse cx="504" cy="1238" rx="56" ry="14" stroke="#ff7a3d"/><circle cx="504" cy="1238" r="12" stroke="#ff4d6d"/>
+      <path d="M660 1262 c10 -40 50 -40 40 -10 c-10 20 -40 10 -30 -20 c10 -20 40 -10 50 10" stroke="#3ef0a0"/>
+      <circle cx="880" cy="1238" r="26" stroke="#ffb703" stroke-dasharray="2 4"/>
+      <path d="M1068 1270 q-6 -40 10 -64 m-10 40 q-20 -10 -26 -24 m26 10 q18 -12 24 -22" stroke="#3ef0a0"/>
+    </g>
+  </g>
+  <rect x="40" y="1334" width="98" height="24" rx="6" class="kwr"/><text x="89" y="1350.5" class="kwt" text-anchor="middle">洛伦兹吸引子</text>
+  <rect x="146" y="1334" width="84" height="24" rx="6" class="kwr"/><text x="188" y="1350.5" class="kwt" text-anchor="middle">傅里叶画圆</text>
+  <rect x="238" y="1334" width="70" height="24" rx="6" class="kwr"/><text x="273" y="1350.5" class="kwt" text-anchor="middle">黄金螺旋</text>
+  <rect x="316" y="1334" width="48" height="24" rx="6" class="kwr"/><text x="340" y="1350.5" class="kwt" text-anchor="middle">分形</text>
+  <rect x="372" y="1334" width="96" height="24" rx="6" class="kwr"/><text x="420" y="1350.5" class="kwt" text-anchor="middle">利萨如曲线</text>
+  <rect x="476" y="1334" width="114" height="24" rx="6" class="kwr"/><text x="533" y="1350.5" class="kwt" text-anchor="middle">lorenz attractor</text>
+  <rect x="598" y="1334" width="128" height="24" rx="6" class="kwr"/><text x="662" y="1350.5" class="kwt" text-anchor="middle">fourier epicycles</text>
+  <rect x="734" y="1334" width="150" height="24" rx="6" class="kwr"/><text x="809" y="1350.5" class="kwt" text-anchor="middle">spirograph generator</text>
+  <text x="40" y="1384" class="note">卡片写「名字 + 一行公式文字」，能匹配「lorenz attractor equations」这类搜索；先链到 /?t=lorenz，第二阶段换成模板页</text>
+
+  <!-- ── S4 linked sliders ──────────────────────────────────── -->
+  <rect x="40" y="1418" width="520" height="150" rx="10" fill="#000" stroke="#2a2c38"/>
+  <text x="70" y="1470" fill="#36d6ff" font-size="17" font-style="italic">dx/dt = 10·(y − x)</text>
+  <text x="70" y="1502" fill="#6fa8ff" font-size="17" font-style="italic">dy/dt = x·(</text>
+  <rect x="166" y="1484" width="30" height="24" rx="4" fill="#ffffff" fill-opacity=".12"/>
+  <text x="168" y="1502" fill="#ffffff" font-size="17" font-weight="700" text-decoration="underline">30</text>
+  <text x="200" y="1502" fill="#6fa8ff" font-size="17" font-style="italic">− z) − y</text>
+  <line x1="70" y1="1538" x2="300" y2="1538" stroke="#2f3140" stroke-width="4" stroke-linecap="round"/>
+  <line x1="70" y1="1538" x2="150" y2="1538" stroke="#ff4dd8" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="1538" r="8" fill="#e9eaf2"/>
+  <text x="314" y="1543" class="t2" font-size="12">温差 ρ = 30</text>
+  <rect x="600" y="1420" width="40" height="20" rx="4" class="tagr"/><text x="620" y="1434" class="tagt" text-anchor="middle">S4 H2</text>
+  <text x="652" y="1438" class="h2">拖动滑杆，公式里的数字一起变</text>
+  <text x="600" y="1474" class="body">每个滑杆都对应公式里的一个数。拖动时，这个数在画面和公式卡</text>
+  <text x="600" y="1496" class="body">里亮起，看得出参数改的是哪一项。</text>
+  <rect x="600" y="1520" width="84" height="24" rx="6" class="kwr"/><text x="642" y="1536.5" class="kwt" text-anchor="middle">数学可视化</text>
+  <rect x="692" y="1520" width="84" height="24" rx="6" class="kwr"/><text x="734" y="1536.5" class="kwt" text-anchor="middle">参数方程</text>
+  <rect x="784" y="1520" width="130" height="24" rx="6" class="kwr"/><text x="849" y="1536.5" class="kwt" text-anchor="middle">math visualization</text>
+
+  <!-- ── S5 export ──────────────────────────────────────────── -->
+  <rect x="40" y="1608" width="40" height="20" rx="4" class="tagr"/><text x="60" y="1622" class="tagt" text-anchor="middle">S5 H2</text>
+  <text x="92" y="1626" class="h2">导出抖音、小红书、TikTok、Reels 竖屏视频</text>
+  <text x="40" y="1664" class="body">720 × 1280 · 8 或 12 秒 · 首尾无缝循环 · 标题和公式在平台按钮挡不到的区域 · 原创配乐 · 也能存 PNG</text>
+  <rect x="40" y="1684" width="98" height="24" rx="6" class="kwr"/><text x="89" y="1700.5" class="kwt" text-anchor="middle">粒子动画视频</text>
+  <rect x="146" y="1684" width="124" height="24" rx="6" class="kwr"/><text x="208" y="1700.5" class="kwt" text-anchor="middle">TikTok math video</text>
+  <rect x="278" y="1684" width="104" height="24" rx="6" class="kwr"/><text x="330" y="1700.5" class="kwt" text-anchor="middle">loop animation</text>
+  <rect x="1040" y="1596" width="96" height="170" rx="14" fill="#000" stroke="#3a3d4c" stroke-width="2"/>
+  <circle cx="1088" cy="1670" r="24" fill="none" stroke="url(#sp)" stroke-width="2"/>
+  <rect x="1050" y="1700" width="76" height="40" rx="3" fill="none" stroke="#ff9db0" stroke-dasharray="3 3"/>
+  <text x="1088" y="1758" class="small" text-anchor="middle" font-size="9">安全区</text>
+
+  <!-- ── S6–S11 compact ─────────────────────────────────────── -->
+  <g>
+    <g transform="translate(40 1800)"><rect width="176" height="92" rx="10" class="panel"/><rect x="12" y="12" width="40" height="18" rx="4" class="tagr"/><text x="32" y="25" class="tagt" text-anchor="middle">S6 H2</text><text x="12" y="54" class="h3">讲解模式</text><text x="12" y="76" class="small">12 秒讲清一个公式的来历</text></g>
+    <g transform="translate(228 1800)"><rect width="176" height="92" rx="10" class="panel"/><rect x="12" y="12" width="40" height="18" rx="4" class="tagr"/><text x="32" y="25" class="tagt" text-anchor="middle">S7 H2</text><text x="12" y="54" class="h3">同一个公式，换到 3D 看</text><text x="12" y="76" class="small">拖动旋转，滚轮缩放</text></g>
+    <g transform="translate(416 1800)"><rect width="176" height="92" rx="10" fill="none" stroke="#5a5d6e" stroke-dasharray="5 4"/><rect x="12" y="12" width="40" height="18" rx="4" class="tagr"/><text x="32" y="25" class="tagt" text-anchor="middle">S8 H2</text><text x="12" y="54" class="h3">说出画面，AI 挑公式</text><text x="12" y="76" class="note" font-size="11">功能上线后再加</text></g>
+    <g transform="translate(604 1800)"><rect width="176" height="92" rx="10" class="panel"/><rect x="12" y="12" width="40" height="18" rx="4" class="tagr"/><text x="32" y="25" class="tagt" text-anchor="middle">S9 H2</text><text x="12" y="54" class="h3">打开别人的公式接着改</text><text x="12" y="76" class="small">社区 · Remix 保留来源</text></g>
+    <g transform="translate(792 1800)"><rect width="176" height="92" rx="10" class="panel"/><rect x="12" y="12" width="46" height="18" rx="4" class="tagr"/><text x="35" y="25" class="tagt" text-anchor="middle">S10 H2</text><text x="12" y="54" class="h3">免费，在浏览器里完成</text><text x="12" y="76" class="small">不注册 · 草稿和渲染都在本机</text></g>
+    <g transform="translate(980 1800)"><rect width="176" height="92" rx="10" class="panel"/><rect x="12" y="12" width="46" height="18" rx="4" class="tagr"/><text x="35" y="25" class="tagt" text-anchor="middle">S11 H2</text><text x="12" y="54" class="h3">快捷键</text><text x="12" y="76" class="small">空格 · R · F · ← → · ⌘Z</text></g>
+  </g>
+
+  <!-- ── S12 FAQ ────────────────────────────────────────────── -->
+  <rect x="40" y="1930" width="46" height="20" rx="4" class="tagr"/><text x="63" y="1944" class="tagt" text-anchor="middle">S12 H2</text>
+  <text x="98" y="1948" class="h2">常见问题</text>
+  <g>
+    <line x1="40" y1="1968" x2="1160" y2="1968" stroke="#23252f"/>
+    <text x="40" y="1994" class="t" font-size="14">＋　公式生命免费吗？需要注册吗？</text><line x1="40" y1="2008" x2="1160" y2="2008" stroke="#23252f"/>
+    <text x="40" y="2034" class="t" font-size="14">＋　画面里的公式是真的吗？</text><line x1="40" y1="2048" x2="1160" y2="2048" stroke="#23252f"/>
+    <text x="40" y="2074" class="t" font-size="14">＋　和 Desmos、GeoGebra 有什么不同？</text><line x1="40" y1="2088" x2="1160" y2="2088" stroke="#23252f"/>
+    <text x="40" y="2114" class="t" font-size="14">＋　洛伦兹吸引子是什么？为什么叫蝴蝶效应？</text><line x1="40" y1="2128" x2="1160" y2="2128" stroke="#23252f"/>
+  </g>
+  <text x="640" y="1948" class="note">问题写成搜索句；不加 FAQPage 结构化数据（Google 已停止展示 FAQ 富结果）</text>
+
+  <!-- CTA and legend -->
+  <rect x="490" y="2156" width="220" height="40" rx="20" fill="#f6f1e3"/><text x="600" y="2181" fill="#17181f" font-size="14" font-weight="700" text-anchor="middle">开始用公式画图 ↑</text>
+  <rect x="40" y="2218" width="40" height="18" rx="4" class="tagr"/><text x="60" y="2231" class="tagt" text-anchor="middle">H2</text>
+  <text x="88" y="2231" class="small">标题层级</text>
+  <rect x="160" y="2218" width="60" height="18" rx="4" class="kwr"/><text x="190" y="2231" class="kwt" text-anchor="middle" font-size="11">关键词</text>
+  <text x="228" y="2231" class="small">这个区块要覆盖的词</text>
+  <text x="380" y="2231" class="note" font-size="11">红字：实现说明</text>
+</svg>

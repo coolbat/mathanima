@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0e0f15">
+  <meta name="color-scheme" content="dark">
+  <title>隐私说明 | 公式生命</title>
+  <meta name="description" content="公式生命存哪些数据、为什么存、存多久，以及怎么删除。">
+  <link rel="canonical" href="https://mathanima.com/zh/privacy/">
+  <link rel="alternate" hreflang="en" href="https://mathanima.com/privacy/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://mathanima.com/zh/privacy/">
+  <link rel="alternate" hreflang="x-default" href="https://mathanima.com/privacy/">
+  <script src="/lang.js"></script>
+  <link rel="icon" href="/orbit.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/studio.css">
+</head>
+<body class="legal-page">
+  <main class="home legal">
+    <p><a class="legal-back" href="/zh/">← 回到创作台</a></p>
+    <h1>隐私说明</h1>
+    <p class="meta">更新于 2026 年 12 月 1 日。</p>
+    <section class="home-section">
+      <h2>不登录时</h2>
+      <p>工作台不用登录就能用。草稿、语言选择和撤下作品用的密钥都存在你的浏览器里（localStorage），我们看不到。</p>
+      <p>没有广告，也没有统计或追踪类 Cookie。</p>
+    </section>
+    <section class="home-section">
+      <h2>发布作品</h2>
+      <p>发布的作品是公开的：作品名、你填的昵称（或“匿名”）和参数。作品不和任何账号关联。撤下作品的密钥只在你的浏览器里，服务器只存它的哈希。</p>
+    </section>
+    <section class="home-section">
+      <h2>登录（只用于 AI 生成）</h2>
+      <p>我们保存你的邮箱，以及注册和最近登录的时间。</p>
+      <p>验证码只存带密钥的哈希，10 分钟或输错 5 次后失效。为了防止有人用登录框轰炸别人的邮箱，我们按天记录每个邮箱收到验证码的次数，只存邮箱的哈希，第二天删除。</p>
+      <p>登录状态是一个名为 fv_session 的 HttpOnly Cookie，有效 30 天。服务器只存它的哈希。</p>
+      <p>为了执行每天的次数上限，我们按天记录你的 AI 生成次数，30 天后删除。</p>
+    </section>
+    <section class="home-section">
+      <h2>AI 生成</h2>
+      <p>点「生成」或发送修改时，你写的描述和当前画面的参数（不含标题）会发给 Cloudflare Workers AI 上的模型。我们不保存你写的原文。24 小时内同样的请求会复用之前的结果；这份缓存按哈希存放，只含生成的方案。</p>
+    </section>
+    <section class="home-section">
+      <h2>谁在处理这些数据</h2>
+      <p>网站托管、数据库（D1）、AI 模型（Workers AI）和登录邮件（Email Service）都由 Cloudflare 提供。</p>
+    </section>
+    <section class="home-section">
+      <h2>删除你的数据</h2>
+      <p>在工作台打开「账号」，选「删除账号」，邮箱、登录记录和用量记录会立即删除。要撤下作品，在发布它的浏览器里打开作品，点「撤下作品」。</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>© 2026 MathAnima · <span lang="zh-CN">公式生命</span></p>
+    <nav aria-label="页脚链接"><a href="/zh/privacy/">隐私说明</a><a href="/privacy/" hreflang="en" lang="en" data-lang-link="en">English</a></nav>
+  </footer>
+</body>
+</html>

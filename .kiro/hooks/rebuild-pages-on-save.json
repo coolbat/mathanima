@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Rebuild pages on save",
+      "trigger": "PostFileSave",
+      "description": "Regenerates both homepages, the privacy pages, sitemap and robots.txt whenever the page template, the homepage copy or the UI strings are saved.",
+      "matcher": "(site/(index\\.html|home\\.js)|public/lib/i18n(-templates)?\\.js)$",
+      "action": {
+        "type": "command",
+        "command": "npm run --silent build:pages",
+        "timeout": 60
+      }
+    }
+  ]
+}

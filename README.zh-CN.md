@@ -1,0 +1,75 @@
+# 公式生命 · MathAnima
+
+用真实的数学公式生成 9:16 粒子动画：选模板、融合两个公式、或者用一句话让 AI 挑公式和写公式，再导出竖屏视频。工作室在 `public/`，后端是 Cloudflare Worker（`src/`）加 D1；最初的单文件原型保存在根目录。English: [README.md](README.md)
+
+网站：https://mathanima.com （英文）和 https://mathanima.com/zh/ （中文），两页由同一个模板生成（见「页面与 SEO」）。
+
+## 本地运行
+
+需要 Node.js 22 或更高版本：
+
+```sh
+npm ci
+npm run dev        # http://127.0.0.1:8788/
+npm run dev:mock   # 同上，AI 生成换成内置的替身模型，不需要 Cloudflare 登录
+```
+
+首次启动会生成页面、初始化本地 D1 并放入三件官方作品。8788 端口被占用时，直接运行 `npx wrangler dev --local --ip 127.0.0.1 --port 8789`（加 `--var AI_MOCK:1` 就是替身模型）。
+
+- 本地登录：在 127.0.0.1 或 localhost 上，验证码不发邮件，直接填进登录框，也打印在终端里。
+- 真实的 Workers AI 在本地也走 Cloudflare 的服务器，需要先 `npx wrangler login`，会产生费用；不想登录就用 `dev:mock`。
+- 草稿和撤下作品的密钥存在当前浏览器；作品、账号和用量存在本地 D1（`.wrangler/`，不要提交）。
+
+## 创作
+
+1. **左栏「创作」**：在创作框写一句想要的画面（下面有示例），点「生成」得到 4 个方案，第 1 个直接放到画面上，点别的方案可以替换，都能撤销。方案有三种：公式库里的模板、两个公式的融合、AI 新写的公式（或 AI 选的混沌吸引子），卡片上标出来源、用了哪些公式和一句理由。「再来一组」换一批，会告诉 AI 避开已经给过的公式。
+   - 开启 AI 且已登录：由 AI 生成，每天有次数上限。
+   - 未登录：会先请你登录；也可以选「先用本地匹配」，按关键词从公式库挑选和融合，界面一样。
+   - 没开启 AI：直接用本地匹配。
+2. **继续说**：画面下方的输入框（手机上在「创作」页顶部），比如「更慢一点」「换成蓝紫色」「加 6 份对称」，AI 在当前画面上改，可以撤销。画面上方一行显示 AI 的理由。
+3. **从模板开始**：创作框下面是 45 个模板，最强的排在最前（`public/lib/catalog.js`），可以按名字搜索、按生灵 / 植物 / 宇宙 / 几何筛选，或只看「有讲解」的。原理见 `docs/patterns.md`。
+4. **右栏「设置」**：配色、融合与对称、参数、播放速度，以及公式卡片（拖动滑杆时公式里变化的数字会亮起，「复制完整公式」复制当前公式）。
+   - 融合：「＋ 融合第二个公式」后在模板库里点公式 B；方式有形变（A 走到 B 再回来，视频首尾都是 A）和叠加；可以交换 A、B 或移除 B。参数按 A、B 分组。
+   - 对称：3–12 份旋转复制，可加镜像，任何公式都能用。
+   - 「画面」页：标题、叠加公式、拖尾、开场动画、运镜、画面文字语言、画风。「经典」画风与原型逐像素一致，只画单个模板；融合、对称和新公式只在霓虹画风下。
+5. **中间画面**：自由 / 讲解、2D / 3D、影院（F 键）。讲解只在有脚本的模板上可用（`docs/stories.md`）。3D 下拖动旋转、滚轮或双指缩放。
+6. **导出和发布**：导出 720 × 1280、8 或 12 秒的 MP4（不支持时 WebM），首尾无缝循环；「发布」到作品社区，可以 Remix，来源会保留。作品是匿名的，不和账号关联。
+
+快捷键：空格或 K 播放 / 暂停，R 从头播放，←/→ 换模板，⌘Z / Ctrl+Z 撤销，⇧⌘Z / Ctrl+Y 重做，? 显示全部。
+
+## AI 生成和账号
+
+- **谁提供 AI**：Workers AI，Cloudflare 的 GPU 推理服务。每天免费 10,000 Neurons，超出后每 1,000 Neurons $0.011。
+- **模型**：默认 `@cf/meta/llama-3.3-70b-instruct-fp8-fast`（支持 JSON Schema 模式），用变量 `AI_MODEL` 换。用 `npm run eval:ai` 比较模型。
+- **AI 只输出数据**：模板 id、滑杆位置、融合方式，或用公式语言写的新公式（`docs/formula-language.md`）。每个方案都经过和发布作品相同的校验，新公式还要试算。
+- **登录**：邮箱验证码，不用密码。验证码 6 位、10 分钟有效、最多试 5 次、60 秒后才能重发、每个邮箱每天最多 8 封，只存带密钥的哈希；登录状态是 30 天的 HttpOnly Cookie。
+- **评委账号**：设置 `REVIEW_EMAIL` 和 6 位数字的 `REVIEW_CODE` 两个 secret 后，这个邮箱不发邮件，用共享验证码登录，每天 `REVIEW_DAILY` 次（默认 100）。
+- **额度和缓存**：每人每天 `AI_USER_DAILY` 次（默认 20），全站每天 `AI_DAILY_BUDGET` 次（默认 300），按 UTC 日计；失败不扣次数；24 小时内同样的请求复用结果。
+- **隐私**：说明页在 `/privacy/` 和 `/zh/privacy/`。
+
+## 部署（Cloudflare 自动部署）
+
+推送到 GitHub 的 `main` 分支后，Cloudflare Workers Builds 自动运行 `npx wrangler deploy`。
+
+1. 建 D1 并建表（只需一次）：`npx wrangler d1 create mathanima`，把 id 写进 `wrangler.jsonc`，再 `npx wrangler d1 migrations apply DB --remote`。以后有新的迁移文件时也要运行这一条。
+2. Secret：`npx wrangler secret put AUTH_SECRET`（32 位以上随机字符串）；可选 `REVIEW_EMAIL`、`REVIEW_CODE`。
+3. Cloudflare 后台：Workers & Pages → mathanima → Settings → Build → 连接 GitHub 仓库，分支 `main`，部署命令 `npx wrangler deploy`。
+4. 域名：在 Cloudflare 添加 mathanima.com，把注册商（Spaceship）的 nameserver 改成 Cloudflare 给的两个；生效后，`wrangler.jsonc` 里的自定义域名会在下一次部署时绑定。
+5. 登录邮件：在 Cloudflare Email Service 接入 mathanima.com。Workers Free 只能发给验证过的地址，正式使用要 Workers Paid。
+
+## 页面与 SEO
+
+- `site/index.html` 是两种语言共用的页面模板，`site/home.js` 是首页文案、模板目录和隐私说明。`npm run build:pages` 生成两个首页、两个隐私页、`sitemap.xml` 和 `robots.txt`。**不要直接改生成的文件**；`test/pages.test.js` 会在页面过期时失败，`.kiro/hooks` 里的钩子会在保存源文件时自动重新生成。
+- 分享图：`node scripts/render-og.mjs`；模板缩略图：`node scripts/render-thumbs.mjs`。两个脚本都需要本机的 Chrome。
+
+## 检查
+
+```sh
+npm run check
+```
+
+运行全部测试，再做 Worker 构建预检，不会发布。
+
+## 许可
+
+[MIT](LICENSE)。字体：KaTeX（MIT）、霞鹜文楷（SIL OFL 1.1）。
