@@ -190,7 +190,7 @@ test('AI generation needs AI and a session, and every idea becomes a checked pro
   assert.deepEqual(await (await call('/api/capabilities', {}, stand)).json(), { ai: true });
   const anonymous = await call('/api/compose', { data: body }, stand);
   assert.equal(anonymous.status, 401);
-  assert.equal((await anonymous.json()).error, '请先登录，再用 AI 生成。');
+  assert.equal((await anonymous.json()).error, '请先登录，再用 AI 生成；也可以在「AI 设置」里填自己的 API key。');
 
   const cookie = await signIn('mei@example.com', stand);
   const response = await call('/api/compose', { data: body, cookie }, stand);

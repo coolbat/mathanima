@@ -92,3 +92,13 @@
 - Email Service：mathanima.com 已接入发信，Cloudflare 自动添加了 SPF、DKIM、DMARC 和退信 MX，通过 DNS-over-HTTPS 查到都已生效。账户是 Workers Paid，可以发给任意地址。冒烟测试误向 `someone@example.com` 发了一封验证码，Email Service 接受了，投递失败（example.com 没有收信服务器，null MX）；之后冒烟脚本去掉了这一步。
 - 线上界面（无头 Chrome，1440 × 900）：未登录时显示「Sign in for AI ideas」；用评委账号登录，生成「a golden butterfly flapping its wings in chaos」得到 3 个方案（模板、融合、AI 新公式），画面上方显示 AI 的理由，控制台没有错误。
 - 真实收信（12-08，`output/kiroween/login-check.mjs`，用 Guerrilla Mail 临时邮箱）：请求验证码后 22 秒收到，发件人 login@mathanima.com，中文标题和正文正确；用验证码登录成功，Cookie 带 HttpOnly、SameSite=Lax、Secure，有效 30 天；`/api/me` 显示每天 20 次 AI；删除账号后再查为未登录。没测过 Gmail、QQ 邮箱是否进垃圾箱。
+
+## 自己的 API key 本地验收（2026-12-09）
+
+范围：创作时可以用系统自带的 AI，也可以填自己的 Gemini、DeepSeek 或 Kie.ai API key；「AI 设置」对话框、登录框里的入口、按错误给出的修复入口；系统自带的 AI 也能切到这三家（`AI_PROVIDER`、`AI_PROVIDER_KEY`）。SeeAPI 只有图片、视频、音乐模型和判断类接口，没有对话模型（价格页把「Basic LLM access」标为 Soon），所以没有接入。检查脚本和截图在忽略目录 `output/p2/`。
+
+- `npm run check`：101 项测试通过，Worker 构建预检通过。新增 `test/providers.test.js` 8 项：输入校验（只认三家、模型名不能跨路径、密钥不能破坏请求头）；每家的地址、密钥头、JSON 模式和思考设置；错误按状态码或 Kie 包在 body 里的 code 分类，且不带服务商原文；服务商拒绝 schema 参数时去掉重试一次；自带密钥生成不用登录、不扣额度、密钥不进数据库和日志；错误提示两种语言，服务商的错误原文（DeepSeek 的会带上密钥）不进响应和日志，只记错误类型和状态码；密钥测试只发一个很小的请求；系统自带的 AI 走这三家。
+- 真实服务（本地 Worker，用假密钥）：`/api/ai/check` 对 Gemini（HTTP 400「Please pass a valid API key」）、DeepSeek（HTTP 401）、Kie.ai（HTTP 200，body 里 code 401）都返回 `ownKeyInvalid`。浏览器里用假的 DeepSeek 密钥保存后生成，真实请求到 DeepSeek，界面显示「服务商拒绝了这个 API key，请检查后重新填写。」和「AI 设置」按钮。
+- 界面（无头 Chrome）：创作框下方那一行显示当前由谁生成（例如「DeepSeek 密钥」「AI · 今天剩 20 次」），点它打开「AI 设置」；在 1440 × 900、1280 × 720、1024 × 768、390 × 844、360 × 740 两种语言下都放得下，1280 × 720 出错时没有横向溢出。手机 390 × 844 上对话框完整可见。`output/redesign/verify-ui.mjs`：1280 × 720 到 1920 × 1080 和影院模式下画面与播放栏完整可见；平板 3 种、手机 390 / 360 宽中英文四个标签页都没有横向溢出，触控控件都不小于 44px。
+- 原型回归（经典画风）20 / 20 逐像素一致，预览与导出一致。
+- 未做：用真实密钥成功生成（手上没有三家的密钥，只测了被拒的情况）；如果在 Kie.ai 给密钥设了 IP 白名单，Worker 的请求会被挡住（Worker 的出口 IP 不固定）；手机上点生成后，状态提示在折叠线下方，要往下滑才能看到（原有布局，这次没改）。

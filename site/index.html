@@ -94,7 +94,7 @@
               <label class="sr-only" for="composePrompt" data-i18n="composeLabel">描述想要的画面</label>
               <textarea id="composePrompt" rows="3" maxlength="200" enterkeyhint="send" data-i18n-attr="placeholder:composePlaceholder"></textarea>
               <div class="compose-foot">
-                <p class="compose-mode" id="composeMode"></p>
+                <button class="compose-mode" id="composeMode" type="button" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h8.5m4 0H17M3 14h2.5m4 0H17"/><circle cx="13.5" cy="6" r="2"/><circle cx="7.5" cy="14" r="2"/></svg><span class="compose-mode-text" id="composeModeText"></span></button>
                 <button class="btn primary small" id="composeGo" type="submit"><span aria-hidden="true">✦</span><span data-i18n="composeGo">生成</span></button>
               </div>
             </div>
@@ -355,6 +355,7 @@
         <button class="btn ghost" id="useLocal" type="button" data-i18n="useLocal">先用本地匹配</button>
         <button class="btn primary" id="sendCode" type="submit" data-i18n="sendCode">发送验证码</button>
       </div>
+      <p class="sign-own"><span data-i18n="signInOrOwn">不想登录？</span> <button class="link-btn" id="signInOwnKey" type="button" data-i18n="useOwnKeyLong">用自己的 API key</button></p>
       <p class="note sign-privacy">{{signInPrivacy}}</p>
     </form>
     <form id="codeForm" class="sign-form" novalidate hidden>
@@ -379,6 +380,37 @@
       <button class="link-btn" id="deleteAccount" type="button" data-i18n="deleteAccount">删除账号</button>
       <button class="btn ghost" id="signOut" type="button" data-i18n="signOut">退出登录</button>
     </div>
+  </dialog>
+
+  <dialog class="dialog" id="aiDialog" aria-labelledby="aiHeading">
+    <div class="dialog-head"><h2 id="aiHeading" data-i18n="aiHeading">AI 设置</h2><button class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <form id="aiForm" class="ai-form" novalidate>
+      <fieldset class="ai-modes">
+        <legend class="sr-only" data-i18n="aiChoose">AI 由谁提供</legend>
+        <label class="ai-mode"><input type="radio" name="aiMode" value="system"><span class="ai-mode-text"><span class="ai-mode-name" data-i18n="aiSystem">系统自带 AI</span><span class="note" id="aiSystemNote"></span></span></label>
+        <label class="ai-mode"><input type="radio" name="aiMode" value="own"><span class="ai-mode-text"><span class="ai-mode-name" data-i18n="aiOwn">用自己的 API key</span><span class="note" data-i18n="aiOwnNote"></span></span></label>
+      </fieldset>
+      <div class="ai-own" id="aiOwnFields" hidden>
+        <label class="field-label" for="aiProvider" data-i18n="aiProvider">服务商</label>
+        <select class="field" id="aiProvider"></select>
+        <label class="field-label" for="aiModel" data-i18n="aiModel">模型</label>
+        <input class="field" id="aiModel" list="aiModels" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80">
+        <datalist id="aiModels"></datalist>
+        <label class="field-label" for="aiKey" data-i18n="aiKey">API key</label>
+        <div class="key-row">
+          <input class="field" id="aiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="256">
+          <button class="btn ghost small" id="aiKeyShow" type="button" aria-pressed="false" data-i18n="aiKeyShow">显示</button>
+        </div>
+        <p class="ai-get-key"><a id="aiGetKey" target="_blank" rel="noopener noreferrer"></a></p>
+        <p class="note" data-i18n="aiKeyPrivacy"></p>
+      </div>
+      <p class="form-status" id="aiStatus" role="status"></p>
+      <div class="dialog-actions">
+        <button class="link-btn" id="aiForget" type="button" data-i18n="aiForget">删除密钥</button>
+        <button class="btn ghost" id="aiTest" type="button" data-i18n="aiTest">测试</button>
+        <button class="btn primary" id="aiSave" type="submit" data-i18n="aiSave">保存</button>
+      </div>
+    </form>
   </dialog>
 
   <noscript><p class="noscript">{{noscript}}</p></noscript>

@@ -119,7 +119,7 @@ const en = {
     },
     ai: {
       h2: 'Describe a picture and get the equations',
-      body: 'Write what you want to see, like “a golden butterfly flapping in chaos”, and get four ideas: a formula from the library, two formulas blended together, or a new formula written for you. Every idea is real math that you can open, edit and export, not a painted image. AI generation needs a free account.',
+      body: 'Write what you want to see, like “a golden butterfly flapping in chaos”, and get four ideas: a formula from the library, two formulas blended together, or a new formula written for you. Every idea is real math that you can open, edit and export, not a painted image. The built-in AI needs a free account; with your own Gemini, DeepSeek or Kie.ai API key you need none.',
       fusion: 'You can also blend two formulas yourself: one turns into the other and back, both play at once, or the pattern repeats around a circle like a kaleidoscope.',
     },
     remix: {
@@ -128,14 +128,14 @@ const en = {
     },
     free: {
       h2: 'Free, and it runs in your browser',
-      body: 'The studio is free. Drawing and video encoding happen on your device, and drafts stay in this browser. You only need an account for AI generation. The fonts are open source: KaTeX’s Computer Modern (MIT) and LXGW WenKai (OFL).',
+      body: 'The studio is free. Drawing and video encoding happen on your device, and drafts stay in this browser. You only need an account for the built-in AI generation. The fonts are open source: KaTeX’s Computer Modern (MIT) and LXGW WenKai (OFL).',
     },
     keys: { h2: 'Keyboard shortcuts' },
     faq: {
       h2: 'Questions',
       items: [
-        ['Is MathAnima free?', 'Yes. Templates, sliders, 3D, video export and publishing are free. AI generation needs a free account and has a daily limit.'],
-        ['Do I need an account?', 'Only for AI generation. Everything else works as soon as the page opens.'],
+        ['Is MathAnima free?', 'Yes. Templates, sliders, 3D, video export and publishing are free. The built-in AI generation needs a free account and has a daily limit. You can also use your own Gemini, DeepSeek or Kie.ai API key: no account and no limit, and the service bills you directly.'],
+        ['Do I need an account?', 'Only for the built-in AI generation, and not even for that if you use your own API key. Everything else works as soon as the page opens.'],
         ['Are the equations real?', 'Yes. Every point on screen is computed from the formula shown with it, at the values you set. To stay readable on a phone, some formulas leave out bookkeeping such as how the points are numbered; “Copy full formula” gives the complete version.'],
         ['How is this different from Desmos art?', 'Desmos is a graphing calculator: you type equations, it plots them, and sliders can animate them. MathAnima is a video tool: it starts from finished formulas made of thousands of moving particles, adds glow and camera moves, and exports a looping 9:16 video.'],
         ['What is the Lorenz attractor?', 'Three equations that Edward Lorenz wrote in 1963 as a simple model of convection in the air. Its path never repeats and never settles, and two starting points that differ by a hair soon go separate ways, which is where the idea of the “butterfly effect” comes from. Here, six streams of particles follow one path around its two wings.'],
@@ -153,7 +153,7 @@ const en = {
     title: 'Privacy notice | MathAnima',
     description: 'What MathAnima stores, why, for how long, and how to delete it.',
     h1: 'Privacy notice',
-    updated: 'Last updated 1 December 2026.',
+    updated: 'Last updated 9 December 2026.',
     sections: [
       ['Without an account', [
         'The studio works without signing in. Your draft, language choice and the keys for taking down your published works stay in this browser (local storage). We do not see them.',
@@ -162,7 +162,7 @@ const en = {
       ['Publishing a work', [
         'A published work is public: its title, the name you give (or “anonymous”) and its settings. It is not linked to any account. The key that lets you take it down stays in your browser; the server keeps only a hash of it.',
       ]],
-      ['Signing in (only for AI generation)', [
+      ['Signing in (only for the built-in AI)', [
         'We store your email address and when you signed up and last signed in.',
         'Sign-in codes are stored only as keyed hashes and stop working after 10 minutes or 5 wrong tries. To stop the form being used to flood an inbox, we count the codes sent to each address per day under a hash of the address, and delete the count the next day.',
         'Your session is one HttpOnly cookie named fv_session that lasts 30 days. The server keeps only a hash of it.',
@@ -170,6 +170,9 @@ const en = {
       ]],
       ['AI generation', [
         'When you press Generate or send a change, your description and the current picture’s settings (not its title) go to an AI model on Cloudflare Workers AI. We do not keep the text you write. The same request within 24 hours reuses the earlier ideas; that cache is keyed by a hash and holds only the generated ideas.',
+      ]],
+      ['Your own API key', [
+        'If you choose your own Gemini, DeepSeek or Kie.ai key in AI settings, the key is saved only in this browser (local storage). With each generation it travels to our server inside the request, and the server passes it straight to that service and forgets it: the key is never stored or logged. Your description and the picture’s settings then go to that service instead of Workers AI, under its own terms and privacy policy, and it bills your account. Remove the key at any time with Remove key.',
       ]],
       ['Who handles the data', [
         'Cloudflare hosts the site and provides the database (D1), the AI model (Workers AI) and the sign-in emails (Email Service).',
@@ -232,7 +235,7 @@ const zh = {
     },
     ai: {
       h2: '说出想要的画面，AI 帮你挑公式、写公式',
-      body: '写一句想看的画面，比如「金色的蝴蝶在混沌里扇翅膀」，会得到 4 个方案：公式库里的一个公式、两个公式的融合，或者专门写的新公式。每个方案都是真的数学，可以打开、修改、导出，不是画出来的图片。AI 生成需要登录。',
+      body: '写一句想看的画面，比如「金色的蝴蝶在混沌里扇翅膀」，会得到 4 个方案：公式库里的一个公式、两个公式的融合，或者专门写的新公式。每个方案都是真的数学，可以打开、修改、导出，不是画出来的图片。系统自带的 AI 需要登录；用自己的 Gemini、DeepSeek 或 Kie.ai API key 则不用登录。',
       fusion: '你也可以自己融合两个公式：一个变成另一个再变回来，两个同时播放，或者像万花筒一样绕一圈重复。',
     },
     remix: {
@@ -241,14 +244,14 @@ const zh = {
     },
     free: {
       h2: '免费，在浏览器里完成',
-      body: '工作台免费使用。绘制和视频编码都在你的设备上完成，草稿只存在这个浏览器里。只有 AI 生成需要账号。字体是开源字体：KaTeX 的 Computer Modern（MIT 许可）和霞鹜文楷（OFL 许可）。',
+      body: '工作台免费使用。绘制和视频编码都在你的设备上完成，草稿只存在这个浏览器里。只有系统自带的 AI 生成需要账号。字体是开源字体：KaTeX 的 Computer Modern（MIT 许可）和霞鹜文楷（OFL 许可）。',
     },
     keys: { h2: '快捷键' },
     faq: {
       h2: '常见问题',
       items: [
-        ['公式生命免费吗？', '免费。模板、滑杆、3D、导出视频和发布都不收费。AI 生成需要登录，每天有次数上限。'],
-        ['需要注册吗？', '只有 AI 生成需要登录，其他功能打开网页就能用。'],
+        ['公式生命免费吗？', '免费。模板、滑杆、3D、导出视频和发布都不收费。系统自带的 AI 生成需要登录，每天有次数上限。也可以填自己的 Gemini、DeepSeek 或 Kie.ai API key：不用登录、没有次数上限，费用由服务商直接向你收取。'],
+        ['需要注册吗？', '只有系统自带的 AI 生成需要登录；用自己的 API key 连这个也不用。其他功能打开网页就能用。'],
         ['画面里的公式是真的吗？', '是真的。屏幕上每个点都是按旁边的公式、用你设的数值算出来的。为了在手机上看得清，有些公式省略了粒子编号这类细节；「复制完整公式」可以拿到完整版本。'],
         ['和 Desmos、GeoGebra 有什么不同？', 'Desmos 和 GeoGebra 是作图计算器：你输入方程，它画出图像，也能让滑杆动起来。公式生命是做视频的工具：从现成的、由几千个粒子组成的公式出发，加上发光和运镜，导出首尾循环的竖屏视频。'],
         ['洛伦兹吸引子是什么？为什么叫蝴蝶效应？', '洛伦兹在 1963 年写下这三条方程，作为大气对流的简化模型。它的轨迹永不重复、也不停下；起点只差一点点，过一会儿就走上完全不同的路，这就是「蝴蝶效应」说法的来源。在这里，六股粒子流沿同一条轨迹绕着两只翅膀流动。'],
@@ -266,7 +269,7 @@ const zh = {
     title: '隐私说明 | 公式生命',
     description: '公式生命存哪些数据、为什么存、存多久，以及怎么删除。',
     h1: '隐私说明',
-    updated: '更新于 2026 年 12 月 1 日。',
+    updated: '更新于 2026 年 12 月 9 日。',
     sections: [
       ['不登录时', [
         '工作台不用登录就能用。草稿、语言选择和撤下作品用的密钥都存在你的浏览器里（localStorage），我们看不到。',
@@ -275,7 +278,7 @@ const zh = {
       ['发布作品', [
         '发布的作品是公开的：作品名、你填的昵称（或“匿名”）和参数。作品不和任何账号关联。撤下作品的密钥只在你的浏览器里，服务器只存它的哈希。',
       ]],
-      ['登录（只用于 AI 生成）', [
+      ['登录（只用于系统自带的 AI）', [
         '我们保存你的邮箱，以及注册和最近登录的时间。',
         '验证码只存带密钥的哈希，10 分钟或输错 5 次后失效。为了防止有人用登录框轰炸别人的邮箱，我们按天记录每个邮箱收到验证码的次数，只存邮箱的哈希，第二天删除。',
         '登录状态是一个名为 fv_session 的 HttpOnly Cookie，有效 30 天。服务器只存它的哈希。',
@@ -283,6 +286,9 @@ const zh = {
       ]],
       ['AI 生成', [
         '点「生成」或发送修改时，你写的描述和当前画面的参数（不含标题）会发给 Cloudflare Workers AI 上的模型。我们不保存你写的原文。24 小时内同样的请求会复用之前的结果；这份缓存按哈希存放，只含生成的方案。',
+      ]],
+      ['用自己的 API key', [
+        '如果你在「AI 设置」里填了自己的 Gemini、DeepSeek 或 Kie.ai 密钥，它只保存在这个浏览器里（localStorage）。每次生成时，密钥随请求发到我们的服务器，服务器直接转发给该服务商，用完即弃，不保存、不记录。这时你写的描述和画面参数发给该服务商而不是 Workers AI，适用它自己的条款和隐私政策，费用记在你的账户上。随时可以点「删除密钥」删掉。',
       ]],
       ['谁在处理这些数据', [
         '网站托管、数据库（D1）、AI 模型（Workers AI）和登录邮件（Email Service）都由 Cloudflare 提供。',

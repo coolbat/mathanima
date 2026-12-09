@@ -5,6 +5,8 @@ import { compose, rebuild, DEFAULT_MODEL } from './compose.js';
 import { describeProject } from '../public/lib/ideas.js';
 import { langOf, message } from './messages.js';
 import { mockAI } from './mock-ai.js';
+import { providerClient, ProviderError } from './providers.js';
+import { PROVIDER_BY_ID, cleanOwnKey, validKey } from '../public/lib/providers.js';
 import {
   AuthError, requestCode, verifyCode, currentUser, signOut, deleteAccount, usage, spend, refund, sha256, cleanup, isLocal,
 } from './auth.js';
@@ -157,8 +159,24 @@ async function deleteWork(request, db, id) {
   return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
 }
 
-/** Workers AI, or in local development with AI_MOCK=1 the built-in stand-in. */
-const aiFor = (env, url) => (env.AI_MOCK === '1' && isLocal(url) ? mockAI : typeof env.AI?.run === 'function' ? env.AI : null);
+/**
+ * The built-in AI: Workers AI, or another service when AI_PROVIDER (gemini, deepseek
+ * or kie) and the secret AI_PROVIDER_KEY are set; locally with AI_MOCK=1, the stand-in.
+ */
+function aiFor(env, url) {
+  if (env.AI_MOCK === '1' && isLocal(url)) return mockAI;
+  const provider = env.AI_PROVIDER;
+  if (provider && provider !== 'workers-ai') {
+    return PROVIDER_BY_ID.has(provider) && validKey(env.AI_PROVIDER_KEY) ? providerClient(provider, env.AI_PROVIDER_KEY) : null;
+  }
+  return typeof env.AI?.run === 'function' ? env.AI : null;
+}
+/** The built-in AI's model: AI_MODEL, unless it names a Workers AI model while another service is in use. */
+function systemModel(env, ai) {
+  const model = typeof env.AI_MODEL === 'string' ? env.AI_MODEL : '';
+  if (ai.provider) return model && !model.startsWith('@cf/') ? model : PROVIDER_BY_ID.get(ai.provider).defaultModel;
+  return model || DEFAULT_MODEL;
+}
 
 async function account(env, url, user) {
   return {
@@ -169,47 +187,99 @@ async function account(env, url, user) {
 
 const publicCandidate = ({ kind, title, why, project }) => ({ kind, title, why, project });
 
+// A person's own key went wrong at the service: say which way, in their language.
+const OWN_KEY_ERRORS = {
+  key: [400, 'ownKeyInvalid'], credit: [402, 'ownKeyCredit'], limit: [429, 'ownKeyLimit'],
+  model: [400, 'ownKeyModel'], timeout: [504, 'ownKeyTimeout'], down: [502, 'ownKeyDown'],
+};
+const ownKeyError = error => new HttpError(...(OWN_KEY_ERRORS[error.kind] ?? OWN_KEY_ERRORS.down));
+/** The request's own-key settings: null for the built-in AI; a 400 when they are present but unusable. */
+function ownKeyOf(body) {
+  if (body.ownKey === undefined || body.ownKey === null) return null;
+  const own = cleanOwnKey(body.ownKey);
+  if (!own) throw new HttpError(400, 'badOwnKey');
+  return own;
+}
+
 async function composeRoute(request, env, url, clientKey, lang) {
   requireSameOrigin(request, url);
-  const ai = aiFor(env, url);
-  if (!ai) throw new HttpError(503, 'aiOff');
-  const user = await currentUser(env, request);
-  if (!user) throw new HttpError(401, 'signInFirst');
-  await enforceLimit(env.AI_LIMITER, clientKey);
   const body = await readJson(request, MAX_COMPOSE_BYTES);
+  // With their own key a person needs no account and has no daily allowance: their service bills them.
+  const own = ownKeyOf(body);
+  let ai, model, user = null;
+  if (own) {
+    ai = providerClient(own.provider, own.key);
+    model = own.model;
+  } else {
+    ai = aiFor(env, url);
+    if (!ai) throw new HttpError(503, 'aiOff');
+    user = await currentUser(env, request);
+    if (!user) throw new HttpError(401, 'signInFirst');
+    model = systemModel(env, ai);
+  }
+  await enforceLimit(env.AI_LIMITER, clientKey);
   if (!validText(body.prompt, MAX_PROMPT)) throw new HttpError(400, 'badPrompt');
   const base = validateProject(body.project);
   if (!base) throw new HttpError(400, 'badProject');
   const revise = body.revise === true, prompt = body.prompt.trim();
   const batch = Number.isInteger(body.batch) && body.batch >= 0 && body.batch < 100 ? body.batch : 0;
   const avoid = Array.isArray(body.avoid) ? body.avoid.filter(item => validText(item, 40)).slice(0, MAX_AVOID) : [];
-  const model = typeof env.AI_MODEL === 'string' && env.AI_MODEL ? env.AI_MODEL : DEFAULT_MODEL;
+  const source = own ? own.provider : 'system';
   // The same request gives the same ideas for a day. The cache holds the model's
   // ideas, not projects, so each person's own title, music and view carry over.
-  const key = await sha256(JSON.stringify({ v: 2, prompt, lang, batch, avoid, model, current: revise ? describeProject(base) : null }));
+  // It is keyed by the service and model, never by anyone's API key.
+  const key = await sha256(JSON.stringify({ v: 2, ...(own ? { source } : {}), prompt, lang, batch, avoid, model,
+    current: revise ? describeProject(base) : null }));
   const cached = await env.DB.prepare('SELECT body FROM compose_cache WHERE key = ? AND expires_at > ?').bind(key, Date.now()).first('body');
   if (cached) {
     const candidates = rebuild(JSON.parse(cached), base);
-    if (candidates.length) return json({ candidates: candidates.map(publicCandidate), model, ...(await usage(env, user)), cached: true });
+    if (candidates.length) {
+      return json({ candidates: candidates.map(publicCandidate), model, source, ...(user ? await usage(env, user) : {}), cached: true });
+    }
   }
-  const quota = await spend(env, user);
+  const quota = user ? await spend(env, user) : {};
   let result;
   try {
     result = await compose(ai, { prompt, lang, base, current: revise ? base : null, batch, avoid, model });
   } catch (error) {
-    await refund(env, user);
-    console.error('Compose failed:', error instanceof Error ? error.message.slice(0, 120) : 'unknown');
+    if (user) await refund(env, user);
+    if (error instanceof ProviderError) {
+      // Only the kind and status: a service's own error text can quote the key.
+      console.error('Compose provider error:', ai.provider, error.kind, error.status);
+      if (own) throw ownKeyError(error);
+    } else console.error('Compose failed:', error instanceof Error ? error.message.slice(0, 120) : 'unknown');
     throw new HttpError(502, 'aiFailed');
   }
   if (!result.candidates.length) {
-    await refund(env, user);
+    if (user) await refund(env, user);
     if (result.rejected.length) console.error('Compose rejected all:', result.rejected.slice(0, 3).join(' | ').slice(0, 240));
     throw new HttpError(502, 'aiFailed');
   }
   await env.DB.prepare('INSERT INTO compose_cache (key, body, expires_at) VALUES (?, ?, ?) '
     + 'ON CONFLICT(key) DO UPDATE SET body = excluded.body, expires_at = excluded.expires_at')
     .bind(key, JSON.stringify(result.candidates.map(candidate => candidate.idea)), Date.now() + CACHE_TTL).run();
-  return json({ candidates: result.candidates.map(publicCandidate), model, ...quota, cached: false });
+  return json({ candidates: result.candidates.map(publicCandidate), model, source, ...quota, cached: false });
+}
+
+/** Try a person's own key with a tiny request, so the settings dialog can say whether it works. */
+async function checkOwnKey(request, url, env, clientKey) {
+  requireSameOrigin(request, url);
+  const own = ownKeyOf(await readJson(request));
+  if (!own) throw new HttpError(400, 'badOwnKey');
+  await enforceLimit(env.AI_LIMITER, clientKey);
+  try {
+    await providerClient(own.provider, own.key, { timeout: 25_000 }).run(own.model, {
+      messages: [{ role: 'system', content: 'Answer with JSON only.' }, { role: 'user', content: 'Return {"ok": true} as JSON.' }],
+      max_tokens: 64,
+    });
+  } catch (error) {
+    if (error instanceof ProviderError) {
+      console.error('Key check failed:', own.provider, error.kind, error.status);
+      throw ownKeyError(error);
+    }
+    throw error;
+  }
+  return json({ ok: true, provider: own.provider, model: own.model });
 }
 
 async function handleApi(request, env, url) {
@@ -279,6 +349,10 @@ async function handleApi(request, env, url) {
   if (path === '/api/compose') {
     if (method !== 'POST') throw new HttpError(405, 'notAllowed', { Allow: 'POST' });
     return composeRoute(request, env, url, clientKey, lang);
+  }
+  if (path === '/api/ai/check') {
+    if (method !== 'POST') throw new HttpError(405, 'notAllowed', { Allow: 'POST' });
+    return checkOwnKey(request, url, env, clientKey);
   }
   throw new HttpError(404, 'noApi');
 }

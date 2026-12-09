@@ -56,3 +56,16 @@ A person describes the picture they want in one sentence. The AI picks formulas 
 
 1. WHEN AI is off or the person chooses not to sign in THEN local keyword matching SHALL return four ideas through the same cards.
 2. Local development SHALL offer a stand-in model (`AI_MOCK=1`) so the whole flow can be tried without a Cloudflare login.
+
+### 8. The person's own API key (owner's request, 2026-12-08)
+
+**User story:** As a creator who already pays for an AI service, I want to use my own key, so I need no account and have no daily limit.
+
+1. An "AI settings" dialog SHALL offer the built-in AI or the person's own key for Gemini, DeepSeek or Kie.ai, with a model (suggested list, any valid id can be typed), the key, a Test button and a link to get a key. The line under the creation box that says which AI answers SHALL open it; the sign-in dialog SHALL link to it.
+2. The key SHALL be saved only in the browser. The Worker SHALL forward it to the chosen service for each request and SHALL NOT store or log it, nor the service's error text (which may quote the key).
+3. WITH an own key, generation and keep talking SHALL need no sign-in and SHALL NOT count against the daily allowances; the per-IP rate limit SHALL still apply.
+4. Ideas from an own key SHALL go through the same checks as the built-in AI (`toProject`, `trialRun`, `validateProject`).
+5. Failures SHALL say what to fix, in the person's language: key rejected, no credit, rate-limited, model refused, timed out, service down.
+6. The cache SHALL be keyed by service and model, never by the key.
+7. The operator MAY run the built-in AI on one of these services with `AI_PROVIDER` and the secret `AI_PROVIDER_KEY`.
+8. SeeAPI was also requested; it is not offered because it has no chat model (its docs list image, video and music models and a decisions API; "Basic LLM access" is marked "Soon").

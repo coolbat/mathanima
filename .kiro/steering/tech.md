@@ -23,6 +23,7 @@
 - Content Security Policy is `script-src 'self'`, and Workers forbid code generation from strings: never use `eval` or `new Function`. User and AI formulas go through `public/lib/formula-lang.js` (parser + vectorized interpreter).
 - Code shared by browser and Worker lives in `public/lib/` and must not touch the DOM at import time.
 - Validate at trust boundaries: `validateProject` for every public write, `validateCustom` + `trialRun` for every formula, JSON size limits on every body.
-- Secrets (`AUTH_SECRET`, `REVIEW_CODE`) live in Worker secrets, never in the repo. Session tokens and codes are stored only as hashes.
+- Secrets (`AUTH_SECRET`, `REVIEW_CODE`, `AI_PROVIDER_KEY`) live in Worker secrets, never in the repo. Session tokens and codes are stored only as hashes.
+- A person's own AI key (Gemini, DeepSeek, Kie.ai) stays in their browser; the Worker forwards it per request (`src/providers.js`) and never stores or logs it, nor the service's error text.
 - Migrations are append-only files in `migrations/`; apply with `wrangler d1 migrations apply DB --remote`.
 - Keep every animation loop-safe: motion that should loop uses τ = 2πt/4 or periods that divide 8 s and 12 s.

@@ -94,7 +94,7 @@
               <label class="sr-only" for="composePrompt" data-i18n="composeLabel">Describe the picture you want</label>
               <textarea placeholder="Describe the picture you want…" id="composePrompt" rows="3" maxlength="200" enterkeyhint="send" data-i18n-attr="placeholder:composePlaceholder"></textarea>
               <div class="compose-foot">
-                <p class="compose-mode" id="composeMode"></p>
+                <button class="compose-mode" id="composeMode" type="button" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h8.5m4 0H17M3 14h2.5m4 0H17"/><circle cx="13.5" cy="6" r="2"/><circle cx="7.5" cy="14" r="2"/></svg><span class="compose-mode-text" id="composeModeText"></span></button>
                 <button class="btn primary small" id="composeGo" type="submit"><span aria-hidden="true">✦</span><span data-i18n="composeGo">Generate</span></button>
               </div>
             </div>
@@ -375,7 +375,7 @@
     </section>
     <section class="home-section" id="ai" aria-labelledby="h-ai">
       <h2 id="h-ai">Describe a picture and get the equations</h2>
-      <p>Write what you want to see, like “a golden butterfly flapping in chaos”, and get four ideas: a formula from the library, two formulas blended together, or a new formula written for you. Every idea is real math that you can open, edit and export, not a painted image. AI generation needs a free account.</p>
+      <p>Write what you want to see, like “a golden butterfly flapping in chaos”, and get four ideas: a formula from the library, two formulas blended together, or a new formula written for you. Every idea is real math that you can open, edit and export, not a painted image. The built-in AI needs a free account; with your own Gemini, DeepSeek or Kie.ai API key you need none.</p>
       <p>You can also blend two formulas yourself: one turns into the other and back, both play at once, or the pattern repeats around a circle like a kaleidoscope.</p>
     </section>
     <section class="home-section" id="remix" aria-labelledby="h-remix">
@@ -384,7 +384,7 @@
     </section>
     <section class="home-section" id="free" aria-labelledby="h-free">
       <h2 id="h-free">Free, and it runs in your browser</h2>
-      <p>The studio is free. Drawing and video encoding happen on your device, and drafts stay in this browser. You only need an account for AI generation. The fonts are open source: KaTeX’s Computer Modern (MIT) and LXGW WenKai (OFL).</p>
+      <p>The studio is free. Drawing and video encoding happen on your device, and drafts stay in this browser. You only need an account for the built-in AI generation. The fonts are open source: KaTeX’s Computer Modern (MIT) and LXGW WenKai (OFL).</p>
     </section>
     <section class="home-section" id="keys" aria-labelledby="h-keys">
       <h2 id="h-keys">Keyboard shortcuts</h2>
@@ -400,8 +400,8 @@
     </section>
     <section class="home-section" id="faq" aria-labelledby="h-faq">
       <h2 id="h-faq">Questions</h2>
-      <details class="faq-item"><summary>Is MathAnima free?</summary><p>Yes. Templates, sliders, 3D, video export and publishing are free. AI generation needs a free account and has a daily limit.</p></details>
-      <details class="faq-item"><summary>Do I need an account?</summary><p>Only for AI generation. Everything else works as soon as the page opens.</p></details>
+      <details class="faq-item"><summary>Is MathAnima free?</summary><p>Yes. Templates, sliders, 3D, video export and publishing are free. The built-in AI generation needs a free account and has a daily limit. You can also use your own Gemini, DeepSeek or Kie.ai API key: no account and no limit, and the service bills you directly.</p></details>
+      <details class="faq-item"><summary>Do I need an account?</summary><p>Only for the built-in AI generation, and not even for that if you use your own API key. Everything else works as soon as the page opens.</p></details>
       <details class="faq-item"><summary>Are the equations real?</summary><p>Yes. Every point on screen is computed from the formula shown with it, at the values you set. To stay readable on a phone, some formulas leave out bookkeeping such as how the points are numbered; “Copy full formula” gives the complete version.</p></details>
       <details class="faq-item"><summary>How is this different from Desmos art?</summary><p>Desmos is a graphing calculator: you type equations, it plots them, and sliders can animate them. MathAnima is a video tool: it starts from finished formulas made of thousands of moving particles, adds glow and camera moves, and exports a looping 9:16 video.</p></details>
       <details class="faq-item"><summary>What is the Lorenz attractor?</summary><p>Three equations that Edward Lorenz wrote in 1963 as a simple model of convection in the air. Its path never repeats and never settles, and two starting points that differ by a hair soon go separate ways, which is where the idea of the “butterfly effect” comes from. Here, six streams of particles follow one path around its two wings.</p></details>
@@ -487,6 +487,7 @@
         <button class="btn ghost" id="useLocal" type="button" data-i18n="useLocal">Use local matching for now</button>
         <button class="btn primary" id="sendCode" type="submit" data-i18n="sendCode">Send code</button>
       </div>
+      <p class="sign-own"><span data-i18n="signInOrOwn">Rather not sign in?</span> <button class="link-btn" id="signInOwnKey" type="button" data-i18n="useOwnKeyLong">Use your own API key (Gemini, DeepSeek, Kie.ai)</button></p>
       <p class="note sign-privacy">Signing in means you agree to the <a href="/privacy/">privacy notice</a>.</p>
     </form>
     <form id="codeForm" class="sign-form" novalidate hidden>
@@ -511,6 +512,37 @@
       <button class="link-btn" id="deleteAccount" type="button" data-i18n="deleteAccount">Delete account</button>
       <button class="btn ghost" id="signOut" type="button" data-i18n="signOut">Sign out</button>
     </div>
+  </dialog>
+
+  <dialog class="dialog" id="aiDialog" aria-labelledby="aiHeading">
+    <div class="dialog-head"><h2 id="aiHeading" data-i18n="aiHeading">AI settings</h2><button aria-label="Close" class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <form id="aiForm" class="ai-form" novalidate>
+      <fieldset class="ai-modes">
+        <legend class="sr-only" data-i18n="aiChoose">Who provides the AI</legend>
+        <label class="ai-mode"><input type="radio" name="aiMode" value="system"><span class="ai-mode-text"><span class="ai-mode-name" data-i18n="aiSystem">Built-in AI</span><span class="note" id="aiSystemNote"></span></span></label>
+        <label class="ai-mode"><input type="radio" name="aiMode" value="own"><span class="ai-mode-text"><span class="ai-mode-name" data-i18n="aiOwn">Use my own API key</span><span class="note" data-i18n="aiOwnNote">Gemini, DeepSeek or Kie.ai. No sign-in and no daily limit; the service bills your own account.</span></span></label>
+      </fieldset>
+      <div class="ai-own" id="aiOwnFields" hidden>
+        <label class="field-label" for="aiProvider" data-i18n="aiProvider">Service</label>
+        <select class="field" id="aiProvider"></select>
+        <label class="field-label" for="aiModel" data-i18n="aiModel">Model</label>
+        <input class="field" id="aiModel" list="aiModels" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80">
+        <datalist id="aiModels"></datalist>
+        <label class="field-label" for="aiKey" data-i18n="aiKey">API key</label>
+        <div class="key-row">
+          <input class="field" id="aiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="256">
+          <button class="btn ghost small" id="aiKeyShow" type="button" aria-pressed="false" data-i18n="aiKeyShow">Show</button>
+        </div>
+        <p class="ai-get-key"><a id="aiGetKey" target="_blank" rel="noopener noreferrer"></a></p>
+        <p class="note" data-i18n="aiKeyPrivacy">The key stays in this browser. Each generation sends it through our server to the service you chose; the server neither stores nor logs it.</p>
+      </div>
+      <p class="form-status" id="aiStatus" role="status"></p>
+      <div class="dialog-actions">
+        <button class="link-btn" id="aiForget" type="button" data-i18n="aiForget">Remove key</button>
+        <button class="btn ghost" id="aiTest" type="button" data-i18n="aiTest">Test</button>
+        <button class="btn primary" id="aiSave" type="submit" data-i18n="aiSave">Save</button>
+      </div>
+    </form>
   </dialog>
 
   <noscript><p class="noscript">Turn on JavaScript to use the MathAnima studio.</p></noscript>

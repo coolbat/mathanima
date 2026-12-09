@@ -43,6 +43,9 @@
   },
   // Secrets, not vars (`wrangler secret put …` or the dashboard): AUTH_SECRET (32+ random
   // characters), and optionally REVIEW_EMAIL + REVIEW_CODE for the judges' account.
+  // To run the built-in AI on Gemini, DeepSeek or Kie.ai instead of Workers AI, add the var
+  // AI_PROVIDER ("gemini", "deepseek" or "kie"), put that service's model in AI_MODEL, and
+  // set the secret AI_PROVIDER_KEY. People's own keys never come here: they stay in their browsers.
   "observability": { "enabled": true },
   // Daily cleanup of expired sign-in codes, sessions, usage counts and cached results.
   "triggers": { "crons": ["17 3 * * *"] }
