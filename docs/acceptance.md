@@ -80,7 +80,7 @@
 ## 上线验收（2026-12-08）
 
 - Cloudflare：Worker `mathanima`，生产 D1 `mathanima`（WNAM），4 个迁移已应用；secret `AUTH_SECRET`、`REVIEW_EMAIL`、`REVIEW_CODE` 已设置。GitHub 仓库 `coolbat/mathanima` 已连到 Workers Builds（分支 `main`，部署命令 `npx wrangler deploy`）。
-- 线上冒烟（`mathanima.lonelytony-chan.workers.dev`）：两个首页、两个隐私页、sitemap、robots、脚本、分享图、缩略图都是 200；`/api/capabilities` 返回 AI 已开启；三件官方作品可读。
+- 线上冒烟（workers.dev 备用地址）：两个首页、两个隐私页、sitemap、robots、脚本、分享图、缩略图都是 200；`/api/capabilities` 返回 AI 已开启；三件官方作品可读。
 - 真实 Workers AI：评委账号登录后，用「a golden butterfly flapping its wings in chaos」生成一次，`@cf/meta/llama-3.3-70b-instruct-fp8-fast` 用时约 11 秒，返回 3 个通过校验的方案（模板、融合、AI 新写的粒子公式），扣 1 次、额度 100。
 - 普通邮箱的验证码还发不出去（`emailFailed`）：mathanima.com 要先在 Cloudflare 生效，再接入 Email Service。
 - 自定义域名：mathanima.com 已加到 Cloudflare（免费套餐），等注册商把 nameserver 改成 `gerardo.ns.cloudflare.com`、`ullis.ns.cloudflare.com`。
@@ -102,3 +102,14 @@
 - 界面（无头 Chrome）：创作框下方那一行显示当前由谁生成（例如「DeepSeek 密钥」「AI · 今天剩 20 次」），点它打开「AI 设置」；在 1440 × 900、1280 × 720、1024 × 768、390 × 844、360 × 740 两种语言下都放得下，1280 × 720 出错时没有横向溢出。手机 390 × 844 上对话框完整可见。`output/redesign/verify-ui.mjs`：1280 × 720 到 1920 × 1080 和影院模式下画面与播放栏完整可见；平板 3 种、手机 390 / 360 宽中英文四个标签页都没有横向溢出，触控控件都不小于 44px。
 - 原型回归（经典画风）20 / 20 逐像素一致，预览与导出一致。
 - 未做：用真实密钥成功生成（手上没有三家的密钥，只测了被拒的情况）；如果在 Kie.ai 给密钥设了 IP 白名单，Worker 的请求会被挡住（Worker 的出口 IP 不固定）；手机上点生成后，状态提示在折叠线下方，要往下滑才能看到（原有布局，这次没改）。
+
+## 开源运营准备本地验收（2026-12-11）
+
+范围见 `.kiro/specs/open-source/`。检查脚本和截图在忽略目录 `output/p2/`。
+
+- 仓库：全部 7 个提交的历史里没有 API key、令牌或验证码。唯一敏感的是评委邮箱，只出现在旧提交的测试里，现在的测试改用 example.com。GitHub 的密钥扫描和推送拦截已开启。
+- `npm run check`：103 项测试通过，Worker 构建预检通过。在没有 Cloudflare 登录的环境（临时 HOME）里也通过，所以 CI 不需要任何 secret。新增的测试：Gemini 因地区拒绝时返回 `ownKeyRegion`（403），不会去掉 schema 再试一次，回复和日志里没有服务商原文；全站每天的登录邮件有上限，评委账号和本地开发不计入；没有 `LOCAL_DEV` 时本地地址和线上一样（不显示验证码、没有备用密钥、没有替身模型），线上地址设了 `LOCAL_DEV` 也不生效。
+- 发现并修好：12 月 8 日把自定义域名写进 `wrangler.jsonc` 以后，`wrangler dev` 会让 Worker 以为地址是 `https://mathanima.com`，本地开发的登录捷径（验证码自动填写、备用密钥、替身模型）因此全部失效，只有自带密钥的流程能用。两个 npm 脚本现在都加了 `--infer-origin-from-routes=false`。修好后在 8789 端口用替身模型走完一遍：登录时验证码自动填好，生成得到 4 个方案，约 1 秒。
+- 界面：「AI 设置」里每个服务商下面多了一行限额提示，隐私提示多了一句公用电脑的提醒。桌面 1440 × 900（中文，Gemini）和手机 390 × 844（英文，Kie.ai，滚到底部）的对话框都完整可见，没有横向溢出。页脚多了「源代码」链接：桌面和 390 宽的手机上是一行，360 宽换成两行，都没有溢出。
+- 原型回归（经典画风）20 / 20 逐像素一致，预览与导出一致。
+- 未做：真实的地区拒绝没测过，需要从香港等地区发请求。

@@ -1,0 +1,15 @@
+# These paths decide where people's API keys, sign-in codes and sessions go, what
+# the page may load, what code formulas can reach, and what CI and the build run.
+# Pull requests that touch them ask the maintainer for review.
+/src/providers.js            @coolbat
+/src/worker.js               @coolbat
+/src/auth.js                 @coolbat
+/public/lib/providers.js     @coolbat
+/public/lib/ai-settings.js   @coolbat
+/public/lib/client.js        @coolbat
+/public/lib/formula-lang.js  @coolbat
+/public/_headers             @coolbat
+/wrangler.jsonc              @coolbat
+/package.json                @coolbat
+/package-lock.json           @coolbat
+/.github/                    @coolbat

@@ -1,0 +1,15 @@
+# The secrets the Worker reads. On Cloudflare, set them with `npx wrangler secret put NAME`
+# or in the dashboard, never in wrangler.jsonc or the repository. Local development needs
+# none of them; to try one locally, copy this file to .dev.vars (git ignores it).
+
+# Required for sign-in on a real site: 32 or more random characters, e.g. `openssl rand -base64 32`.
+AUTH_SECRET=
+
+# Optional: one shared sign-in for judges or reviewers. No email goes to REVIEW_EMAIL; its
+# code is the 6-digit REVIEW_CODE. Delete both when the review is over.
+REVIEW_EMAIL=
+REVIEW_CODE=
+
+# Optional: run the built-in AI on Gemini, DeepSeek or Kie.ai instead of Workers AI. Also set
+# the var AI_PROVIDER (gemini, deepseek or kie) and put that service's model in AI_MODEL.
+AI_PROVIDER_KEY=
