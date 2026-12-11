@@ -415,7 +415,7 @@
   </main>
   <footer class="site-footer">
     <p>© 2026 MathAnima · <span lang="zh-CN">公式生命</span></p>
-    <nav aria-label="Footer links"><a href="/privacy/">Privacy</a><a href="/zh/" hreflang="zh-Hans" lang="zh-CN" data-lang-link="zh">中文</a></nav>
+    <nav aria-label="Footer links"><a href="/privacy/">Privacy</a><a href="https://github.com/coolbat/mathanima">Source code</a><a href="/zh/" hreflang="zh-Hans" lang="zh-CN" data-lang-link="zh">中文</a></nav>
   </footer>
 
   <div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button class="link-btn" id="toastAction" type="button" hidden></button></div>
@@ -534,7 +534,8 @@
           <button class="btn ghost small" id="aiKeyShow" type="button" aria-pressed="false" data-i18n="aiKeyShow">Show</button>
         </div>
         <p class="ai-get-key"><a id="aiGetKey" target="_blank" rel="noopener noreferrer"></a></p>
-        <p class="note" data-i18n="aiKeyPrivacy">The key stays in this browser. Each generation sends it through our server to the service you chose; the server neither stores nor logs it.</p>
+        <p class="note" id="aiKeyTip"></p>
+        <p class="note" data-i18n="aiKeyPrivacy">The key stays in this browser. Each generation sends it through our server to the service you chose; the server neither stores nor logs it. On a shared computer, press Remove key when you are done.</p>
       </div>
       <p class="form-status" id="aiStatus" role="status"></p>
       <div class="dialog-actions">

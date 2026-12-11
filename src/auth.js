@@ -10,10 +10,14 @@
 //                 No email is sent to REVIEW_EMAIL; its code is the 6-digit
 //                 REVIEW_CODE, with the same 5 tries per code and 8 codes a day.
 //   REVIEW_DAILY  that account's daily AI generations (default 100)
-// In local development (127.0.0.1 or localhost) the code is printed to the
-// console and returned to the page instead, so sign-in works end to end.
+//   AUTH_DAILY_EMAILS  sign-in emails the whole site sends per UTC day (default 300)
+// In local development (LOCAL_DEV=1 on 127.0.0.1 or localhost) the code is
+// printed to the console and returned to the page instead, so sign-in works
+// end to end.
 
 export const COOKIE = 'fv_session';
+// The code_sends row that counts every sign-in email of the day (addresses are stored as hex hashes, never "*").
+const ALL_SENDS = '*';
 export const CODE_TTL = 10 * 60_000, SESSION_TTL = 30 * 24 * 3600_000, RESEND_AFTER = 60_000, MAX_ATTEMPTS = 5, MAX_SENDS_PER_DAY = 8;
 const MAX_EMAIL = 254;
 const emailPattern = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
@@ -22,7 +26,15 @@ export class AuthError extends Error {
   constructor(status, key, vars, headers) { super(key); this.status = status; this.key = key; this.vars = vars; this.headers = headers; }
 }
 
-export const isLocal = url => url.hostname === '127.0.0.1' || url.hostname === 'localhost';
+/**
+ * Local development: sign-in codes shown on the page instead of mailed, a fixed fallback
+ * AUTH_SECRET, and the stand-in model. It takes the explicit LOCAL_DEV=1, which only
+ * `npm run dev`, `npm run dev:mock` and the tests set, and a local address. The address
+ * alone is not enough: a dev server behind a reverse proxy that forwards Host as
+ * 127.0.0.1 (nginx's default) would hand sign-in codes to anyone. The var alone is not
+ * enough either, so a mistaken var on the live site changes nothing.
+ */
+export const isLocalDev = (env, url) => env.LOCAL_DEV === '1' && (url.hostname === '127.0.0.1' || url.hostname === 'localhost');
 export function normalizeEmail(value) {
   if (typeof value !== 'string') return null;
   const email = value.trim().toLowerCase();
@@ -53,7 +65,7 @@ export function randomToken() {
 }
 function secretFor(env, url) {
   if (typeof env.AUTH_SECRET === 'string' && env.AUTH_SECRET.length >= 16) return env.AUTH_SECRET;
-  if (isLocal(url)) return 'local-development-only-secret';
+  if (isLocalDev(env, url)) return 'local-development-only-secret';
   throw new AuthError(503, 'authOff');
 }
 
@@ -66,7 +78,7 @@ export function reviewEmail(env) {
 export async function requestCode(env, url, body, render) {
   const email = normalizeEmail(body.email);
   if (!email) throw new AuthError(400, 'badEmail');
-  const secret = secretFor(env, url), now = Date.now(), local = isLocal(url), review = email === reviewEmail(env);
+  const secret = secretFor(env, url), now = Date.now(), local = isLocalDev(env, url), review = email === reviewEmail(env);
   // Locally the code is shown on the page instead of mailed; elsewhere there must be a way to send it.
   if (!local && !review && typeof env.EMAIL?.send !== 'function') throw new AuthError(503, 'authOff');
   const pending = await env.DB.prepare('SELECT sent_at FROM login_codes WHERE email = ?').bind(email).first();
@@ -75,10 +87,13 @@ export async function requestCode(env, url, body, render) {
     throw new AuthError(429, 'codeWait', { seconds }, { 'Retry-After': String(seconds) });
   }
   // At most a few codes per inbox per day, so the form cannot be used to flood someone's mail.
-  const sends = await env.DB.prepare('INSERT INTO code_sends (email_hash, day, count) VALUES (?, ?, 1) '
-    + 'ON CONFLICT(email_hash, day) DO UPDATE SET count = count + 1 WHERE count < ? RETURNING count')
-    .bind(await keyedHash(secret, 'sends:' + email), today(), MAX_SENDS_PER_DAY).first();
-  if (!sends) throw new AuthError(429, 'codeDaily');
+  const countSend = (key, limit) => env.DB.prepare('INSERT INTO code_sends (email_hash, day, count) VALUES (?, ?, 1) '
+    + 'ON CONFLICT(email_hash, day) DO UPDATE SET count = count + 1 WHERE count < ? RETURNING count').bind(key, today(), limit).first();
+  if (!await countSend(await keyedHash(secret, 'sends:' + email), MAX_SENDS_PER_DAY)) throw new AuthError(429, 'codeDaily');
+  // And a cap for the whole site: many addresses from many IPs could otherwise make it send
+  // mail at volume, and bounces and complaints would hurt the sending domain. Codes that are
+  // not mailed (the reviewer's, local development's) do not count.
+  if (!local && !review && !await countSend(ALL_SENDS, dailyEmails(env))) throw new AuthError(429, 'emailDaily');
   // The reviewer's code is the shared secret; it is stored and checked like any other code.
   const code = review ? env.REVIEW_CODE : sixDigits();
   await env.DB.prepare('INSERT INTO login_codes (email, code_hash, expires_at, attempts, sent_at) VALUES (?, ?, ?, 0, ?) '
@@ -178,6 +193,8 @@ export const userLimit = (env, user) => {
   return user && user.email === reviewEmail(env) ? Math.max(limit, Number(env.REVIEW_DAILY) || 100) : limit;
 };
 export const dailyBudget = env => Math.max(1, Number(env.AI_DAILY_BUDGET) || 300);
+/** Sign-in emails the whole site sends per UTC day; counted in code_sends under ALL_SENDS. */
+export const dailyEmails = env => Math.max(1, Math.floor(Number(env.AUTH_DAILY_EMAILS)) || 300);
 export async function usage(env, user) {
   const row = await env.DB.prepare('SELECT count FROM ai_usage WHERE user_id = ? AND day = ?').bind(user.id, today()).first();
   return { used: row?.count ?? 0, limit: userLimit(env, user) };

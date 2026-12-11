@@ -100,6 +100,7 @@ function footer(lang, page = 'home') {
   return '  <footer class="site-footer">\n'
     + '    <p>© 2026 MathAnima · <span lang="zh-CN">公式生命</span></p>\n'
     + '    <nav aria-label="' + escapeAttr(STRINGS[lang].footerNav) + '"><a href="' + PRIVACY[lang] + '">' + escapeText(copy.privacy) + '</a>'
+    + '<a href="' + escapeAttr(SITE.repo) + '">' + escapeText(copy.source) + '</a>'
     + '<a href="' + (page === 'privacy' ? PRIVACY : PATHS)[other] + '" hreflang="' + (other === 'zh' ? 'zh-Hans' : 'en')
     + '" lang="' + copy.otherLang + '" data-lang-link="' + other + '">' + escapeText(copy.other) + '</a></nav>\n'
     + '  </footer>';

@@ -415,7 +415,7 @@
   </main>
   <footer class="site-footer">
     <p>© 2026 MathAnima · <span lang="zh-CN">公式生命</span></p>
-    <nav aria-label="页脚链接"><a href="/zh/privacy/">隐私说明</a><a href="/" hreflang="en" lang="en" data-lang-link="en">English</a></nav>
+    <nav aria-label="页脚链接"><a href="/zh/privacy/">隐私说明</a><a href="https://github.com/coolbat/mathanima">源代码</a><a href="/" hreflang="en" lang="en" data-lang-link="en">English</a></nav>
   </footer>
 
   <div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button class="link-btn" id="toastAction" type="button" hidden></button></div>
@@ -534,7 +534,8 @@
           <button class="btn ghost small" id="aiKeyShow" type="button" aria-pressed="false" data-i18n="aiKeyShow">显示</button>
         </div>
         <p class="ai-get-key"><a id="aiGetKey" target="_blank" rel="noopener noreferrer"></a></p>
-        <p class="note" data-i18n="aiKeyPrivacy">密钥只保存在这个浏览器里。每次生成时，它随请求经我们的服务器转发给你选的服务商，服务器不保存、不记录。</p>
+        <p class="note" id="aiKeyTip"></p>
+        <p class="note" data-i18n="aiKeyPrivacy">密钥只保存在这个浏览器里。每次生成时，它随请求经我们的服务器转发给你选的服务商，服务器不保存、不记录。在公用电脑上用完请点「删除密钥」。</p>
       </div>
       <p class="form-status" id="aiStatus" role="status"></p>
       <div class="dialog-actions">

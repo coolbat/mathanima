@@ -3,9 +3,10 @@
 // follows output/plans/seo-keywords.md. scripts/build-pages.mjs turns this
 // into public/index.html and public/zh/index.html.
 
-/** The site's address; canonical, hreflang and the sitemap use it. */
+/** The site's address (canonical, hreflang and the sitemap use it) and its source code (linked in the footer). A fork changes both. */
 export const SITE = Object.freeze({
   origin: 'https://mathanima.com',
+  repo: 'https://github.com/coolbat/mathanima',
   ogImage: { en: '/og/home-en.jpg', zh: '/og/home-zh.jpg' },
 });
 
@@ -147,13 +148,13 @@ const en = {
     },
     cta: 'Start making math art',
   },
-  footer: { privacy: 'Privacy', other: '中文', otherLang: 'zh-CN' },
+  footer: { privacy: 'Privacy', source: 'Source code', other: '中文', otherLang: 'zh-CN' },
   signInPrivacy: 'Signing in means you agree to the <a href="/privacy/">privacy notice</a>.',
   privacy: {
     title: 'Privacy notice | MathAnima',
     description: 'What MathAnima stores, why, for how long, and how to delete it.',
     h1: 'Privacy notice',
-    updated: 'Last updated 9 December 2026.',
+    updated: 'Last updated 11 December 2026.',
     sections: [
       ['Without an account', [
         'The studio works without signing in. Your draft, language choice and the keys for taking down your published works stay in this browser (local storage). We do not see them.',
@@ -176,6 +177,7 @@ const en = {
       ]],
       ['Who handles the data', [
         'Cloudflare hosts the site and provides the database (D1), the AI model (Workers AI) and the sign-in emails (Email Service).',
+        'This notice covers mathanima.com. The code is open source under the MIT license; copies that other people run are their responsibility and may handle data differently.',
       ]],
       ['Deleting your data', [
         'Open Account in the studio and choose Delete account: your email, sessions and usage counts are erased at once. To take down a work, open it in the browser that published it and choose Take down.',
@@ -263,13 +265,13 @@ const zh = {
     },
     cta: '开始用公式画图',
   },
-  footer: { privacy: '隐私说明', other: 'English', otherLang: 'en' },
+  footer: { privacy: '隐私说明', source: '源代码', other: 'English', otherLang: 'en' },
   signInPrivacy: '登录即表示你同意<a href="/zh/privacy/">隐私说明</a>。',
   privacy: {
     title: '隐私说明 | 公式生命',
     description: '公式生命存哪些数据、为什么存、存多久，以及怎么删除。',
     h1: '隐私说明',
-    updated: '更新于 2026 年 12 月 9 日。',
+    updated: '更新于 2026 年 12 月 11 日。',
     sections: [
       ['不登录时', [
         '工作台不用登录就能用。草稿、语言选择和撤下作品用的密钥都存在你的浏览器里（localStorage），我们看不到。',
@@ -292,6 +294,7 @@ const zh = {
       ]],
       ['谁在处理这些数据', [
         '网站托管、数据库（D1）、AI 模型（Workers AI）和登录邮件（Email Service）都由 Cloudflare 提供。',
+        '这份说明只适用于 mathanima.com。公式生命的代码以 MIT 许可开源，别人运行的副本由他们自己负责，处理数据的方式可能不同。',
       ]],
       ['删除你的数据', [
         '在工作台打开「账号」，选「删除账号」，邮箱、登录记录和用量记录会立即删除。要撤下作品，在发布它的浏览器里打开作品，点「撤下作品」。',

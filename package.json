@@ -7,8 +7,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "npm run build:pages && npm run db:migrate && wrangler dev --local --ip 127.0.0.1 --port 8788",
-    "dev:mock": "npm run build:pages && npm run db:migrate && wrangler dev --local --ip 127.0.0.1 --port 8788 --var AI_MOCK:1",
+    "dev": "npm run build:pages && npm run db:migrate && wrangler dev --local --ip 127.0.0.1 --port 8788 --infer-origin-from-routes=false --var LOCAL_DEV:1",
+    "dev:mock": "npm run build:pages && npm run db:migrate && wrangler dev --local --ip 127.0.0.1 --port 8788 --infer-origin-from-routes=false --var LOCAL_DEV:1 --var AI_MOCK:1",
     "db:migrate": "wrangler d1 migrations apply DB --local",
     "test": "node --test",
     "build": "npm run build:pages && wrangler deploy --dry-run --outdir dist",

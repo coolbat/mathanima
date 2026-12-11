@@ -8,7 +8,7 @@ import { mockAI } from './mock-ai.js';
 import { providerClient, ProviderError } from './providers.js';
 import { PROVIDER_BY_ID, cleanOwnKey, validKey } from '../public/lib/providers.js';
 import {
-  AuthError, requestCode, verifyCode, currentUser, signOut, deleteAccount, usage, spend, refund, sha256, cleanup, isLocal,
+  AuthError, requestCode, verifyCode, currentUser, signOut, deleteAccount, usage, spend, refund, sha256, cleanup, isLocalDev,
 } from './auth.js';
 
 const PAGE_SIZE = 24;
@@ -164,7 +164,7 @@ async function deleteWork(request, db, id) {
  * or kie) and the secret AI_PROVIDER_KEY are set; locally with AI_MOCK=1, the stand-in.
  */
 function aiFor(env, url) {
-  if (env.AI_MOCK === '1' && isLocal(url)) return mockAI;
+  if (env.AI_MOCK === '1' && isLocalDev(env, url)) return mockAI;
   const provider = env.AI_PROVIDER;
   if (provider && provider !== 'workers-ai') {
     return PROVIDER_BY_ID.has(provider) && validKey(env.AI_PROVIDER_KEY) ? providerClient(provider, env.AI_PROVIDER_KEY) : null;
@@ -189,7 +189,7 @@ const publicCandidate = ({ kind, title, why, project }) => ({ kind, title, why, 
 
 // A person's own key went wrong at the service: say which way, in their language.
 const OWN_KEY_ERRORS = {
-  key: [400, 'ownKeyInvalid'], credit: [402, 'ownKeyCredit'], limit: [429, 'ownKeyLimit'],
+  key: [400, 'ownKeyInvalid'], credit: [402, 'ownKeyCredit'], limit: [429, 'ownKeyLimit'], region: [403, 'ownKeyRegion'],
   model: [400, 'ownKeyModel'], timeout: [504, 'ownKeyTimeout'], down: [502, 'ownKeyDown'],
 };
 const ownKeyError = error => new HttpError(...(OWN_KEY_ERRORS[error.kind] ?? OWN_KEY_ERRORS.down));

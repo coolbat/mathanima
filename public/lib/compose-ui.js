@@ -76,7 +76,7 @@ export function createCompose({ account, settings, getProject, apply, undo }) {
     return answer === 'signed-in';
   }
   // Errors that a different key, model or service would fix offer the settings; a used-up allowance offers an own key.
-  const SETTINGS_FIX = new Set(['badOwnKey', 'ownKeyInvalid', 'ownKeyCredit', 'ownKeyModel', 'ownKeyTimeout']);
+  const SETTINGS_FIX = new Set(['badOwnKey', 'ownKeyInvalid', 'ownKeyCredit', 'ownKeyModel', 'ownKeyRegion', 'ownKeyTimeout']);
   const OWN_KEY_FIX = new Set(['userLimit', 'budgetLimit', 'aiOff']);
 
   // ── Examples fill the box ────────────────────────────────────────────────

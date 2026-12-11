@@ -70,7 +70,7 @@ function call(path, data, { lang, cookie, bindings = {} } = {}) {
   return worker.fetch(new Request(origin + path, {
     method: 'POST', body: JSON.stringify(data),
     headers: { 'Content-Type': 'application/json', ...(lang ? { 'X-FV-Lang': lang } : {}), ...(cookie ? { Cookie: cookie } : {}) },
-  }), { DB: db, ...bindings });
+  }), { DB: db, LOCAL_DEV: '1', ...bindings });
 }
 async function signIn(email) {
   const { devCode } = await (await call('/api/auth/code', { email })).json();
@@ -126,6 +126,8 @@ test('errors are read from the status or, for Kie, from the body, and never carr
   assert.equal(classify(402, { error: { message: 'Insufficient Balance' } }), 'credit');
   assert.equal(classify(200, { code: 402, msg: 'Credits insufficient' }), 'credit');
   assert.equal(classify(429, {}), 'limit');
+  assert.equal(classify(400, [{ error: { code: 400, message: 'User location is not supported for the API use.', status: 'FAILED_PRECONDITION' } }]),
+    'region', 'Gemini from a region it does not serve');
   assert.equal(classify(404, { error: { message: 'model not found' } }), 'model');
   assert.equal(classify(503, null), 'down');
 
@@ -212,10 +214,19 @@ test('own-key failures say what to fix, in the visitor’s language', async () =
 
     stubServices(() => jsonResponse({ error: { message: 'Rate limit reached' } }, 429));
     assert.equal((await ask({ provider: 'deepseek', key: OTHER })).status, 429);
+
+    // Gemini from a region it does not serve: say so and suggest another service, with no second try.
+    const region = stubServices(() => jsonResponse([{ error: { code: 400, message: 'User location is not supported for the API use.', status: 'FAILED_PRECONDITION' } }], 400));
+    response = await ask({ provider: 'gemini', key: KEY });
+    assert.equal(response.status, 403);
+    bodies.push(await response.text());
+    assert.equal(JSON.parse(bodies.at(-1)).code, 'ownKeyRegion');
+    assert.match(JSON.parse(bodies.at(-1)).error, /DeepSeek 或 Kie\.ai/);
+    assert.equal(region.length, 1, 'a region refusal is not retried without the schema');
   });
   for (const text of [logs, ...bodies]) {
     assert.ok(!text.includes(KEY) && !text.includes(OTHER), 'a key reached the logs or a response');
-    assert.doesNotMatch(text, /Please pass|Authentication Fails|Credits insufficient|Rate limit reached/, 'a service’s own text was passed on');
+    assert.doesNotMatch(text, /Please pass|Authentication Fails|Credits insufficient|Rate limit reached|User location/, 'a service’s own text was passed on');
   }
   assert.match(logs, /Compose provider error: deepseek key 401/, 'the kind and status are still logged');
 

@@ -7,6 +7,8 @@ import { t } from './i18n.js';
 import { PROVIDERS, PROVIDER_BY_ID, cleanOwnKey, validKey, validModel } from './providers.js';
 
 const KEY = 'formula-vitae:ai';
+// How to cap what a key can spend, per service.
+const TIPS = { gemini: 'aiTipGemini', deepseek: 'aiTipDeepseek', kie: 'aiTipKie' };
 
 export function createAiSettings({ account }) {
   let saved = load(), finish = null, showKey = false;
@@ -34,6 +36,7 @@ export function createAiSettings({ account }) {
     const link = $('aiGetKey');
     link.href = item.keyUrl;
     link.textContent = t('aiGetKey', { name: item.name }) + ' ↗';
+    $('aiKeyTip').textContent = TIPS[item.id] ? t(TIPS[item.id]) : '';
   }
   function syncMode() {
     const own = mode() === 'own';
