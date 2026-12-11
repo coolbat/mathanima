@@ -49,6 +49,11 @@
   // To run the built-in AI on Gemini, DeepSeek or Kie.ai instead of Workers AI, add the var
   // AI_PROVIDER ("gemini", "deepseek" or "kie"), put that service's model in AI_MODEL, and
   // set the secret AI_PROVIDER_KEY. People's own keys never come here: they stay in their browsers.
+  // Branches other than main get a Preview (Workers Builds runs `npx wrangler preview`).
+  // Previews inherit no production bindings, and this block gives them none, so they never
+  // touch production data: the studio works there, and API routes that need the database
+  // answer "unavailable". Point a branch at staging resources here if it needs the API.
+  "previews": {},
   "observability": { "enabled": true },
   // Daily cleanup of expired sign-in codes, sessions, usage counts and cached results.
   "triggers": { "crons": ["17 3 * * *"] }
