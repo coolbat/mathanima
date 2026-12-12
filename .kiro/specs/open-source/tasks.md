@@ -6,5 +6,6 @@
 - [x] 4. Daily cap on sign-in emails (`AUTH_DAILY_EMAILS`, default 300) and its message in both languages; tests
 - [x] 5. Repository files: CI, Dependabot, CODEOWNERS, `SECURITY.md`, `CONTRIBUTING.md`, `.dev.vars.example` (and its `.gitignore` exception)
 - [x] 6. README in both languages: fork checklist, the name, security and contributing; source link in the site footer; privacy note on copies; steering and acceptance records
-- [ ] 7. Branch, pull request, CI green; then the `main` ruleset, private vulnerability reporting, Dependabot alerts and security updates
+- [x] 7. Branch, pull request, CI green; then the `main` ruleset, private vulnerability reporting, Dependabot alerts and security updates
+  - Found and fixed: Workers Builds runs `npx wrangler preview` for other branches, which requires a `previews` block; an empty one keeps previews off production data
 - [ ] 8. Owner: merge the pull request (deploys); turn on two-factor sign-in for GitHub and Cloudflare; delete `REVIEW_EMAIL` and `REVIEW_CODE` after judging

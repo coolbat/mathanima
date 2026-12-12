@@ -112,4 +112,8 @@
 - 发现并修好：12 月 8 日把自定义域名写进 `wrangler.jsonc` 以后，`wrangler dev` 会让 Worker 以为地址是 `https://mathanima.com`，本地开发的登录捷径（验证码自动填写、备用密钥、替身模型）因此全部失效，只有自带密钥的流程能用。两个 npm 脚本现在都加了 `--infer-origin-from-routes=false`。修好后在 8789 端口用替身模型走完一遍：登录时验证码自动填好，生成得到 4 个方案，约 1 秒。
 - 界面：「AI 设置」里每个服务商下面多了一行限额提示，隐私提示多了一句公用电脑的提醒。桌面 1440 × 900（中文，Gemini）和手机 390 × 844（英文，Kie.ai，滚到底部）的对话框都完整可见，没有横向溢出。页脚多了「源代码」链接：桌面和 390 宽的手机上是一行，360 宽换成两行，都没有溢出。
 - 原型回归（经典画风）20 / 20 逐像素一致，预览与导出一致。
+- Pull Request #1：CI 的 `check` 33–40 秒通过。Workers Builds 对非 main 分支运行 `npx wrangler preview`，第一次因为配置文件里没有 `previews` 块而失败；加了空的 `previews` 块后通过。预览不连接任何生产资源：首页、中文页、隐私页都是 200，「源代码」链接和限额提示都在；`/api/ai/check` 用假密钥对 Gemini、DeepSeek 分别返回中文、英文的 `ownKeyInvalid`；需要数据库的接口返回 500，属预期。
+- GitHub 设置：`main` 有规则集（禁止删除和强推，必须经 Pull Request，CI 的 `check` 通过才能合并，管理员只能在 Pull Request 上越过）；私密漏洞报告、Dependabot 警报和安全更新已开启。
+- `npm audit`：3 个高危都来自 wrangler 4.158.0 依赖的 ws（只在本地开发服务器里用，不进线上 Worker），升级到 wrangler 4.173.1 可修复，等 Dependabot 的 Pull Request。
+- 账号：Cloudflare 的双因素验证未开启（用 Google 账号登录）；GitHub 的两步验证状态用现有的 gh 令牌查不到。
 - 未做：真实的地区拒绝没测过，需要从香港等地区发请求。
