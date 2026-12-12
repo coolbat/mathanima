@@ -1,6 +1,7 @@
-// The creation box: describe a picture, get four ideas (from the AI when it is
-// on and the visitor is signed in, else from local matching), pick one, and
-// keep talking to change it. Every idea is a project, applied like any edit.
+// The creation box: describe a picture, get four ideas (from the person's own
+// API key when they set one, else from the built-in AI once signed in, else from
+// local matching), pick one, and keep talking to change it. Every idea is a
+// project, applied like any edit.
 import { $, api, el, toast } from './client.js';
 import { t, getLang, templateName } from './i18n.js';
 import { localIdeas } from './inspiration.js';
@@ -32,7 +33,7 @@ function scorePicture(project) {
   return -Math.abs(Math.log((cover + .005) / .2)) - (cover < .02 ? 3 : 0) - (white > .3 ? (white - .3) * 4 : 0);
 }
 
-export function createCompose({ account, getProject, apply, undo }) {
+export function createCompose({ account, settings, getProject, apply, undo }) {
   let ideas = [], from = 'local', prompt = '', batch = 0, request = null, revising = null;
   let preferLocal = false;   // chose local matching instead of signing in, for this visit
   let applied = null;   // { signature, why, ai } of the idea now on the stage
@@ -46,19 +47,37 @@ export function createCompose({ account, getProject, apply, undo }) {
     action.onclick = null;
     if (next) { action.textContent = next.label; action.onclick = next.run; }
   }
+  /** The line under the box says which AI will answer; it is also the button that opens the AI settings. */
   function syncMode() {
-    const { user, ai, loaded } = account.state, mode = $('composeMode');
-    mode.removeAttribute('title');
-    if (!loaded) mode.textContent = '';
-    else if (!ai?.enabled) { mode.textContent = t('modeLocal'); mode.title = t('modeLocalTip'); }
-    else if (!user) {
-      const link = el('button', { type: 'button', class: 'link-btn' }, t('modeSignIn'));
-      link.onclick = async () => { if (await account.signIn() === 'signed-in') preferLocal = false; };
-      mode.replaceChildren(link);
-    } else mode.textContent = ai.used >= ai.limit ? t('modeAiDone') : t('modeAi', { n: Math.max(0, (ai.limit ?? 0) - (ai.used ?? 0)) });
-    $('revise').hidden = !ai?.enabled;
+    const { user, ai, loaded } = account.state, own = settings.ownName();
+    let text = '', tip = '';
+    if (own) { text = t('modeOwn', { name: own }); tip = t('modeOwnTip', { name: own }); }
+    else if (!loaded) text = '';
+    else if (!ai?.enabled) { text = t('modeLocal'); tip = t('modeLocalTip'); }
+    else if (!user) text = t('modeSignIn');
+    else {
+      const left = Math.max(0, (ai.limit ?? 0) - (ai.used ?? 0));
+      text = left ? t('modeAi', { n: left }) : t('modeAiDone');
+      tip = t('modeAiTip', { n: left, limit: ai.limit ?? 0 });
+    }
+    $('composeModeText').textContent = text;
+    const mode = $('composeMode');
+    mode.title = (tip ? tip + ' · ' : '') + t('aiSettingsTip');
+    mode.setAttribute('aria-label', (text ? text + ' · ' : '') + t('aiSettings'));
+    $('revise').hidden = !own && !ai?.enabled;
   }
   account.onChange(syncMode);
+  settings.onChange(syncMode);
+  /** Ask the visitor to sign in for the built-in AI; they may pick their own key instead. True when AI can be used now. */
+  async function signInOrOwnKey(options) {
+    const answer = await account.signIn(options);
+    if (answer === 'own') return settings.open({ own: true });
+    if (answer === 'local') preferLocal = true;
+    return answer === 'signed-in';
+  }
+  // Errors that a different key, model or service would fix offer the settings; a used-up allowance offers an own key.
+  const SETTINGS_FIX = new Set(['badOwnKey', 'ownKeyInvalid', 'ownKeyCredit', 'ownKeyModel', 'ownKeyRegion', 'ownKeyTimeout']);
+  const OWN_KEY_FIX = new Set(['userLimit', 'budgetLimit', 'aiOff']);
 
   // ── Examples fill the box ────────────────────────────────────────────────
   function drawExamples() {
@@ -81,12 +100,12 @@ export function createCompose({ account, getProject, apply, undo }) {
     if (!text) { status(t('needPrompt')); box.focus(); return; }
     if (request) return;
     if (more && text === prompt) batch += 1; else { prompt = text; batch = 0; }
+    if (settings.ownKey()) { await generateAi(); return; }
     let useAi = !!account.state.ai?.enabled && !(preferLocal && !account.state.user);
     if (useAi && !account.state.user) {
-      const answer = await account.signIn({ offerLocal: true });
-      if (!answer) return;
-      useAi = answer === 'signed-in';
-      preferLocal = !useAi;
+      preferLocal = false;
+      useAi = await signInOrOwnKey({ offerLocal: true });
+      if (!useAi && !preferLocal) return;
     }
     if (useAi) await generateAi(); else generateLocal();
   }
@@ -105,7 +124,9 @@ export function createCompose({ account, getProject, apply, undo }) {
     skeletons();
     status(t('composeWorking'), { label: t('composeCancel'), run: () => controller.abort() });
     try {
-      const result = await api('/compose', { method: 'POST', signal: controller.signal, data: { prompt, project: getProject(), batch, avoid } });
+      const own = settings.ownKey();
+      const result = await api('/compose', { method: 'POST', signal: controller.signal,
+        data: { prompt, project: getProject(), batch, avoid, ...(own ? { ownKey: own } : {}) } });
       account.setUsage(result);
       status(t('composeRendering'));
       await nextFrame();
@@ -115,6 +136,8 @@ export function createCompose({ account, getProject, apply, undo }) {
       drawIdeas();
       if (error.name === 'AbortError') status(t('composeCancelled'));
       else if (error.status === 401) { account.signedOut(); status(error.message, { label: t('signIn'), run: () => void generate() }); }
+      else if (SETTINGS_FIX.has(error.code)) status(error.message, { label: t('aiSettings'), run: () => void settings.open({ own: true }) });
+      else if (OWN_KEY_FIX.has(error.code)) status(error.message, { label: t('useOwnKey'), run: () => void settings.open({ own: true }) });
       else status(error.message, { label: t('composeFallback'), run: generateLocal });
     } finally {
       request = null;
@@ -229,13 +252,15 @@ export function createCompose({ account, getProject, apply, undo }) {
     event.preventDefault();
     const input = $('revisePrompt'), text = input.value.trim().slice(0, MAX_PROMPT);
     if (!text || revising) return;
-    if (!account.state.user && (await account.signIn()) !== 'signed-in') return;
+    if (!settings.ownKey() && !account.state.user && !(await signInOrOwnKey())) return;
     const controller = revising = new AbortController();
     $('revise').classList.add('is-busy');
     $('reviseGo').disabled = true;
     input.placeholder = t('reviseWorking');
     try {
-      const result = await api('/compose', { method: 'POST', signal: controller.signal, data: { prompt: text, project: getProject(), revise: true } });
+      const own = settings.ownKey();
+      const result = await api('/compose', { method: 'POST', signal: controller.signal,
+        data: { prompt: text, project: getProject(), revise: true, ...(own ? { ownKey: own } : {}) } });
       account.setUsage(result);
       const [candidate] = result.candidates;
       put(candidate, true);
@@ -243,7 +268,8 @@ export function createCompose({ account, getProject, apply, undo }) {
       toast(t('revised', { prompt: Array.from(text).slice(0, 18).join('') + (Array.from(text).length > 18 ? '…' : '') }), { label: t('undo'), run: undo });
     } catch (error) {
       if (error.status === 401) account.signedOut();
-      toast(error.message);
+      if (SETTINGS_FIX.has(error.code) || OWN_KEY_FIX.has(error.code)) toast(error.message, { label: t('aiSettings'), run: () => void settings.open({ own: true }) });
+      else toast(error.message);
     } finally {
       revising = null;
       $('revise').classList.remove('is-busy');

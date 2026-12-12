@@ -112,6 +112,7 @@ export function createAccount() {
     } finally { verify.disabled = false; }
   };
   $('useLocal').onclick = () => close('local');
+  $('signInOwnKey').onclick = () => close('own');
   dialog.addEventListener('close', () => { clearInterval(resendTimer); const done = finish; finish = null; done?.(null); });
   function close(result) {
     const done = finish;
@@ -121,7 +122,8 @@ export function createAccount() {
   }
   /**
    * Ask the visitor to sign in. Resolves 'signed-in', 'local' (they chose local
-   * matching instead; offered when `offerLocal`) or null (closed).
+   * matching instead; offered when `offerLocal`), 'own' (they would rather use
+   * their own API key) or null (closed).
    */
   function signIn({ offerLocal = false } = {}) {
     if (state.user) return Promise.resolve('signed-in');

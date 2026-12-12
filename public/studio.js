@@ -6,6 +6,7 @@ import { AUTO_ROTATE_SPEED } from './lib/spatial.js';
 import { MUSIC, previewMusic } from './lib/music.js';
 import { canvasSnapshot, recordVideo } from './lib/export.js';
 import { createAccount } from './lib/account.js';
+import { createAiSettings } from './lib/ai-settings.js';
 import { createCompose } from './lib/compose-ui.js';
 import { createCommunity, workPath } from './lib/community.js';
 import { $, el, loadLocal, saveLocal, toast, copyText } from './lib/client.js';
@@ -252,8 +253,9 @@ $('finder').onsubmit = event => {
 
 // ── Creation box, ideas and the account behind AI generation ─────────────
 const account = createAccount();
+const aiSettings = createAiSettings({ account });
 compose = createCompose({
-  account, getProject: () => project, undo,
+  account, settings: aiSettings, getProject: () => project, undo,
   apply(next) { commit(next, null, { restart: true }); library.select(project.custom ? null : project.templateId); },
 });
 

@@ -77,7 +77,7 @@ Run the model evaluation on real Workers AI and pick the production model; per-f
 ## Testing instructions (private field)
 
 1. Open https://mathanima.com. No account is needed for templates, sliders, fusion, 3D, export and publishing.
-2. To try AI generation: click **Sign in** in the Create panel (or press Generate). Use your own email and the 6-digit code it receives, or the reviewer account: email `REVIEW_EMAIL`, code `REVIEW_CODE` *(fill in the values set as Worker secrets)*.
+2. To try AI generation: click **Sign in** in the Create panel (or press Generate). Use your own email and the 6-digit code it receives, or the reviewer account: email `REVIEW_EMAIL`, code `REVIEW_CODE` *(fill in the values set as Worker secrets)*. With your own Gemini, DeepSeek or Kie.ai API key no sign-in is needed: click the line under the creation box to open **AI settings**.
 3. Try: "a golden butterfly flapping its wings in chaos", then pick the "New AI formula" card, then type "slower, blue and violet, 6-fold symmetry" under the picture.
 4. Export works best in Chrome or Edge.
 

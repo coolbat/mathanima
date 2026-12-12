@@ -127,10 +127,13 @@ export function parseCandidates(text) {
 async function askModel(ai, model, messages) {
   let timer;
   const options = { messages, max_tokens: 3000, temperature: .75 };
-  if (JSON_MODE.has(model)) options.response_format = { type: 'json_schema', json_schema: CANDIDATE_SCHEMA };
+  // Clients for other services (src/providers.js) say they can take a schema and turn it into their own form.
+  if (ai.structured || JSON_MODE.has(model)) options.response_format = { type: 'json_schema', json_schema: CANDIDATE_SCHEMA };
+  // Those clients time out on their own, a little sooner, with a clearer error.
+  const limit = ai.timeout ? ai.timeout + 2_000 : 28_000;
   const result = await Promise.race([
     ai.run(model, options),
-    new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Model timeout')), 28_000); }),
+    new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Model timeout')), limit); }),
   ]).finally(() => clearTimeout(timer));
   return parseCandidates(extractText(result));
 }

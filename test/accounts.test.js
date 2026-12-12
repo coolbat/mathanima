@@ -28,7 +28,7 @@ function call(path, { data, method = data === undefined ? 'GET' : 'POST', cookie
       ...(cookie ? { Cookie: cookie } : {}), ...(lang ? { 'X-FV-Lang': lang } : {}), ...headers,
     },
     body: data === undefined ? undefined : JSON.stringify(data),
-  }), { DB: db, ...bindings });
+  }), { DB: db, LOCAL_DEV: '1', ...bindings });
 }
 const cookieOf = response => /fv_session=([^;]*)/.exec(response.headers.get('Set-Cookie') ?? '')?.[1];
 async function signIn(email, bindings) {
@@ -134,8 +134,8 @@ test('one inbox gets at most eight codes a day', async () => {
   const ninth = await call('/api/auth/code', { data: { email } });
   assert.equal(ninth.status, 429);
   assert.equal((await ninth.json()).code, 'codeDaily');
-  const stored = (await db.prepare('SELECT email_hash FROM code_sends').all()).results.map(row => row.email_hash);
-  assert.ok(stored.every(hash => /^[a-f0-9]{64}$/.test(hash)), 'the count is kept under a hash of the address');
+  const stored = (await db.prepare("SELECT email_hash FROM code_sends WHERE email_hash != '*'").all()).results.map(row => row.email_hash);
+  assert.ok(stored.length && stored.every(hash => /^[a-f0-9]{64}$/.test(hash)), 'the count is kept under a hash of the address');
 });
 
 test('on the real site, sign-in needs a secret and mails the code', async () => {
@@ -162,9 +162,48 @@ test('on the real site, sign-in needs a secret and mails the code', async () => 
   assert.equal((await call('/api/auth/code', { data: { email }, origin: production, headers: { Origin: 'https://elsewhere.invalid' } }, secret)).status, 403);
 });
 
+test('the whole site mails at most AUTH_DAILY_EMAILS codes a day; codes that are not mailed do not count', async () => {
+  const mail = [], EMAIL = { async send(message) { mail.push(message); } };
+  const live = { AUTH_SECRET: 'a-test-secret-that-is-long-enough', EMAIL_FROM: 'MathAnima <login@mathanima.com>', EMAIL, AUTH_DAILY_EMAILS: '2' };
+  await db.prepare("DELETE FROM code_sends WHERE email_hash = '*'").run();
+  for (const email of ['one@example.com', 'two@example.com']) {
+    assert.equal((await call('/api/auth/code', { data: { email }, origin: production }, live)).status, 200, email);
+  }
+  const third = await call('/api/auth/code', { data: { email: 'three@example.com' }, origin: production, lang: 'en' }, live);
+  assert.equal(third.status, 429);
+  const refused = await third.json();
+  assert.equal(refused.code, 'emailDaily');
+  assert.match(refused.error, /own API key/, 'points to the way that needs no sign-in');
+  assert.equal(mail.length, 2);
+  assert.equal(await db.prepare('SELECT COUNT(*) AS n FROM login_codes WHERE email = ?').bind('three@example.com').first('n'), 0);
+  // The reviewer's code is not mailed, and neither is local development's.
+  const review = { ...live, REVIEW_EMAIL: 'review@example.com', REVIEW_CODE: '135790' };
+  assert.equal((await call('/api/auth/code', { data: { email: 'review@example.com' }, origin: production }, review)).status, 200);
+  const dev = await call('/api/auth/code', { data: { email: 'four@example.com' } }, live);
+  assert.equal(dev.status, 200);
+  assert.match((await dev.json()).devCode, /^\d{6}$/);
+  assert.equal(mail.length, 2);
+  assert.equal(await db.prepare("SELECT count FROM code_sends WHERE email_hash = '*'").first('count'), 2);
+});
+
+test('a local address alone is not local development: without LOCAL_DEV it behaves like the live site', async () => {
+  const off = { LOCAL_DEV: undefined };
+  assert.equal((await call('/api/auth/code', { data: { email: 'proxy@example.com' } }, off)).status, 503, 'no fallback secret');
+  const mail = [], EMAIL = { async send(message) { mail.push(message); } };
+  const secret = { ...off, AUTH_SECRET: 'a-test-secret-that-is-long-enough', EMAIL_FROM: 'MathAnima <login@mathanima.com>' };
+  assert.equal((await call('/api/auth/code', { data: { email: 'proxy@example.com' } }, secret)).status, 503, 'no way to send mail');
+  const sent = await call('/api/auth/code', { data: { email: 'proxy@example.com' } }, { ...secret, EMAIL });
+  assert.deepEqual(await sent.json(), { sent: true }, 'the code is mailed, not shown');
+  assert.equal(mail.length, 1);
+  assert.deepEqual(await (await call('/api/capabilities', {}, { ...off, AI_MOCK: '1' })).json(), { ai: false }, 'no stand-in model');
+  assert.deepEqual(await (await call('/api/capabilities', {}, { AI_MOCK: '1' })).json(), { ai: true }, 'with LOCAL_DEV it is there');
+  // LOCAL_DEV on the live site changes nothing.
+  assert.deepEqual(await (await call('/api/capabilities', { origin: production }, { AI_MOCK: '1' })).json(), { ai: false });
+});
+
 test('the reviewer account signs in with its shared code and no email', async () => {
-  const review = { AUTH_SECRET: 'a-test-secret-that-is-long-enough', REVIEW_EMAIL: 'Judges@MathAnima.com', REVIEW_CODE: '246810' };
-  const email = 'judges@mathanima.com';
+  const review = { AUTH_SECRET: 'a-test-secret-that-is-long-enough', REVIEW_EMAIL: 'Judges@Example.com', REVIEW_CODE: '246810' };
+  const email = 'judges@example.com';
   // No EMAIL binding: ordinary addresses cannot sign in, the reviewer can.
   assert.equal((await call('/api/auth/code', { data: { email: 'someone@example.com' }, origin: production }, review)).status, 503);
   const sent = await call('/api/auth/code', { data: { email }, origin: production }, review);
@@ -190,7 +229,7 @@ test('AI generation needs AI and a session, and every idea becomes a checked pro
   assert.deepEqual(await (await call('/api/capabilities', {}, stand)).json(), { ai: true });
   const anonymous = await call('/api/compose', { data: body }, stand);
   assert.equal(anonymous.status, 401);
-  assert.equal((await anonymous.json()).error, '请先登录，再用 AI 生成。');
+  assert.equal((await anonymous.json()).error, '请先登录，再用 AI 生成；也可以在「AI 设置」里填自己的 API key。');
 
   const cookie = await signIn('mei@example.com', stand);
   const response = await call('/api/compose', { data: body, cookie }, stand);

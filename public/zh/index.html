@@ -94,7 +94,7 @@
               <label class="sr-only" for="composePrompt" data-i18n="composeLabel">描述想要的画面</label>
               <textarea placeholder="说说你想要的画面…" id="composePrompt" rows="3" maxlength="200" enterkeyhint="send" data-i18n-attr="placeholder:composePlaceholder"></textarea>
               <div class="compose-foot">
-                <p class="compose-mode" id="composeMode"></p>
+                <button class="compose-mode" id="composeMode" type="button" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h8.5m4 0H17M3 14h2.5m4 0H17"/><circle cx="13.5" cy="6" r="2"/><circle cx="7.5" cy="14" r="2"/></svg><span class="compose-mode-text" id="composeModeText"></span></button>
                 <button class="btn primary small" id="composeGo" type="submit"><span aria-hidden="true">✦</span><span data-i18n="composeGo">生成</span></button>
               </div>
             </div>
@@ -375,7 +375,7 @@
     </section>
     <section class="home-section" id="ai" aria-labelledby="h-ai">
       <h2 id="h-ai">说出想要的画面，AI 帮你挑公式、写公式</h2>
-      <p>写一句想看的画面，比如「金色的蝴蝶在混沌里扇翅膀」，会得到 4 个方案：公式库里的一个公式、两个公式的融合，或者专门写的新公式。每个方案都是真的数学，可以打开、修改、导出，不是画出来的图片。AI 生成需要登录。</p>
+      <p>写一句想看的画面，比如「金色的蝴蝶在混沌里扇翅膀」，会得到 4 个方案：公式库里的一个公式、两个公式的融合，或者专门写的新公式。每个方案都是真的数学，可以打开、修改、导出，不是画出来的图片。系统自带的 AI 需要登录；用自己的 Gemini、DeepSeek 或 Kie.ai API key 则不用登录。</p>
       <p>你也可以自己融合两个公式：一个变成另一个再变回来，两个同时播放，或者像万花筒一样绕一圈重复。</p>
     </section>
     <section class="home-section" id="remix" aria-labelledby="h-remix">
@@ -384,7 +384,7 @@
     </section>
     <section class="home-section" id="free" aria-labelledby="h-free">
       <h2 id="h-free">免费，在浏览器里完成</h2>
-      <p>工作台免费使用。绘制和视频编码都在你的设备上完成，草稿只存在这个浏览器里。只有 AI 生成需要账号。字体是开源字体：KaTeX 的 Computer Modern（MIT 许可）和霞鹜文楷（OFL 许可）。</p>
+      <p>工作台免费使用。绘制和视频编码都在你的设备上完成，草稿只存在这个浏览器里。只有系统自带的 AI 生成需要账号。字体是开源字体：KaTeX 的 Computer Modern（MIT 许可）和霞鹜文楷（OFL 许可）。</p>
     </section>
     <section class="home-section" id="keys" aria-labelledby="h-keys">
       <h2 id="h-keys">快捷键</h2>
@@ -400,8 +400,8 @@
     </section>
     <section class="home-section" id="faq" aria-labelledby="h-faq">
       <h2 id="h-faq">常见问题</h2>
-      <details class="faq-item"><summary>公式生命免费吗？</summary><p>免费。模板、滑杆、3D、导出视频和发布都不收费。AI 生成需要登录，每天有次数上限。</p></details>
-      <details class="faq-item"><summary>需要注册吗？</summary><p>只有 AI 生成需要登录，其他功能打开网页就能用。</p></details>
+      <details class="faq-item"><summary>公式生命免费吗？</summary><p>免费。模板、滑杆、3D、导出视频和发布都不收费。系统自带的 AI 生成需要登录，每天有次数上限。也可以填自己的 Gemini、DeepSeek 或 Kie.ai API key：不用登录、没有次数上限，费用由服务商直接向你收取。</p></details>
+      <details class="faq-item"><summary>需要注册吗？</summary><p>只有系统自带的 AI 生成需要登录；用自己的 API key 连这个也不用。其他功能打开网页就能用。</p></details>
       <details class="faq-item"><summary>画面里的公式是真的吗？</summary><p>是真的。屏幕上每个点都是按旁边的公式、用你设的数值算出来的。为了在手机上看得清，有些公式省略了粒子编号这类细节；「复制完整公式」可以拿到完整版本。</p></details>
       <details class="faq-item"><summary>和 Desmos、GeoGebra 有什么不同？</summary><p>Desmos 和 GeoGebra 是作图计算器：你输入方程，它画出图像，也能让滑杆动起来。公式生命是做视频的工具：从现成的、由几千个粒子组成的公式出发，加上发光和运镜，导出首尾循环的竖屏视频。</p></details>
       <details class="faq-item"><summary>洛伦兹吸引子是什么？为什么叫蝴蝶效应？</summary><p>洛伦兹在 1963 年写下这三条方程，作为大气对流的简化模型。它的轨迹永不重复、也不停下；起点只差一点点，过一会儿就走上完全不同的路，这就是「蝴蝶效应」说法的来源。在这里，六股粒子流沿同一条轨迹绕着两只翅膀流动。</p></details>
@@ -415,7 +415,7 @@
   </main>
   <footer class="site-footer">
     <p>© 2026 MathAnima · <span lang="zh-CN">公式生命</span></p>
-    <nav aria-label="页脚链接"><a href="/zh/privacy/">隐私说明</a><a href="/" hreflang="en" lang="en" data-lang-link="en">English</a></nav>
+    <nav aria-label="页脚链接"><a href="/zh/privacy/">隐私说明</a><a href="https://github.com/coolbat/mathanima">源代码</a><a href="/" hreflang="en" lang="en" data-lang-link="en">English</a></nav>
   </footer>
 
   <div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button class="link-btn" id="toastAction" type="button" hidden></button></div>
@@ -487,6 +487,7 @@
         <button class="btn ghost" id="useLocal" type="button" data-i18n="useLocal">先用本地匹配</button>
         <button class="btn primary" id="sendCode" type="submit" data-i18n="sendCode">发送验证码</button>
       </div>
+      <p class="sign-own"><span data-i18n="signInOrOwn">不想登录？</span> <button class="link-btn" id="signInOwnKey" type="button" data-i18n="useOwnKeyLong">用自己的 API key（Gemini、DeepSeek、Kie.ai）</button></p>
       <p class="note sign-privacy">登录即表示你同意<a href="/zh/privacy/">隐私说明</a>。</p>
     </form>
     <form id="codeForm" class="sign-form" novalidate hidden>
@@ -511,6 +512,38 @@
       <button class="link-btn" id="deleteAccount" type="button" data-i18n="deleteAccount">删除账号</button>
       <button class="btn ghost" id="signOut" type="button" data-i18n="signOut">退出登录</button>
     </div>
+  </dialog>
+
+  <dialog class="dialog" id="aiDialog" aria-labelledby="aiHeading">
+    <div class="dialog-head"><h2 id="aiHeading" data-i18n="aiHeading">AI 设置</h2><button aria-label="关闭" class="icon-btn" data-close type="button" data-i18n-attr="aria-label:close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+    <form id="aiForm" class="ai-form" novalidate>
+      <fieldset class="ai-modes">
+        <legend class="sr-only" data-i18n="aiChoose">AI 由谁提供</legend>
+        <label class="ai-mode"><input type="radio" name="aiMode" value="system"><span class="ai-mode-text"><span class="ai-mode-name" data-i18n="aiSystem">系统自带 AI</span><span class="note" id="aiSystemNote"></span></span></label>
+        <label class="ai-mode"><input type="radio" name="aiMode" value="own"><span class="ai-mode-text"><span class="ai-mode-name" data-i18n="aiOwn">用自己的 API key</span><span class="note" data-i18n="aiOwnNote">支持 Gemini、DeepSeek、Kie.ai。不用登录，没有每日次数限制，费用由服务商从你的账户扣。</span></span></label>
+      </fieldset>
+      <div class="ai-own" id="aiOwnFields" hidden>
+        <label class="field-label" for="aiProvider" data-i18n="aiProvider">服务商</label>
+        <select class="field" id="aiProvider"></select>
+        <label class="field-label" for="aiModel" data-i18n="aiModel">模型</label>
+        <input class="field" id="aiModel" list="aiModels" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80">
+        <datalist id="aiModels"></datalist>
+        <label class="field-label" for="aiKey" data-i18n="aiKey">API key</label>
+        <div class="key-row">
+          <input class="field" id="aiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="256">
+          <button class="btn ghost small" id="aiKeyShow" type="button" aria-pressed="false" data-i18n="aiKeyShow">显示</button>
+        </div>
+        <p class="ai-get-key"><a id="aiGetKey" target="_blank" rel="noopener noreferrer"></a></p>
+        <p class="note" id="aiKeyTip"></p>
+        <p class="note" data-i18n="aiKeyPrivacy">密钥只保存在这个浏览器里。每次生成时，它随请求经我们的服务器转发给你选的服务商，服务器不保存、不记录。在公用电脑上用完请点「删除密钥」。</p>
+      </div>
+      <p class="form-status" id="aiStatus" role="status"></p>
+      <div class="dialog-actions">
+        <button class="link-btn" id="aiForget" type="button" data-i18n="aiForget">删除密钥</button>
+        <button class="btn ghost" id="aiTest" type="button" data-i18n="aiTest">测试</button>
+        <button class="btn primary" id="aiSave" type="submit" data-i18n="aiSave">保存</button>
+      </div>
+    </form>
   </dialog>
 
   <noscript><p class="noscript">开启 JavaScript 后即可使用公式生命工作室。</p></noscript>

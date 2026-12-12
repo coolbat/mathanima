@@ -9,13 +9,17 @@
 | `public/lib/formula-lang.js`, `custom.js`, `attractors.js` | The formula language, custom formulas as runtime templates, 8 strange attractors |
 | `public/lib/ideas.js`, `inspiration.js`, `compose-ui.js` | Idea → project conversion, local matching, the creation box and idea cards |
 | `public/lib/account.js`, `client.js`, `i18n.js` | Sign-in dialogs, API client, both languages' strings |
-| `src/worker.js` | API routes: works, auth, me, compose, capabilities; cron cleanup |
-| `src/auth.js`, `src/compose.js`, `src/messages.js`, `src/mock-ai.js` | Accounts and quotas, AI generation, localized API errors, local AI stand-in |
+| `public/lib/ai-settings.js`, `providers.js` | The AI settings dialog (built-in AI or the person's own key) and the list of services |
+| `src/worker.js` | API routes: works, auth, me, compose, ai/check, capabilities; cron cleanup |
+| `src/auth.js`, `src/compose.js`, `src/messages.js`, `src/mock-ai.js` | Accounts, quotas and the daily mail cap, AI generation, localized API errors, local AI stand-in |
+| `src/providers.js` | HTTP clients for Gemini, DeepSeek and Kie.ai; error kinds; keys never stored or logged |
 | `site/index.html`, `site/home.js`, `site/og.html` | Page template, homepage and privacy copy, share-image template |
 | `scripts/` | Page build, thumbnails, share images, AI model evaluation |
 | `migrations/` | D1 schema and official examples |
 | `test/` | Node tests and browser check pages |
 | `docs/` | Patterns, stories, formula language, acceptance records, hackathon write-up |
+| `.github/` | CI (`npm run check`), Dependabot, CODEOWNERS for the key, sign-in and CSP paths |
+| `SECURITY.md`, `CONTRIBUTING.md`, `.dev.vars.example` | How to report vulnerabilities and how keys are handled; contributor rules; the list of secrets |
 
 ## Generated files: never edit by hand
 

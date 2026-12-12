@@ -16,3 +16,6 @@
 - [x] 12. Reviewer account for hackathon judges (`REVIEW_EMAIL`, `REVIEW_CODE`, `REVIEW_DAILY`)
 - [ ] 13. Run `npm run eval:ai` against real Workers AI and pick the production model (needs the Cloudflare account)
 - [x] 14. Onboard mathanima.com in Cloudflare Email Service so codes reach any address (SPF, DKIM, DMARC added; Workers Paid)
+- [x] 15. Own API keys, back end: service list and input checks (`public/lib/providers.js`), clients with error kinds and one schema-free retry (`src/providers.js`), own-key path in `/api/compose`, `/api/ai/check`, errors in both languages, `AI_PROVIDER` / `AI_PROVIDER_KEY` for the built-in AI; `test/providers.test.js`
+- [x] 16. Own API keys, studio: AI settings dialog (`public/lib/ai-settings.js`), the mode line under the creation box opens it, a link in the sign-in dialog, errors offer the fix, homepage FAQ and privacy notice in both languages
+- [ ] 17. Generate once with a real Gemini, DeepSeek and Kie.ai key (only rejected keys have been tried against the real services)

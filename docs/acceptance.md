@@ -80,7 +80,7 @@
 ## 上线验收（2026-12-08）
 
 - Cloudflare：Worker `mathanima`，生产 D1 `mathanima`（WNAM），4 个迁移已应用；secret `AUTH_SECRET`、`REVIEW_EMAIL`、`REVIEW_CODE` 已设置。GitHub 仓库 `coolbat/mathanima` 已连到 Workers Builds（分支 `main`，部署命令 `npx wrangler deploy`）。
-- 线上冒烟（`mathanima.lonelytony-chan.workers.dev`）：两个首页、两个隐私页、sitemap、robots、脚本、分享图、缩略图都是 200；`/api/capabilities` 返回 AI 已开启；三件官方作品可读。
+- 线上冒烟（workers.dev 备用地址）：两个首页、两个隐私页、sitemap、robots、脚本、分享图、缩略图都是 200；`/api/capabilities` 返回 AI 已开启；三件官方作品可读。
 - 真实 Workers AI：评委账号登录后，用「a golden butterfly flapping its wings in chaos」生成一次，`@cf/meta/llama-3.3-70b-instruct-fp8-fast` 用时约 11 秒，返回 3 个通过校验的方案（模板、融合、AI 新写的粒子公式），扣 1 次、额度 100。
 - 普通邮箱的验证码还发不出去（`emailFailed`）：mathanima.com 要先在 Cloudflare 生效，再接入 Email Service。
 - 自定义域名：mathanima.com 已加到 Cloudflare（免费套餐），等注册商把 nameserver 改成 `gerardo.ns.cloudflare.com`、`ullis.ns.cloudflare.com`。
@@ -92,3 +92,28 @@
 - Email Service：mathanima.com 已接入发信，Cloudflare 自动添加了 SPF、DKIM、DMARC 和退信 MX，通过 DNS-over-HTTPS 查到都已生效。账户是 Workers Paid，可以发给任意地址。冒烟测试误向 `someone@example.com` 发了一封验证码，Email Service 接受了，投递失败（example.com 没有收信服务器，null MX）；之后冒烟脚本去掉了这一步。
 - 线上界面（无头 Chrome，1440 × 900）：未登录时显示「Sign in for AI ideas」；用评委账号登录，生成「a golden butterfly flapping its wings in chaos」得到 3 个方案（模板、融合、AI 新公式），画面上方显示 AI 的理由，控制台没有错误。
 - 真实收信（12-08，`output/kiroween/login-check.mjs`，用 Guerrilla Mail 临时邮箱）：请求验证码后 22 秒收到，发件人 login@mathanima.com，中文标题和正文正确；用验证码登录成功，Cookie 带 HttpOnly、SameSite=Lax、Secure，有效 30 天；`/api/me` 显示每天 20 次 AI；删除账号后再查为未登录。没测过 Gmail、QQ 邮箱是否进垃圾箱。
+
+## 自己的 API key 本地验收（2026-12-09）
+
+范围：创作时可以用系统自带的 AI，也可以填自己的 Gemini、DeepSeek 或 Kie.ai API key；「AI 设置」对话框、登录框里的入口、按错误给出的修复入口；系统自带的 AI 也能切到这三家（`AI_PROVIDER`、`AI_PROVIDER_KEY`）。SeeAPI 只有图片、视频、音乐模型和判断类接口，没有对话模型（价格页把「Basic LLM access」标为 Soon），所以没有接入。检查脚本和截图在忽略目录 `output/p2/`。
+
+- `npm run check`：101 项测试通过，Worker 构建预检通过。新增 `test/providers.test.js` 8 项：输入校验（只认三家、模型名不能跨路径、密钥不能破坏请求头）；每家的地址、密钥头、JSON 模式和思考设置；错误按状态码或 Kie 包在 body 里的 code 分类，且不带服务商原文；服务商拒绝 schema 参数时去掉重试一次；自带密钥生成不用登录、不扣额度、密钥不进数据库和日志；错误提示两种语言，服务商的错误原文（DeepSeek 的会带上密钥）不进响应和日志，只记错误类型和状态码；密钥测试只发一个很小的请求；系统自带的 AI 走这三家。
+- 真实服务（本地 Worker，用假密钥）：`/api/ai/check` 对 Gemini（HTTP 400「Please pass a valid API key」）、DeepSeek（HTTP 401）、Kie.ai（HTTP 200，body 里 code 401）都返回 `ownKeyInvalid`。浏览器里用假的 DeepSeek 密钥保存后生成，真实请求到 DeepSeek，界面显示「服务商拒绝了这个 API key，请检查后重新填写。」和「AI 设置」按钮。
+- 界面（无头 Chrome）：创作框下方那一行显示当前由谁生成（例如「DeepSeek 密钥」「AI · 今天剩 20 次」），点它打开「AI 设置」；在 1440 × 900、1280 × 720、1024 × 768、390 × 844、360 × 740 两种语言下都放得下，1280 × 720 出错时没有横向溢出。手机 390 × 844 上对话框完整可见。`output/redesign/verify-ui.mjs`：1280 × 720 到 1920 × 1080 和影院模式下画面与播放栏完整可见；平板 3 种、手机 390 / 360 宽中英文四个标签页都没有横向溢出，触控控件都不小于 44px。
+- 原型回归（经典画风）20 / 20 逐像素一致，预览与导出一致。
+- 未做：用真实密钥成功生成（手上没有三家的密钥，只测了被拒的情况）；如果在 Kie.ai 给密钥设了 IP 白名单，Worker 的请求会被挡住（Worker 的出口 IP 不固定）；手机上点生成后，状态提示在折叠线下方，要往下滑才能看到（原有布局，这次没改）。
+
+## 开源运营准备本地验收（2026-12-11）
+
+范围见 `.kiro/specs/open-source/`。检查脚本和截图在忽略目录 `output/p2/`。
+
+- 仓库：全部 7 个提交的历史里没有 API key、令牌或验证码。唯一敏感的是评委邮箱，只出现在旧提交的测试里，现在的测试改用 example.com。GitHub 的密钥扫描和推送拦截已开启。
+- `npm run check`：103 项测试通过，Worker 构建预检通过。在没有 Cloudflare 登录的环境（临时 HOME）里也通过，所以 CI 不需要任何 secret。新增的测试：Gemini 因地区拒绝时返回 `ownKeyRegion`（403），不会去掉 schema 再试一次，回复和日志里没有服务商原文；全站每天的登录邮件有上限，评委账号和本地开发不计入；没有 `LOCAL_DEV` 时本地地址和线上一样（不显示验证码、没有备用密钥、没有替身模型），线上地址设了 `LOCAL_DEV` 也不生效。
+- 发现并修好：12 月 8 日把自定义域名写进 `wrangler.jsonc` 以后，`wrangler dev` 会让 Worker 以为地址是 `https://mathanima.com`，本地开发的登录捷径（验证码自动填写、备用密钥、替身模型）因此全部失效，只有自带密钥的流程能用。两个 npm 脚本现在都加了 `--infer-origin-from-routes=false`。修好后在 8789 端口用替身模型走完一遍：登录时验证码自动填好，生成得到 4 个方案，约 1 秒。
+- 界面：「AI 设置」里每个服务商下面多了一行限额提示，隐私提示多了一句公用电脑的提醒。桌面 1440 × 900（中文，Gemini）和手机 390 × 844（英文，Kie.ai，滚到底部）的对话框都完整可见，没有横向溢出。页脚多了「源代码」链接：桌面和 390 宽的手机上是一行，360 宽换成两行，都没有溢出。
+- 原型回归（经典画风）20 / 20 逐像素一致，预览与导出一致。
+- Pull Request #1：CI 的 `check` 33–40 秒通过。Workers Builds 对非 main 分支运行 `npx wrangler preview`，第一次因为配置文件里没有 `previews` 块而失败；加了空的 `previews` 块后通过。预览不连接任何生产资源：首页、中文页、隐私页都是 200，「源代码」链接和限额提示都在；`/api/ai/check` 用假密钥对 Gemini、DeepSeek 分别返回中文、英文的 `ownKeyInvalid`；需要数据库的接口返回 500，属预期。
+- GitHub 设置：`main` 有规则集（禁止删除和强推，必须经 Pull Request，CI 的 `check` 通过才能合并，管理员只能在 Pull Request 上越过）；私密漏洞报告、Dependabot 警报和安全更新已开启。
+- `npm audit`：3 个高危都来自 wrangler 4.158.0 依赖的 ws（只在本地开发服务器里用，不进线上 Worker），升级到 wrangler 4.173.1 可修复，等 Dependabot 的 Pull Request。
+- 账号：Cloudflare 的双因素验证未开启（用 Google 账号登录）；GitHub 的两步验证状态用现有的 gh 令牌查不到。
+- 未做：真实的地区拒绝没测过，需要从香港等地区发请求。
